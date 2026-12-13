@@ -3469,10 +3469,10 @@ body, button, input, select, textarea, table, th, td {
   border-right: 1px solid var(--border-subtle);
   vertical-align: middle;
 }
-.admin-orders-table tbody tr {
+.admin-orders-table tbody tr:not(:has(td[colspan])) {
   counter-increment: adminRowNum;
 }
-.admin-orders-table tbody tr::before {
+.admin-orders-table tbody tr:not(:has(td[colspan]))::before {
   content: counter(adminRowNum);
   display: table-cell;
   width: 44px;
@@ -3484,4 +3484,11 @@ body, button, input, select, textarea, table, th, td {
   border-bottom: 1px solid var(--border-subtle);
   border-right: 1px solid var(--border-subtle);
   vertical-align: middle;
+}
+.admin-orders-table tbody tr:has(td[colspan])::before {
+  content: "";
+  display: table-cell;
+  width: 44px;
+  border-bottom: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
 }
