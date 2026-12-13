@@ -41,7 +41,6 @@
         <div class="pdp-details reveal-left">
           <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap;">
             <span class="section-badge" id="pdpBadge">Furniture</span>
-            <span class="pdp-stock-status in-stock" id="pdpStockStatus"><i class="fas fa-circle-check"></i> In Stock &amp; Ready to Dispatch</span>
           </div>
 
           <h1 style="font-size: clamp(2rem, 3.8vw, 2.9rem); line-height: 1.1;" id="pdpTitle">
@@ -85,7 +84,7 @@
           </div>
 
           <!-- WhatsApp Direct Order CTA -->
-          <a href="#" id="pdpWhatsAppBtn" target="_blank" rel="noopener" class="btn btn-whatsapp btn-full" style="margin-top: 6px;">
+          <a href="#" id="pdpWhatsAppBtn" target="_blank" rel="noopener" class="btn btn-whatsapp btn-full" style="margin-top: 8px; margin-bottom: 18px;">
             <i class="fab fa-whatsapp"></i> Inquire or Order on WhatsApp
           </a>
 
@@ -105,18 +104,8 @@
             </div>
           </div>
 
-          <!-- Care Info -->
+          <!-- Delivery Info -->
           <div style="border-top: 1px solid var(--border-subtle); margin-top: 20px; padding-bottom: 24px;">
-            <div class="spec-item" style="border-bottom: 1px solid var(--border-subtle); padding: 16px 0;">
-              <div class="spec-title" onclick="toggleSpec(this)" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 700; color: var(--text-pure);">
-                <span><i class="fas fa-droplet text-cyan" style="margin-right: 8px;"></i> Wood &amp; Upholstery Care</span>
-                <i class="fas fa-chevron-down text-muted"></i>
-              </div>
-              <div class="spec-content" id="pdpCareList" style="display: none; margin-top: 14px; color: var(--text-secondary); font-size: 0.92rem; line-height: 1.7;">
-                <!-- Injected by JS -->
-              </div>
-            </div>
-
             <div class="spec-item" style="border-bottom: 1px solid var(--border-subtle); padding: 18px 0;">
               <div class="spec-title" onclick="toggleSpec(this)" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 700; color: var(--text-pure);">
                 <span><i class="fas fa-truck-fast text-cyan" style="margin-right: 8px;"></i> Delivery &amp; Payment Details</span>
