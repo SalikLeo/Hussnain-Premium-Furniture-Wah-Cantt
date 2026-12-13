@@ -4964,14 +4964,22 @@ function initAdminAuthModule() {
 }
 
 async function deleteAdminOrder(orderId, e) {
-  if (e) e.stopPropagation();
+  if (e) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
   if (!orderId) return;
-  if (!confirm(`Delete order ${orderId}? This cannot be undone.`)) return;
 
-  allOrders = allOrders.filter(o => String(o.id) !== String(orderId));
+  const target = String(orderId);
+  allOrders = allOrders.filter(o => String(o.id) !== target && String(o.legacy_id || '') !== target);
   try {
     localStorage.setItem('hpf_orders', JSON.stringify(allOrders));
     localStorage.setItem('rm_orders', JSON.stringify(allOrders));
+    const deleted = JSON.parse(localStorage.getItem('hpf_deleted_order_ids') || '[]');
+    if (!deleted.includes(target)) {
+      deleted.push(target);
+      localStorage.setItem('hpf_deleted_order_ids', JSON.stringify(deleted));
+    }
   } catch (err) {}
 
   if (supabaseClient) {
