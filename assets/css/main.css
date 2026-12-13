@@ -1424,6 +1424,12 @@ body > main > section:first-of-type,
     object-fit: cover;
     display: block;
   }
+  .pdp-section {
+    padding-bottom: 24px !important;
+  }
+  .section {
+    padding: 40px 0 !important;
+  }
   .auros-product-add {
     position: absolute;
     left: 0;
