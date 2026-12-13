@@ -1513,6 +1513,9 @@ function renderDesktopTable() {
             <a href="tel:${phoneClean}" class="btn-action-icon btn-action-call" title="Call Customer">
               ${SVG_ICONS.phone}
             </a>
+            <button type="button" class="btn-action-icon" onclick="deleteAdminOrder('${escapeJsAttr(order.id)}', event)" title="Delete Order" style="color: #ef4444;">
+              <i class="fas fa-trash-alt"></i>
+            </button>
           </div>
         </td>
       </tr>
@@ -1597,6 +1600,9 @@ function renderMobileCards() {
           <a href="tel:${phoneClean}" class="btn-action-icon btn-action-call" title="Call Customer">
             ${SVG_ICONS.phone} <span>Call</span>
           </a>
+          <button type="button" class="btn-action-icon" onclick="deleteAdminOrder('${escapeJsAttr(order.id)}', event)" title="Delete Order" style="color: #ef4444;">
+            <i class="fas fa-trash-alt"></i> <span>Delete</span>
+          </button>
         </div>
       </div>
     `;
@@ -4955,4 +4961,27 @@ function initAdminAuthModule() {
   if (!sessionUnlocked) {
     lockAdminPanel(false);
   }
+}
+
+async function deleteAdminOrder(orderId, e) {
+  if (e) e.stopPropagation();
+  if (!orderId) return;
+  if (!confirm(`Delete order ${orderId}? This cannot be undone.`)) return;
+
+  allOrders = allOrders.filter(o => String(o.id) !== String(orderId));
+  try {
+    localStorage.setItem('hpf_orders', JSON.stringify(allOrders));
+    localStorage.setItem('rm_orders', JSON.stringify(allOrders));
+  } catch (err) {}
+
+  if (supabaseClient) {
+    try {
+      await supabaseClient.from('orders').delete().eq('id', orderId);
+    } catch (err) {
+      console.warn('Supabase delete order notice:', err);
+    }
+  }
+
+  renderDashboard();
+  showToast(`Order ${orderId} deleted`, 'info');
 }
