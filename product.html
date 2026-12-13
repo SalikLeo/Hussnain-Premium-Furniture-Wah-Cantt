@@ -680,7 +680,7 @@
       const img = document.getElementById('pdpMainImg');
       if (!container || !img) return;
 
-      const isDesktop = () => window.innerWidth >= 992 && window.matchMedia('(hover: hover)').matches;
+      const isDesktop = () => window.innerWidth >= 992;
       const updateHoverState = () => {
         if (isDesktop()) {
           container.classList.add('has-hover-zoom');

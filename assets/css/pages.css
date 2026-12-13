@@ -8,7 +8,7 @@
 
 /* ── Sage-Mint Split Hero (.auros-hero) ── */
 .auros-hero {
-  background: var(--bg-hero-mint);
+  background: linear-gradient(135deg, #d7e8e6 0%, #c8dfdd 45%, #b6d4d1 100%);
   position: relative;
   overflow: hidden;
   padding: 56px 0;
@@ -100,16 +100,19 @@
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.72);
+  border: 6px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 24px 60px rgba(17, 24, 39, 0.12);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 28px;
+  overflow: hidden;
+  padding: 0;
 }
 
 .auros-hero-media img {
-  max-height: 430px;
-  width: auto;
-  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   transition: transform 0.6s var(--ease-out-expo);
 }
 
