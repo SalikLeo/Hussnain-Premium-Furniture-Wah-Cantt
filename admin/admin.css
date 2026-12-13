@@ -3466,6 +3466,7 @@ body, button, input, select, textarea, table, th, td {
   letter-spacing: 0.06em;
   color: #64748b;
   border-bottom: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
   vertical-align: middle;
 }
 .admin-orders-table tbody tr {
@@ -3481,5 +3482,6 @@ body, button, input, select, textarea, table, th, td {
   font-weight: 700;
   color: #64748b;
   border-bottom: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
   vertical-align: middle;
 }
