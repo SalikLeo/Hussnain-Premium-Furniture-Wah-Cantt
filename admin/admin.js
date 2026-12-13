@@ -5021,3 +5021,4 @@ async function deleteAdminOrder(orderId, e) {
   renderDashboard();
   showToast(`Order ${orderId} deleted`, 'info');
 }
+window.deleteAdminOrder = deleteAdminOrder;
