@@ -528,9 +528,6 @@ function injectUserProfileModal() {
           <button class="user-tab-btn" id="userTabBtnOrders" onclick="switchUserTab('orders')">
             <i class="fas fa-boxes-stacked"></i> Recent Orders <span class="tab-count-badge" id="userOrdersCountBadge">0</span>
           </button>
-          <button class="user-tab-btn" id="userTabBtnReviews" onclick="switchUserTab('reviews')">
-            <i class="fas fa-star"></i> Reviews &amp; Feedback
-          </button>
         </div>
 
         <!-- Body Content -->
