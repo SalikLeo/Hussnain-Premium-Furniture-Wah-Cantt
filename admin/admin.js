@@ -4888,6 +4888,7 @@ function startLoginLockoutCountdown() {
 }
 
 function lockAdminPanel(manual = false) {
+  if (manual && !confirm('Are you sure you want to sign out?')) return;
   sessionStorage.setItem(STORAGE_KEYS.sessionUnlocked, 'false');
 
   const overlay = document.getElementById('adminLoginOverlay');
