@@ -289,7 +289,7 @@
 
     function handleHomeWish(productId, btnEl) {
       toggleWishlist(productId);
-      btnEl.classList.toggle('active', isInWishlist(productId));
+      const nowWished = isInWishlist(productId); btnEl.classList.toggle('active', nowWished); const ic = btnEl.querySelector('i'); if (ic) { ic.classList.toggle('fas', nowWished); ic.classList.toggle('far', !nowWished); }
     }
 
     function renderHomeProducts() {

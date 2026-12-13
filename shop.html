@@ -293,7 +293,7 @@
       const product = getProductById(productId);
       if (product) {
         toggleWishlist(product.id);
-        btnEl.classList.toggle('active', isInWishlist(product.id));
+        const nowWished = isInWishlist(product.id); btnEl.classList.toggle('active', nowWished); const ic = btnEl.querySelector('i'); if (ic) { ic.classList.toggle('fas', nowWished); ic.classList.toggle('far', !nowWished); }
         if (activeCategory === 'wishlist') {
           renderCatalog();
         }
