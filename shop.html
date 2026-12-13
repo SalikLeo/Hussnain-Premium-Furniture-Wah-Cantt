@@ -110,7 +110,7 @@
         const active = activeCategory === c.id ? 'active' : '';
         return `<button class="cat-pill-btn ${active}" data-category="${id}" onclick="filterCategory('${id}', this)"><i class="fas ${icon}"></i> ${label} (${count})</button>`;
       }).join('');
-      const wishBtn = `<button class="cat-pill-btn ${activeCategory === 'wishlist' ? 'active' : ''}" data-category="wishlist" onclick="filterCategory('wishlist', this)"><i class="fas fa-heart"></i> Saved Wishlist (${wishlistIds.length})</button>`;
+      const wishBtn = `<button class="cat-pill-btn ${activeCategory === 'wishlist' ? 'active' : ''}" data-category="wishlist" onclick="filterCategory('wishlist', this)"><i class="${inWish ? 'fas' : 'far'} fa-heart"></i> Saved Wishlist (${wishlistIds.length})</button>`;
       container.innerHTML = allBtn + catBtns + wishBtn;
     }
 
@@ -230,7 +230,7 @@
             </a>
             ${isOutOfStock ? '<span class="stock-badge-overlay">Out of Stock</span>' : ''}
             <button class="product-card-wish ${isInWishlist(p.id) ? 'active' : ''}" onclick="handleWishToggle('${safeId}', this)" aria-label="Save to Wishlist">
-              <i class="fas fa-heart"></i>
+              <i class="${inWish ? 'fas' : 'far'} fa-heart"></i>
             </button>
           </div>
           <div class="product-card-content">

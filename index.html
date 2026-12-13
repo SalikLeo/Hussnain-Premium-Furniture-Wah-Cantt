@@ -205,7 +205,7 @@
               <img src="${safeImg}" alt="${safeName}" loading="lazy" decoding="async" onerror="this.src='assets/images/prod-sofa-walnut.png'">
             </a>
             <button type="button" class="auros-wish-btn ${wished ? 'active' : ''}" onclick="handleHomeWish('${safeId}', this)" aria-label="Save to Wishlist">
-              <i class="fas fa-heart"></i>
+              <i class="${inWish ? 'fas' : 'far'} fa-heart"></i>
             </button>
             <button type="button" class="auros-add-bar" ${isOut ? 'disabled style="opacity:0.6;cursor:not-allowed;"' : `onclick="handleHomeAdd('${safeId}', this)"`}>
               ${isOut ? 'OUT OF STOCK' : '+ ADD TO CART'}
