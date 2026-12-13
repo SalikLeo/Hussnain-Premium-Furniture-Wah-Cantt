@@ -61,9 +61,6 @@
           <div style="margin: 6px 0;">
             <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; font-weight: 600; margin-bottom: 10px;">
               <span id="pdpVariationLabel">Select Size / Finish:</span>
-              <button type="button" class="pdp-size-guide-btn" onclick="openSizeGuideModal(event)" aria-label="Open Dimensions and Care Guide">
-                <i class="fas fa-ruler-combined"></i> Dimensions &amp; Spec Guide
-              </button>
             </div>
             <div style="display: flex; gap: 10px; flex-wrap: wrap;" id="pdpSizesList">
               <!-- Injected by JS -->
@@ -108,19 +105,9 @@
             </div>
           </div>
 
-          <!-- Tech Specs Accordion -->
-          <div style="border-top: 1px solid var(--border-subtle); margin-top: 24px;">
-            <div class="spec-item" style="border-bottom: 1px solid var(--border-subtle); padding: 18px 0;">
-              <div class="spec-title" onclick="toggleSpec(this)" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 700; color: var(--text-pure);">
-                <span><i class="fas fa-layer-group text-cyan" style="margin-right: 8px;"></i> Materials &amp; Craftsmanship</span>
-                <i class="fas fa-chevron-down text-muted"></i>
-              </div>
-              <div class="spec-content" id="pdpFeaturesList" style="margin-top: 14px; color: var(--text-secondary); font-size: 0.92rem; line-height: 1.7;">
-                <!-- Injected by JS -->
-              </div>
-            </div>
-
-            <div class="spec-item" style="border-bottom: 1px solid var(--border-subtle); padding: 18px 0;">
+          <!-- Care Info -->
+          <div style="border-top: 1px solid var(--border-subtle); margin-top: 20px; padding-bottom: 24px;">
+            <div class="spec-item" style="border-bottom: 1px solid var(--border-subtle); padding: 16px 0;">
               <div class="spec-title" onclick="toggleSpec(this)" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 700; color: var(--text-pure);">
                 <span><i class="fas fa-droplet text-cyan" style="margin-right: 8px;"></i> Wood &amp; Upholstery Care</span>
                 <i class="fas fa-chevron-down text-muted"></i>
