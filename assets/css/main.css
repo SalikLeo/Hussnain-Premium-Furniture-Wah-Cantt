@@ -7,8 +7,8 @@
 
 :root {
   /* Palette — Editorial Studio White & Minimal Furniture Neutrals */
-  --bg-void: #FDFCE8;
-  --bg-primary: #FDFCE8;
+  --bg-void: #FCFBF5;
+  --bg-primary: #FCFBF5;
   --bg-surface: #ffffff;
   --bg-surface-elevated: #f6f6f6;
   --bg-surface-subtle: #fafafa;
@@ -68,7 +68,7 @@
 
 html {
   font-size: 15px;
-  background-color: #FDFCE8;
+  background-color: #FCFBF5;
   color: var(--text-primary);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
@@ -85,7 +85,7 @@ body {
   overflow-x: hidden;
   max-width: 100%;
   width: 100%;
-  background: #FDFCE8;
+  background: #FCFBF5;
   color: var(--text-primary);
   position: relative;
   line-height: 1.65;
@@ -223,7 +223,7 @@ h1, h2, h3, h4, h5, h6 {
   height: 64px;
   margin: 0 auto;
   padding: 0 24px;
-  background: rgba(253, 252, 232, 0.62);
+  background: rgba(252, 251, 245, 0.62);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   border: 1px solid rgba(17, 17, 17, 0.08);
@@ -236,7 +236,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .pill-navbar.scrolled {
-  background: rgba(253, 252, 232, 0.78);
+  background: rgba(252, 251, 245, 0.78);
   box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.12);
 }
 
@@ -521,7 +521,7 @@ body > main > section:first-of-type,
 }
 
 .cart-dock-pill {
-  background: #FDFCE8;
+  background: #FCFBF5;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-pill);
   padding: 10px 18px;
@@ -554,7 +554,7 @@ body > main > section:first-of-type,
   position: absolute;
   top: -4px;
   right: -4px;
-  background: #FDFCE8;
+  background: #FCFBF5;
   color: var(--text-pure);
   border: 1px solid var(--text-pure);
   font-size: 0.65rem;
@@ -718,7 +718,7 @@ body > main > section:first-of-type,
 
 /* ── Surface Cards ── */
 .glass-card {
-  background: #FDFCE8;
+  background: #FCFBF5;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-card);
   padding: 30px;
@@ -735,7 +735,7 @@ body > main > section:first-of-type,
 
 /* ── Product Card (Shop & Catalog Grid — Minimal Auros Style) ── */
 .product-card {
-  background: #FDFCE8;
+  background: #FCFBF5;
   border: none;
   border-radius: 0;
   overflow: hidden;
@@ -1046,7 +1046,7 @@ body > main > section:first-of-type,
   bottom: 0;
   width: 440px;
   max-width: 92vw;
-  background: #FDFCE8;
+  background: #FCFBF5;
   border-left: 1px solid var(--border-subtle);
   z-index: 1101;
   display: flex;
@@ -1123,7 +1123,7 @@ body > main > section:first-of-type,
   transform: translateX(-50%) scale(0.96);
   width: 660px;
   max-width: 92vw;
-  background: #FDFCE8;
+  background: #FCFBF5;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.16);
@@ -1172,7 +1172,7 @@ body > main > section:first-of-type,
 
 /* ── CLEAN AUROS WHITE FOOTER ── */
 .site-footer {
-  background: #FDFCE8;
+  background: #FCFBF5;
   border-top: 1px solid var(--border-subtle);
   margin-top: auto;
   padding: 72px 0 36px;
@@ -1512,7 +1512,7 @@ body > main > section:first-of-type,
   width: 640px;
   max-width: 94vw;
   max-height: 86vh;
-  background: #FDFCE8;
+  background: #FCFBF5;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.16);
@@ -1598,7 +1598,7 @@ body > main > section:first-of-type,
   width: 820px;
   max-width: 94vw;
   max-height: 90vh;
-  background: #FDFCE8;
+  background: #FCFBF5;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.16);
@@ -1773,7 +1773,7 @@ body > main > section:first-of-type,
 }
 
 .user-modal-card {
-  background: #FDFCE8;
+  background: #FCFBF5;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   width: 100%;
@@ -1797,7 +1797,7 @@ body > main > section:first-of-type,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #FDFCE8;
+  background: #FCFBF5;
 }
 
 .user-modal-title {
@@ -1825,7 +1825,7 @@ body > main > section:first-of-type,
   height: 32px;
   border-radius: 50%;
   border: 1px solid var(--border-subtle);
-  background: #FDFCE8;
+  background: #FCFBF5;
   color: var(--text-secondary);
   display: flex;
   align-items: center;
@@ -1873,7 +1873,7 @@ body > main > section:first-of-type,
 }
 
 .user-tab-btn.active {
-  background: #FDFCE8;
+  background: #FCFBF5;
   color: var(--text-pure);
   box-shadow: var(--shadow-sm);
 }
@@ -1942,7 +1942,7 @@ body > main > section:first-of-type,
 
 .btn-user-signout {
   padding: 6px 12px;
-  background: #FDFCE8;
+  background: #FCFBF5;
   border: 1px solid var(--border-subtle);
   border-radius: 4px;
   font-size: 0.75rem;
@@ -1960,7 +1960,7 @@ body > main > section:first-of-type,
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: #FDFCE8;
+  background: #FCFBF5;
   border: 1px solid var(--border-medium);
   padding: 8px 18px;
   border-radius: var(--radius-pill);
@@ -1971,7 +1971,7 @@ body > main > section:first-of-type,
 }
 
 .user-form-card {
-  background: #FDFCE8;
+  background: #FCFBF5;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 16px;
@@ -1999,7 +1999,7 @@ body > main > section:first-of-type,
   font-family: inherit;
   font-size: 0.86rem;
   color: var(--text-pure);
-  background: #FDFCE8;
+  background: #FCFBF5;
 }
 
 .user-field-input:focus {
@@ -2025,7 +2025,7 @@ body > main > section:first-of-type,
 }
 
 .user-order-card {
-  background: #FDFCE8;
+  background: #FCFBF5;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 14px;
@@ -2105,7 +2105,7 @@ body > main > section:first-of-type,
 }
 
 .btn-user-action:hover {
-  background: #FDFCE8;
+  background: #FCFBF5;
   border-color: var(--text-pure);
 }
 
