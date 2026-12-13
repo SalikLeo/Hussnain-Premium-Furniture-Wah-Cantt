@@ -230,7 +230,7 @@
             </a>
             ${isOutOfStock ? '<span class="stock-badge-overlay">Out of Stock</span>' : ''}
             <button class="product-card-wish ${isInWishlist(p.id) ? 'active' : ''}" onclick="handleWishToggle('${safeId}', this)" aria-label="Save to Wishlist">
-              <i class="${inWish ? 'fas' : 'far'} fa-heart"></i>
+              <i class="${isInWishlist(p.id) ? 'fas' : 'far'} fa-heart"></i>
             </button>
           </div>
           <div class="product-card-content">
