@@ -4,7 +4,7 @@
  * ==========================================================================
  */
 
-const GOOGLE_CLIENT_ID = '272845957801-6kr91o68g9m00acgmhboi1opc1kp32mt.apps.googleusercontent.com';
+const GOOGLE_CLIENT_ID = '868293180259-79ft4odg6rl488578lpp3hio07t9o27s.apps.googleusercontent.com';
 const STORAGE_USER_KEY = 'hpf_user';
 const STORAGE_PROFILE_KEY = 'hpf_profile';
 const STORAGE_REVIEWS_KEY = 'hpf_reviews';
