@@ -69,6 +69,13 @@
             </svg>
           </button>
 
+          <button class="pill-action-btn pill-user-btn" id="navUserBtn" onclick="openUserProfileModal()" title="My Account & Orders" aria-label="User Profile">
+            <svg id="navUserIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="user-icon-svg">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </button>
+
           <button class="pill-action-btn pill-cart-btn" id="navCartBtn" onclick="openCartDrawer()" title="View Shopping Cart" aria-label="Shopping Cart">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cart-icon-svg">
               <circle cx="8" cy="21" r="1"></circle>
@@ -115,6 +122,20 @@
         <button class="drawer-close-btn" onclick="closeMobileDrawer()" aria-label="Close Menu"><i class="fas fa-times"></i></button>
       </div>
       <div class="cart-drawer-body">
+        <!-- Customer Profile Quick Access inside Menu -->
+        <div style="margin-bottom: 8px; margin-top: 2px;">
+          <button class="pill-link" style="width: 100%; text-align: left; padding: 10px 14px; font-size: 0.88rem; background: rgba(17,17,17,0.04); border: 1px solid rgba(17,17,17,0.12); border-radius: 8px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;" onclick="closeMobileDrawer(); openUserProfileModal();">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <span id="drawerUserName" style="font-weight: 700; color: var(--text-pure);">My Account &amp; Orders</span>
+            </div>
+            <i class="fas fa-chevron-right" style="font-size: 0.72rem;"></i>
+          </button>
+        </div>
+
         <!-- Quick Search Bar inside Menu -->
         <div class="drawer-search-box" style="margin-bottom: 8px; margin-top: 2px;">
           <button class="drawer-search-trigger" onclick="closeMobileDrawer(); openSearchModal();" aria-label="Search Catalog">
