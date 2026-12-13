@@ -280,21 +280,6 @@
               <li><a href="shop.html">Browse Full Catalog</a></li>
             </ul>
           </div>
-
-          <!-- Column 4: Newsletter -->
-          <div>
-            <h4 class="footer-heading">Newsletter</h4>
-            <p style="font-size: 0.84rem; color: var(--text-secondary); line-height: 1.55; margin-bottom: 12px;">
-              Receive seasonal timber notes, new Chiniot releases, and workshop invitations.
-            </p>
-            <form onsubmit="handleFooterNewsletter(event)" style="display: flex; gap: 6px;">
-              <input type="email" id="footerNewsletterEmail" placeholder="Your email address" required style="flex: 1; min-width: 0; height: 40px; padding: 0 12px; border: 1px solid var(--border-subtle); border-radius: 6px; font-size: 0.84rem; background: #ffffff; color: #111111;">
-              <button type="submit" class="btn btn-primary" style="height: 40px; padding: 0 14px; font-size: 0.78rem; white-space: nowrap;">Join</button>
-            </form>
-            <div id="footerNewsletterMsg" style="font-size: 0.76rem; color: #16a34a; margin-top: 8px; display: none;">
-              Thank you for subscribing to HUSSNAIN.
-            </div>
-          </div>
         </div>
 
         <div class="footer-bottom">
@@ -305,8 +290,6 @@
             <a href="privacy.html">Privacy</a>
             <span style="opacity: 0.35;">&bull;</span>
             <a href="contact.html">Support</a>
-            <span style="opacity: 0.35;">&bull;</span>
-            <a href="admin/" style="opacity: 0.7;"><i class="fas fa-lock" style="font-size: 0.72rem; margin-right: 4px;"></i>Admin</a>
           </div>
         </div>
       </div>
