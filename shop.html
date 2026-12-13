@@ -300,13 +300,15 @@
       }
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initCatalog);
+    } else {
       initCatalog();
-      window.addEventListener('rev:products-loaded', renderCatalog);
-      window.addEventListener('rev:products-reloaded', renderCatalog);
-      window.addEventListener('rev:wishlist-updated', () => {
-        if (activeCategory === 'wishlist') renderCatalog();
-      });
+    }
+    window.addEventListener('rev:products-loaded', renderCatalog);
+    window.addEventListener('rev:products-reloaded', renderCatalog);
+    window.addEventListener('rev:wishlist-updated', () => {
+      if (activeCategory === 'wishlist') renderCatalog();
     });
   </script>
 </body>
