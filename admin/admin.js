@@ -4513,9 +4513,27 @@ function renderUploadedImagePreviews() {
   `).join('');
 }
 
+function addUploadSizeRow() {
+  const box = document.getElementById('upExtraSizesContainer');
+  if (!box) return;
+  const row = document.createElement('div');
+  row.className = 'up-extra-size-row';
+  row.style.cssText = 'display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: center;';
+  row.innerHTML = `
+    <input type="text" class="admin-search-input up-extra-size" style="width: 100%; height: 40px; padding: 0 14px;" placeholder="Size (e.g. 2-Seater)" required>
+    <input type="number" class="admin-search-input up-extra-price" style="width: 100%; height: 40px; padding: 0 14px;" placeholder="Price (Rs.)" min="1" required>
+    <button type="button" onclick="this.parentElement.remove()" title="Remove" style="width: 36px; height: 36px; border-radius: 50%; border: 1px solid #e2e8f0; background: #ffffff; color: #ef4444; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+      <i class="fas fa-times"></i>
+    </button>
+  `;
+  box.appendChild(row);
+}
+
 function resetSimpleUploadForm() {
   const form = document.getElementById('simpleUploadForm');
   if (form) form.reset();
+  const extraBox = document.getElementById('upExtraSizesContainer');
+  if (extraBox) extraBox.innerHTML = '';
   uploadedProductImages = [];
   renderUploadedImagePreviews();
 }
@@ -4548,6 +4566,16 @@ function handleSimpleProductUpload(e) {
   const matchedCat = cats.find(c => c.id === category);
   const categoryLabel = matchedCat ? matchedCat.label : 'Furniture';
 
+  const allVariants = [{ size, price }];
+  document.querySelectorAll('#upExtraSizesContainer .up-extra-size-row').forEach(row => {
+    const s = row.querySelector('.up-extra-size')?.value.trim();
+    const p = Number(row.querySelector('.up-extra-price')?.value || 0);
+    if (s && p > 0) allVariants.push({ size: s, price: p });
+  });
+
+  const isVariable = allVariants.length > 1;
+  const minPrice = Math.min(...allVariants.map(v => v.price));
+
   const catalog = getAdminProducts();
   const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'furniture-item';
   const newProd = {
@@ -4557,11 +4585,11 @@ function handleSimpleProductUpload(e) {
     category,
     categoryLabel,
     badge: '',
-    price,
+    price: minPrice,
     oldPrice: null,
-    sizes: [size],
-    pricingMode: 'simple',
-    variants: [],
+    sizes: allVariants.map(v => v.size),
+    pricingMode: isVariable ? 'variable' : 'simple',
+    variants: isVariable ? allVariants : [],
     img: uploadedProductImages[0],
     gallery: [...uploadedProductImages],
     tagline: '',
