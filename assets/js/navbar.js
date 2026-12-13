@@ -370,6 +370,19 @@
     }
     document.body.insertAdjacentHTML('beforeend', footerHtml);
 
+    const waNumber = HPF_CONFIG.whatsapp?.number || '923126641104';
+    const waFloatHtml = `
+      <a href="https://wa.me/${safeEsc(waNumber)}?text=${encodeURIComponent("Hello Hussnain Premium Furniture! I'd like to inquire about your furniture.")}"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="floating-whatsapp-btn"
+         aria-label="Chat with us on WhatsApp"
+         title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+    `;
+    document.body.insertAdjacentHTML('beforeend', waFloatHtml);
+
     const nav = document.getElementById('pillNavbar');
     window.addEventListener('scroll', () => {
       if (window.scrollY > 30) {
