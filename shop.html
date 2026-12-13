@@ -124,7 +124,11 @@
       } else if (catParam) {
         activeCategory = catParam;
       }
-      renderShopCategoryPills();
+      try {
+        renderShopCategoryPills();
+      } catch (e) {
+        console.warn('Category pills notice:', e);
+      }
 
       document.querySelectorAll('.cat-pill-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.category === activeCategory);
