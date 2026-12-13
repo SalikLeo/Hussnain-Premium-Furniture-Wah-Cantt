@@ -766,15 +766,12 @@ function renderUserProfileModalContent() {
                     <strong style="font-size: 0.96rem; color: #111111;">Rs. ${Number(total).toLocaleString('en-PK')}</strong>
                   </div>
 
-                  <div class="user-order-actions">
-                    <button type="button" class="btn-user-action" onclick="openUserReceiptModal('${esc(orderId)}')" title="View 80mm Receipt">
+                  <div class="user-order-actions" style="display: flex; gap: 8px;">
+                    <button type="button" class="btn-user-action" onclick="openUserReceiptModal('${esc(orderId)}')" title="View 80mm Receipt" style="background: #111111; color: #ffffff; border-color: #111111; padding: 7px 14px; font-weight: 700;">
                       <i class="fas fa-receipt"></i> Receipt
                     </button>
-                    <button type="button" class="btn-user-action" onclick="openUserWhatsAppSupport('${esc(orderId)}')" title="Track via WhatsApp">
+                    <button type="button" class="btn-user-action" onclick="openUserWhatsAppSupport('${esc(orderId)}')" title="Track via WhatsApp" style="background: #16a34a; color: #ffffff; border-color: #16a34a; padding: 7px 14px; font-weight: 700;">
                       <i class="fab fa-whatsapp"></i> Track
-                    </button>
-                    <button type="button" class="btn-user-action" onclick="reorderCustomerOrder('${esc(orderId)}')" title="Re-order items">
-                      <i class="fas fa-rotate-right"></i> Buy Again
                     </button>
                   </div>
                 </div>
