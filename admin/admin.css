@@ -3449,3 +3449,37 @@ body, button, input, select, textarea, table, th, td {
   opacity: 0.55;
   cursor: not-allowed;
 }
+
+/* Automatic # row-number column across all admin tables */
+.admin-orders-table {
+  counter-reset: adminRowNum;
+}
+.admin-orders-table thead tr::before {
+  content: "#";
+  display: table-cell;
+  width: 44px;
+  padding: 13px 12px;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+.admin-orders-table tbody tr {
+  counter-increment: adminRowNum;
+}
+.admin-orders-table tbody tr::before {
+  content: counter(adminRowNum);
+  display: table-cell;
+  width: 44px;
+  padding: 14px 12px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #64748b;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
