@@ -283,7 +283,7 @@
         </div>
 
         <div class="footer-bottom">
-          <div>&copy; 2026 Hussnain Premium Furniture. Crafted in Pakistan.</div>
+          <div>&copy; 2026 Hussnain Premium Furniture. Crafted in Pakistan. <span style="opacity: 0.45; margin: 0 6px;">&bull;</span> Designed by PrimeSoft: 0309-5369472</div>
           <div style="display: flex; gap: 18px; flex-wrap: wrap;">
             <a href="terms.html">Terms &amp; Conditions</a>
             <span style="opacity: 0.35;">&bull;</span>
