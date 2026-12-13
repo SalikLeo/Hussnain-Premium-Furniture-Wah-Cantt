@@ -2172,7 +2172,8 @@ body > main > section:first-of-type,
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
-  color: #666666 !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.38);
 }
 
 .product-card-wishlist.active,
