@@ -4239,6 +4239,7 @@ function handleProductSearch() {
 }
 
 function toggleProductStock(productId) {
+  if (!confirm('Are you sure you want to change the stock status?')) return;
   const products = getAdminProducts();
   const prod = products.find(p => String(p.id) === String(productId));
   if (!prod) return;
