@@ -223,7 +223,7 @@ h1, h2, h3, h4, h5, h6 {
   height: 64px;
   margin: 0 auto;
   padding: 0 24px;
-  background: rgba(252, 251, 245, 0.62);
+  background: rgba(252, 251, 245, 0.48);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   border: 1px solid rgba(17, 17, 17, 0.08);
@@ -236,7 +236,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .pill-navbar.scrolled {
-  background: rgba(252, 251, 245, 0.78);
+  background: rgba(252, 251, 245, 0.64);
   box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.12);
 }
 
