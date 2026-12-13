@@ -1,30 +1,42 @@
 /**
- * REV MOTO — Modern Store Engine & Configuration
- * Luxury Hyper-EV Aesthetic, Floating Cart Dock, Bezier Flying Animations
+ * HUSSNAIN. (Hussnain Premium Furniture) — Store Engine & Configuration
+ * Minimal Pakistani Solid-Wood & Contemporary Furniture Store
  */
 
-const RM_CONFIG = {
+function escapeHtml(str) {
+  if (str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+const HPF_CONFIG = {
   brand: {
-    name: 'REV MOTO',
-    tagline: 'NEXT-GEN PROTECTION. BUILT FOR SPEED.',
-    email: 'revmoto.pk@gmail.com',
-    phone: '0337-4249450',
-    displayPhone: '0337-4249450',
-    address: 'Sialkot Manufacturing District, Punjab, Pakistan',
+    name: 'HUSSNAIN.',
+    fullName: 'Hussnain Premium Furniture',
+    tagline: 'TIMELESS PAKISTANI CRAFT. MINIMAL FORM.',
+    email: 'info@hussnainpremiumfurniture.store',
+    phone: '0312-6641104',
+    displayPhone: '0312-6641104',
+    address: 'Wah Cantt, Punjab, Pakistan',
     established: '2026',
-    instagram: 'https://www.instagram.com/revmoto.pk',
+    instagram: 'https://www.instagram.com/hussnainpremiumfurniture',
   },
   whatsapp: {
-    number: '923374249450',
-    defaultMessage: 'Hello Rev Moto! I am inquiring about your motorcycle armor and riding gear collection.',
+    number: '923126641104',
+    defaultMessage: 'Hello Hussnain Premium Furniture! I am inquiring about your solid-wood and contemporary furniture collection.',
   },
   cod: {
     label: 'Cash on Delivery (COD)',
-    instructions: 'Pay cash directly to the courier upon delivery at your doorstep.',
+    instructions: 'Pay cash directly upon doorstep delivery, or arrange bank transfer for bespoke freight orders.',
   },
   delivery: {
-    standard: { label: 'Standard Tracked Delivery (3–5 Days)', price: 350 },
-    cost: 350,
+    standard: { label: 'Standard Nationwide Freight (5–7 Days)', price: 2500 },
+    cost: 2500,
+    freeThreshold: 75000,
   },
   currency: {
     code: 'PKR',
@@ -32,352 +44,762 @@ const RM_CONFIG = {
   },
   categories: [
     {
-      id: 'apparel',
-      label: 'Jackets & Apparel',
-      shortLabel: 'Jackets',
-      icon: 'fa-vest',
-      desc: 'Breathable ballistic mesh jackets with CE Level-2 armor plates and cooling vents.',
-      image: 'assets/images/jacket_cyber.jpg',
-      sub: [
-        { id: 'jackets', label: 'Armored Jackets', icon: 'fa-vest' },
-        { id: 'pants', label: 'Riding Pants', icon: 'fa-socks' },
-        { id: 'tees', label: 'Rider T-Shirts', icon: 'fa-tshirt' },
-      ],
+      id: 'sofas',
+      label: 'Sofas & Loungers',
+      shortLabel: 'Sofas',
+      icon: 'fa-couch',
+      desc: 'Hand-built solid walnut and kiln-dried hardwood sofas upholstered in breathable bouclé and linen.',
+      image: 'assets/images/prod-sofa-walnut.png',
     },
     {
-      id: 'gloves',
-      label: 'Motorcycle Gloves',
-      shortLabel: 'Gloves',
-      icon: 'fa-mitten',
-      desc: 'Molded carbon knuckle protectors, palm sliders, and touchscreen fingertips.',
-      image: 'assets/images/gloves_carbon.jpg',
-      sub: [
-        { id: 'race-gloves', label: 'Carbon Fiber Gloves', icon: 'fa-hand-paper' },
-        { id: 'winter-gloves', label: 'Thermal Winter Gloves', icon: 'fa-mitten' },
-      ],
+      id: 'dining',
+      label: 'Dining Tables & Consoles',
+      shortLabel: 'Dining',
+      icon: 'fa-utensils',
+      desc: 'Seasoned Chiniot sheesham dining sets and travertine coffee tables crafted for generational gatherings.',
+      image: 'assets/images/prod-dining-sheesham.png',
     },
     {
-      id: 'packs',
-      label: 'Tank Bags & Packs',
-      shortLabel: 'Bags',
-      icon: 'fa-box',
-      desc: 'Durable ballistic fabric with strong magnetic tank mounts and waterproof construction.',
-      image: 'assets/images/tankbag.jpeg',
-      sub: [
-        { id: 'tank-pack', label: 'Magnetic Tank Bags', icon: 'fa-box' },
-        { id: 'saddle-pack', label: 'Waterproof Saddlebags', icon: 'fa-archive' },
-      ],
+      id: 'chairs',
+      label: 'Chairs & Stools',
+      shortLabel: 'Chairs',
+      icon: 'fa-chair',
+      desc: 'Sculptural lounge chairs, hand-woven cane armchairs, and solid teak counter stools.',
+      image: 'assets/images/hero-chair.png',
     },
     {
-      id: 'masks',
-      label: 'Face Masks & Balaclavas',
-      shortLabel: 'Masks',
-      icon: 'fa-mask',
-      desc: 'Anti-fog exhale check valves with carbon dust filtration for clear vision.',
-      image: 'assets/images/halfmask.jpeg',
-      sub: [
-        { id: 'half-mask', label: 'Anti-Fog Face Masks', icon: 'fa-head-side-mask' },
-        { id: 'balaclava', label: 'Thermal Balaclavas', icon: 'fa-head-side-mask' },
-      ],
+      id: 'beds',
+      label: 'Bedroom & Storage',
+      shortLabel: 'Bedroom',
+      icon: 'fa-bed',
+      desc: 'Low-profile solid wood platform beds and fluted oak sideboards with soft-close joinery.',
+      image: 'assets/images/prod-bed-chiniot.png',
+    },
+    {
+      id: 'lighting',
+      label: 'Lighting & Decor',
+      shortLabel: 'Lighting',
+      icon: 'fa-lightbulb',
+      desc: 'Warm brushed brass and bentwood architectural lighting designed to anchor calm living spaces.',
+      image: 'assets/images/prod-lamp-brass.png',
     },
   ],
 };
 
-/* ── Flagship Products Catalog ── */
+// Backwards-compatible alias for any page referencing RM_CONFIG
+const RM_CONFIG = HPF_CONFIG;
 
 // ── DYNAMIC STORE SETTINGS (LOADED FROM ADMIN SETTINGS) ──
 try {
-  const dynamicSettings = JSON.parse(localStorage.getItem('revmoto_store_settings') || '{}');
+  const rawSettings = localStorage.getItem('hpf_store_settings') || localStorage.getItem('revmoto_store_settings') || '{}';
+  const dynamicSettings = JSON.parse(rawSettings);
   if (dynamicSettings.deliveryFee !== undefined && dynamicSettings.deliveryFee !== '') {
     const fee = Number(dynamicSettings.deliveryFee);
-    RM_CONFIG.delivery.cost = fee;
-    RM_CONFIG.delivery.standard.price = fee;
+    if (!Number.isNaN(fee)) {
+      HPF_CONFIG.delivery.cost = fee;
+      HPF_CONFIG.delivery.standard.price = fee;
+    }
+  }
+  if (dynamicSettings.freeShippingThreshold !== undefined && dynamicSettings.freeShippingThreshold !== '') {
+    const threshold = Number(dynamicSettings.freeShippingThreshold);
+    if (!Number.isNaN(threshold)) {
+      HPF_CONFIG.delivery.freeThreshold = threshold;
+    }
   }
   if (dynamicSettings.deliveryLabel) {
-    RM_CONFIG.delivery.standard.label = dynamicSettings.deliveryLabel;
+    HPF_CONFIG.delivery.standard.label = dynamicSettings.deliveryLabel;
   }
   if (dynamicSettings.phone) {
-    RM_CONFIG.brand.phone = dynamicSettings.phone;
-    RM_CONFIG.brand.displayPhone = dynamicSettings.phone;
+    HPF_CONFIG.brand.phone = dynamicSettings.phone;
+    HPF_CONFIG.brand.displayPhone = dynamicSettings.phone;
   }
   if (dynamicSettings.whatsapp) {
-    RM_CONFIG.whatsapp.number = String(dynamicSettings.whatsapp).replace(/\D/g, '');
+    HPF_CONFIG.whatsapp.number = String(dynamicSettings.whatsapp).replace(/\D/g, '');
   }
   if (dynamicSettings.email) {
-    RM_CONFIG.brand.email = dynamicSettings.email;
+    HPF_CONFIG.brand.email = dynamicSettings.email;
   }
   if (dynamicSettings.address) {
-    RM_CONFIG.brand.address = dynamicSettings.address;
+    HPF_CONFIG.brand.address = dynamicSettings.address;
   }
-  RM_CONFIG.isStoreClosed = dynamicSettings.isStoreClosed === true || localStorage.getItem('revmoto_store_closed') === 'true';
-  RM_CONFIG.closedNotice = dynamicSettings.closedNotice || localStorage.getItem('revmoto_closed_notice') || 'We are currently pausing new orders for inventory restocking. Resuming shortly!';
+  HPF_CONFIG.isStoreClosed = dynamicSettings.isStoreClosed === true || localStorage.getItem('hpf_store_closed') === 'true';
+  HPF_CONFIG.closedNotice = dynamicSettings.closedNotice || localStorage.getItem('hpf_closed_notice') || 'We are currently pausing new orders for workshop scheduling. Resuming shortly!';
 } catch (e) {}
 
+/* ── Curated Pakistani Solid-Wood & Contemporary Furniture Catalog ── */
 const MASTER_PRODUCTS = [
   {
-    id: 'rm-cyber-jacket-01',
-    name: 'Armored Mesh Riding Jacket',
-    slug: 'armored-mesh-riding-jacket',
+    id: 'hpf-chiato-chair-01',
+    name: 'Chiato Boucle Lounge Chair',
+    slug: 'chiato-boucle-lounge-chair',
     inStock: true,
-    category: 'jackets',
-    subcategory: 'apparel',
-    categoryLabel: 'Riding Jackets',
-    price: 14500,
-    oldPrice: 18000,
+    category: 'chairs',
+    subcategory: 'chairs',
+    categoryLabel: 'Chairs & Stools',
+    price: 48500,
+    oldPrice: 56000,
     rating: 5.0,
-    reviews: 48,
-    img: 'assets/images/jacket_cyber.jpg',
+    reviews: 34,
+    img: 'assets/images/hero-chair.png',
     images: [
-      'assets/images/jacket_cyber.jpg',
-      'assets/images/hero_electric_bike.jpg',
-      'assets/images/jacket.jpeg',
+      'assets/images/hero-chair.png',
+      'assets/images/prod-chair-cane.png',
     ],
-    sizes: ['M (38-40")', 'L (41-43")', 'XL (44-46")', 'XXL (47-49")'],
+    dimensions: '76 cm W × 82 cm D × 74 cm H (Seat Height: 41 cm)',
+    sizes: ['Ivory Boucle / Natural Sheesham', 'Warm Oat / Dark Walnut', 'Sand Linen / Smoked Oak'],
     variants: [
-      { size: 'M (38-40")', price: 14500, oldPrice: 18000, stock: 4 },
-      { size: 'L (41-43")', price: 15200, oldPrice: 18800, stock: 6 },
-      { size: 'XL (44-46")', price: 15800, oldPrice: 19500, stock: 5 },
-      { size: 'XXL (47-49")', price: 16500, oldPrice: 20500, stock: 2 },
+      { size: 'Ivory Boucle / Natural Sheesham', price: 48500, oldPrice: 56000, stock: 6 },
+      { size: 'Warm Oat / Dark Walnut', price: 51500, oldPrice: 59000, stock: 5 },
+      { size: 'Sand Linen / Smoked Oak', price: 53000, oldPrice: 61000, stock: 4 },
     ],
-    colors: ['#0d0e12', '#1a1d26'],
-    stock: { 'M (38-40")': 4, 'L (41-43")': 6, 'XL (44-46")': 5, 'XXL (47-49")': 2 },
-    totalStock: 17,
-    tagline: 'Molded Carbon Armor Plates · High-Flow Airflow Mesh · 360° Reflective',
-    desc: 'The pinnacle of motorcycle street armor. Features genuine vacuum-infused carbon fiber shoulder impact shields, ultra-durable 1000D ballistic mesh chassis for maximum hot-climate airflow, and internal pockets for CE Level-2 memory armor. Waterproof storm zippers seal against wind at highway speeds.',
+    colors: ['#f5f2eb', '#7c583c', '#3d3028'],
+    stock: { 'Ivory Boucle / Natural Sheesham': 6, 'Warm Oat / Dark Walnut': 5, 'Sand Linen / Smoked Oak': 4 },
+    totalStock: 15,
+    tagline: 'Solid Seasoned Hardwood · Heavyweight Bouclé · Hand-Turned Legs',
+    desc: 'Designed for unhurried reading corners and calm living rooms. The Chiato Lounge Chair pairs a sculptural solid-wood frame crafted in Wah Cantt with high-resilience foam wrapped in textured ivory bouclé.',
     features: [
-      'Sculpted carbon fiber shoulder and elbow slider plates',
-      'High-velocity 3D ballistic polyester airflow mesh',
-      '360° reflective piping with 3M Scotchlite nighttime visibility',
-      'Interior waterproof tech pocket with magnetic cable passthrough',
-      'Pre-curved ergonomic race contour prevents tank bunching',
+      'Kiln-dried solid Pakistani hardwood frame with mortise-and-tenon joinery',
+      '520 GSM heavy-weave bouclé upholstery with stain-resistant finish',
+      'Ergonomic reclined pitch for sustained lumbar comfort',
+      'Hand-rubbed matte beeswax and natural oil wood protection',
+      'Dimensions: 76 cm W × 82 cm D × 74 cm H',
     ],
     featured: true,
   },
   {
-    id: 'rm-carbon-gloves-01',
-    name: 'Carbon Fiber Riding Gloves',
-    slug: 'carbon-fiber-riding-gloves',
+    id: 'hpf-miro-sofa-01',
+    name: 'Miro 3-Seater Walnut Sofa',
+    slug: 'miro-3-seater-walnut-sofa',
     inStock: true,
-    category: 'race-gloves',
-    subcategory: 'gloves',
-    categoryLabel: 'Motorcycle Gloves',
-    price: 5200,
-    oldPrice: 6500,
+    category: 'sofas',
+    subcategory: 'sofas',
+    categoryLabel: 'Sofas & Loungers',
+    price: 145000,
+    oldPrice: 168000,
     rating: 4.9,
-    reviews: 64,
-    img: 'assets/images/gloves_carbon.jpg',
-    images: [
-      'assets/images/gloves_carbon.jpg',
-      'assets/images/hero_electric_bike.jpg',
-      'assets/images/glove.jpeg',
-    ],
-    sizes: ['M (Palm 8.0-8.5")', 'L (Palm 8.5-9.0")', 'XL (Palm 9.0-9.5")'],
-    variants: [
-      { size: 'M (Palm 8.0-8.5")', price: 5200, oldPrice: 6500, stock: 12 },
-      { size: 'L (Palm 8.5-9.0")', price: 5500, oldPrice: 6900, stock: 15 },
-      { size: 'XL (Palm 9.0-9.5")', price: 5900, oldPrice: 7400, stock: 8 },
-    ],
-    colors: ['#090a0d'],
-    stock: { 'M (Palm 8.0-8.5")': 12, 'L (Palm 8.5-9.0")': 15, 'XL (Palm 9.0-9.5")': 8 },
-    totalStock: 35,
-    tagline: 'Carbon Knuckle Shield · Palm Slider · Touchscreen Controls',
-    desc: 'Crafted for instant throttle sensitivity and high-level protection. Molded carbon-fiber knuckles with shock-absorbing silicone gel underlay deflect impacts, while palm sliders protect scaphoid bones. Full touchscreen capacitive leather on index and thumb.',
-    features: [
-      'Ergonomic carbon-fiber knuckle carapace with micro-air intakes',
-      'Integrated titanium scaphoid palm slider pucks',
-      'Perforated goat leather and 3D air-mesh hybrid construction',
-      'Conductive SmartTouch fingertips for smartphone cockpit navigation',
-      'Reinforced Kevlar double-needle abrasion seams',
-    ],
-    featured: true,
-  },
-  {
-    id: 'rm-nomad-tankbag-01',
-    name: 'Magnetic Tank Bag (Modular)',
-    slug: 'magnetic-tank-bag-18l',
-    category: 'tank-pack',
-    subcategory: 'packs',
-    categoryLabel: 'Tank Bags & Packs',
-    price: 8900,
-    oldPrice: 10500,
-    rating: 4.9,
-    reviews: 31,
-    img: 'assets/images/tankbag.jpeg',
-    images: [
-      'assets/images/tankbag.jpeg',
-      'assets/images/hero_electric_bike.jpg',
-    ],
-    sizes: ['14L Streamline Urban', '18L Expandable Modular', '24L Long-Haul Touring'],
-    variants: [
-      { size: '14L Streamline Urban', price: 8200, oldPrice: 9900, stock: 10 },
-      { size: '18L Expandable Modular', price: 8900, oldPrice: 10500, stock: 14 },
-      { size: '24L Long-Haul Touring', price: 9800, oldPrice: 11900, stock: 6 },
-    ],
-    colors: ['#0e1017'],
-    stock: { '14L Streamline Urban': 10, '18L Expandable Modular': 14, '24L Long-Haul Touring': 6 },
-    totalStock: 30,
-    tagline: 'Strong Shielded Magnets · Transparent Map Window · Shoulder Strap',
-    desc: 'Engineered for daily commuting and highway touring. Features 4 ultra-strong neodymium magnetic flaps that grip any steel tank firmly even at highway speeds. Expands smoothly from 12L to 18L with waterproof zippers and converts into a convenient shoulder bag off the bike.',
-    features: [
-      'Shielded rare-earth magnets will not interfere with phone electronics',
-      'Touch-responsive cockpit HUD window for navigation devices',
-      'Includes 100% submersible neon storm cover with reflective detailing',
-      'Quick-release magnetic Fidlock chest strap conversion',
-      'Non-abrasive silicone base protects motorcycle clear coats',
-    ],
-    featured: true,
-  },
-  {
-    id: 'rm-phantom-mask-01',
-    name: 'Anti-Fog Riding Face Mask',
-    slug: 'anti-fog-riding-face-mask',
-    category: 'half-mask',
-    subcategory: 'masks',
-    categoryLabel: 'Face Masks',
-    price: 2600,
-    oldPrice: 3200,
-    rating: 4.8,
-    reviews: 52,
-    img: 'assets/images/halfmask.jpeg',
-    images: [
-      'assets/images/halfmask.jpeg',
-    ],
-    sizes: ['Standard (Single PM0.1 Filter)', 'Twin-Pack (3x Carbon Filters)', 'Winter Pro (Thermal + 5x Filters)'],
-    variants: [
-      { size: 'Standard (Single PM0.1 Filter)', price: 2600, oldPrice: 3200, stock: 25 },
-      { size: 'Twin-Pack (3x Carbon Filters)', price: 3300, oldPrice: 4000, stock: 15 },
-      { size: 'Winter Pro (Thermal + 5x Filters)', price: 4100, oldPrice: 5000, stock: 10 },
-    ],
-    colors: ['#0a0b10'],
-    stock: { 'Standard (Single PM0.1 Filter)': 25, 'Twin-Pack (3x Carbon Filters)': 15, 'Winter Pro (Thermal + 5x Filters)': 10 },
-    totalStock: 50,
-    tagline: 'Dual Rapid Exhale Valves · Replaceable Carbon Filter · Windproof',
-    desc: 'Eliminates helmet visor fogging while filtering road dust, exhaust smog, and cold highway winds. Dual directional check valves vent warm moist breath downward while keeping icy headwinds out.',
-    features: [
-      'Medical-grade windproof thermal neoprene contour',
-      'Dual rapid-flow one-way exhale check valves prevent visor condensation',
-      'Includes 3x multi-layer activated carbon PM0.1 filtration inserts',
-      'Pliable aluminum memory nose bridge clamp for an airtight seal',
-      'Low-profile contour fits comfortably under any full-face helmet chin bar',
-    ],
-    featured: true,
-  },
-  {
-    id: 'rm-heritage-tee-01',
-    name: 'Heavyweight Rider T-Shirt',
-    slug: 'heavyweight-rider-tshirt',
-    category: 'tees',
-    subcategory: 'apparel',
-    categoryLabel: 'Streetwear',
-    price: 3200,
-    oldPrice: 3900,
-    rating: 5.0,
-    reviews: 29,
-    img: 'assets/images/tshirt.jpeg',
-    images: [
-      'assets/images/tshirt.jpeg',
-    ],
-    sizes: ['S (Drop Shoulder)', 'M (Drop Shoulder)', 'L (Drop Shoulder)', 'XL (Drop Shoulder)'],
-    variants: [
-      { size: 'S (Drop Shoulder)', price: 3200, oldPrice: 3900, stock: 8 },
-      { size: 'M (Drop Shoulder)', price: 3200, oldPrice: 3900, stock: 14 },
-      { size: 'L (Drop Shoulder)', price: 3450, oldPrice: 4200, stock: 16 },
-      { size: 'XL (Drop Shoulder)', price: 3650, oldPrice: 4400, stock: 10 },
-    ],
-    colors: ['#08090d', '#f1f5f9'],
-    stock: { 'S (Drop Shoulder)': 8, 'M (Drop Shoulder)': 14, 'L (Drop Shoulder)': 16, 'XL (Drop Shoulder)': 10 },
-    totalStock: 48,
-    tagline: '320 GSM Combed Cotton · Water-Resistant Finish · Relaxed Fit',
-    desc: 'The luxury off-bike essential. Cut in a tailored streetwear drop-shoulder silhouette using 320 GSM heavyweight combed cotton that repels light road splash and holds its structure wash after wash.',
-    features: [
-      'Ultra-dense 320 GSM combed ring-spun cotton fabric',
-      'Hydrophobic nano-coating sheds road spray and dirt',
-      'High-density silicone Rev Moto cyber insignia on chest',
-      'Reinforced ribbed crew collar that never loses shape',
-      'Reflective micro-tag on rear hem for nighttime walking visibility',
-    ],
-    featured: true,
-  },
-  {
-    id: 'rm-stealth-jacket-02',
-    name: 'All-Weather Armored Riding Jacket',
-    slug: 'all-weather-armored-riding-jacket',
-    category: 'jackets',
-    subcategory: 'apparel',
-    categoryLabel: 'Riding Jackets',
-    price: 11800,
-    oldPrice: 14500,
-    rating: 4.9,
-    reviews: 36,
-    img: 'assets/images/jacket.jpeg',
-    images: [
-      'assets/images/jacket.jpeg',
-      'assets/images/jacket_cyber.jpg',
-    ],
-    sizes: ['M (38-40")', 'L (41-43")', 'XL (44-46")', 'XXL (47-49")'],
-    variants: [
-      { size: 'M (38-40")', price: 11800, oldPrice: 14500, stock: 5 },
-      { size: 'L (41-43")', price: 12400, oldPrice: 15200, stock: 8 },
-      { size: 'XL (44-46")', price: 12900, oldPrice: 15800, stock: 7 },
-      { size: 'XXL (47-49")', price: 13500, oldPrice: 16500, stock: 3 },
-    ],
-    colors: ['#0b0c10'],
-    stock: { 'M (38-40")': 5, 'L (41-43")': 8, 'XL (44-46")': 7, 'XXL (47-49")': 3 },
-    totalStock: 23,
-    tagline: 'Cordura 600D Chassis · Removable Warm Liner · CE Armor Included',
-    desc: 'Engineered for all-season versatility and maximum abrasion protection across Pakistani highways and urban roads. Features a 600D Cordura shell with reinforced panels, removable quilted thermal liner for cold nights, and integrated CE Level-2 shoulder and elbow impact protectors with high-density spine defense.',
-    features: [
-      'Heavy-duty 600D abrasion-resistant Cordura textile construction',
-      'CE Level-2 certified removable armor at elbows, shoulders, and spine',
-      'Detachable quilted thermal liner for year-round temperature control',
-      'Adjustable waist straps and bicep tensioners for wind-defying fit',
-      'Multiple exterior waterproof utility pockets with high-vis reflective accents',
-    ],
-    featured: true,
-  },
-  {
-    id: 'rm-pro-gloves-02',
-    name: 'Street Grip Riding Gloves',
-    slug: 'street-grip-riding-gloves',
-    category: 'race-gloves',
-    subcategory: 'gloves',
-    categoryLabel: 'Motorcycle Gloves',
-    price: 4200,
-    oldPrice: 5200,
-    rating: 4.8,
     reviews: 42,
-    img: 'assets/images/glove.jpeg',
+    img: 'assets/images/prod-sofa-walnut.png',
     images: [
-      'assets/images/glove.jpeg',
-      'assets/images/gloves_carbon.jpg',
+      'assets/images/prod-sofa-walnut.png',
+      'assets/images/prod-table-marble.png',
     ],
-    sizes: ['M (Palm 8.0-8.5")', 'L (Palm 8.5-9.0")', 'XL (Palm 9.0-9.5")'],
+    dimensions: '218 cm W × 92 cm D × 78 cm H (Seat Depth: 60 cm)',
+    sizes: ['3-Seater · Dark Walnut', '3-Seater · Natural Sheesham', 'L-Sectional · Smoked Oak'],
     variants: [
-      { size: 'M (Palm 8.0-8.5")', price: 4200, oldPrice: 5200, stock: 10 },
-      { size: 'L (Palm 8.5-9.0")', price: 4500, oldPrice: 5500, stock: 14 },
-      { size: 'XL (Palm 9.0-9.5")', price: 4800, oldPrice: 5900, stock: 9 },
+      { size: '3-Seater · Dark Walnut', price: 145000, oldPrice: 168000, stock: 4 },
+      { size: '3-Seater · Natural Sheesham', price: 142000, oldPrice: 164000, stock: 3 },
+      { size: 'L-Sectional · Smoked Oak', price: 195000, oldPrice: 225000, stock: 2 },
     ],
-    colors: ['#0f1015'],
-    stock: { 'M (Palm 8.0-8.5")': 10, 'L (Palm 8.5-9.0")': 14, 'XL (Palm 9.0-9.5")': 9 },
-    totalStock: 33,
-    tagline: 'Molded Knuckle Guards · Silicone Non-Slip Grip · Airflow Vents',
-    desc: 'Daily street-riding performance with exceptional throttle feel. Incorporates molded protective knuckle guards with ventilation inlets, silicone grip prints on fingertips for positive clutch and brake lever engagement, and elastic wrist closure.',
+    colors: ['#5c4033', '#d6cfc4'],
+    stock: { '3-Seater · Dark Walnut': 4, '3-Seater · Natural Sheesham': 3, 'L-Sectional · Smoked Oak': 2 },
+    totalStock: 9,
+    tagline: 'Solid Walnut Plinth · Feather-Blend Cushions · Breathable Linen',
+    desc: 'An architectural centerpiece with clean horizontal lines and a recessed solid walnut base. Built on a seasoned timber chassis with pocket-sprung seating and removable linen-blend cushion covers.',
     features: [
-      'Molded composite knuckle shields with forced-air cooling vents',
-      'Microfiber suede palm reinforced with non-slip silicone traction patterns',
-      'SmartTouch capacitive threading for easy phone and GPS control',
-      'Pre-curved anatomical finger tailoring eliminates grip fatigue',
-      'Quick-release TPR hook-and-loop cuff closure',
+      'Solid Pakistani walnut plinth base with mitered corner joints',
+      'High-density HR foam core topped with plush feather-down wrap',
+      'Zippered removable cushion covers for effortless dry-cleaning',
+      'No-sag sinuous steel spring suspension rated for 15+ years',
+      'Dimensions: 218 cm W × 92 cm D × 78 cm H',
     ],
+    featured: true,
+  },
+  {
+    id: 'hpf-margalla-stool-01',
+    name: 'Margalla Teak Counter Stool',
+    slug: 'margalla-teak-counter-stool',
+    inStock: true,
+    category: 'chairs',
+    subcategory: 'chairs',
+    categoryLabel: 'Chairs & Stools',
+    price: 22500,
+    oldPrice: 27000,
+    rating: 4.9,
+    reviews: 28,
+    img: 'assets/images/prod-stool-teak.png',
+    images: [
+      'assets/images/prod-stool-teak.png',
+      'assets/images/hero-chair.png',
+    ],
+    dimensions: '42 cm W × 40 cm D × 66 cm H (Counter Height)',
+    sizes: ['Counter 66 cm · Natural Teak', 'Bar 76 cm · Dark Walnut', 'Counter 66 cm · Smoked Oak'],
+    variants: [
+      { size: 'Counter 66 cm · Natural Teak', price: 22500, oldPrice: 27000, stock: 12 },
+      { size: 'Bar 76 cm · Dark Walnut', price: 24500, oldPrice: 29000, stock: 8 },
+      { size: 'Counter 66 cm · Smoked Oak', price: 23500, oldPrice: 28000, stock: 10 },
+    ],
+    colors: ['#9c6b43', '#4e3629'],
+    stock: { 'Counter 66 cm · Natural Teak': 12, 'Bar 76 cm · Dark Walnut': 8, 'Counter 66 cm · Smoked Oak': 10 },
+    totalStock: 30,
+    tagline: 'Saddle-Carved Seat · Brushed Brass Footrest · Solid Teak',
+    desc: 'Minimalist kitchen island seating inspired by Margalla ridge contours. Features an ergonomically dished solid teak seat and a protective brushed brass kick-plate along the front stretcher.',
+    features: [
+      '100% solid Burma-grade teak with rich natural grain',
+      'CNC-contoured & hand-sanded saddle seat for long comfort',
+      'Reinforced brushed brass footrest guard prevents scuffing',
+      'Arrives fully assembled with felt floor glides installed',
+      'Dimensions: 42 cm W × 40 cm D × 66 cm H',
+    ],
+    featured: true,
+  },
+  {
+    id: 'hpf-chiniot-dining-01',
+    name: 'Chiniot Sheesham Dining Set',
+    slug: 'chiniot-sheesham-dining-set',
+    inStock: true,
+    category: 'dining',
+    subcategory: 'dining',
+    categoryLabel: 'Dining Tables & Consoles',
+    price: 165000,
+    oldPrice: 190000,
+    rating: 5.0,
+    reviews: 25,
+    img: 'assets/images/prod-dining-sheesham.png',
+    images: [
+      'assets/images/prod-dining-sheesham.png',
+      'assets/images/prod-chair-cane.png',
+    ],
+    dimensions: '190 cm L × 95 cm W × 76 cm H (6-Seater Set)',
+    sizes: ['6-Seater · Natural Sheesham', '8-Seater · Dark Walnut', 'Table Only (190 cm) · Smoked Oak'],
+    variants: [
+      { size: '6-Seater · Natural Sheesham', price: 165000, oldPrice: 190000, stock: 3 },
+      { size: '8-Seater · Dark Walnut', price: 210000, oldPrice: 240000, stock: 2 },
+      { size: 'Table Only (190 cm) · Smoked Oak', price: 105000, oldPrice: 122000, stock: 4 },
+    ],
+    colors: ['#7a4f30', '#4a3123'],
+    stock: { '6-Seater · Natural Sheesham': 3, '8-Seater · Dark Walnut': 2, 'Table Only (190 cm) · Smoked Oak': 4 },
+    totalStock: 9,
+    tagline: 'Chiniot Master Joinery · 38 mm Solid Plank Top · Matte PU Seal',
+    desc: 'Heirloom-grade Pakistani rosewood (Sheesham) reimagined with clean contemporary bevels. Includes a 190 cm solid-plank dining table and six sculpted chairs finished in heat- and spill-resistant matte polyurethane.',
+    features: [
+      'Seasoned Chiniot Sheesham hardwood (moisture-cured under 10%)',
+      '38 mm thick solid chamfered tabletop with chamfered under-edge',
+      'Includes 6 matching ergonomic solid-wood dining chairs',
+      'Water-resistant matte satin seal protects against tea & heat marks',
+      'Dimensions: 190 cm L × 95 cm W × 76 cm H',
+    ],
+    featured: true,
+  },
+  {
+    id: 'hpf-lahore-armchair-01',
+    name: 'Lahore Rattan & Walnut Armchair',
+    slug: 'lahore-rattan-walnut-armchair',
+    inStock: true,
+    category: 'chairs',
+    subcategory: 'chairs',
+    categoryLabel: 'Chairs & Stools',
+    price: 38000,
+    oldPrice: 44500,
+    rating: 4.9,
+    reviews: 39,
+    img: 'assets/images/prod-chair-cane.png',
+    images: [
+      'assets/images/prod-chair-cane.png',
+      'assets/images/hero-chair.png',
+    ],
+    dimensions: '64 cm W × 68 cm D × 79 cm H (Arm Height: 61 cm)',
+    sizes: ['Natural Cane / Dark Walnut', 'Natural Cane / Natural Sheesham', 'Black Cane / Smoked Oak'],
+    variants: [
+      { size: 'Natural Cane / Dark Walnut', price: 38000, oldPrice: 44500, stock: 8 },
+      { size: 'Natural Cane / Natural Sheesham', price: 36500, oldPrice: 42500, stock: 10 },
+      { size: 'Black Cane / Smoked Oak', price: 39500, oldPrice: 46000, stock: 6 },
+    ],
+    colors: ['#5a3e2b', '#d4b483'],
+    stock: { 'Natural Cane / Dark Walnut': 8, 'Natural Cane / Natural Sheesham': 10, 'Black Cane / Smoked Oak': 6 },
+    totalStock: 24,
+    tagline: 'Hand-Woven Cane Webbing · Steam-Bent Arms · Breathable Comfort',
+    desc: 'A tribute to mid-century South Asian verandah chairs. Breathable natural rattan webbing is hand-tensioned into a sculpted walnut frame, topped with a tailored cotton-linen seat pad.',
+    features: [
+      'Authentic hand-woven natural rattan cane backrest',
+      'Steam-bent solid walnut armrests with smooth rounded profiles',
+      'Removable tufted linen seat cushion with tie-down straps',
+      'Lightweight yet rigid dowelled frame ideal for living or study',
+      'Dimensions: 64 cm W × 68 cm D × 79 cm H',
+    ],
+    featured: true,
+  },
+  {
+    id: 'hpf-khyber-bed-01',
+    name: 'Khyber Low-Profile Platform Bed',
+    slug: 'khyber-low-profile-platform-bed',
+    inStock: true,
+    category: 'beds',
+    subcategory: 'beds',
+    categoryLabel: 'Bedroom & Storage',
+    price: 135000,
+    oldPrice: 155000,
+    rating: 5.0,
+    reviews: 21,
+    img: 'assets/images/prod-bed-chiniot.png',
+    images: [
+      'assets/images/prod-bed-chiniot.png',
+      'assets/images/prod-sideboard-oak.png',
+    ],
+    dimensions: 'King: 198 cm W × 214 cm L × 92 cm Headboard H',
+    sizes: ['King (72×78") · Natural Sheesham', 'King (72×78") · Dark Walnut', 'Queen (60×78") · Smoked Oak'],
+    variants: [
+      { size: 'King (72×78") · Natural Sheesham', price: 135000, oldPrice: 155000, stock: 4 },
+      { size: 'King (72×78") · Dark Walnut', price: 142000, oldPrice: 162000, stock: 3 },
+      { size: 'Queen (60×78") · Smoked Oak', price: 122000, oldPrice: 140000, stock: 5 },
+    ],
+    colors: ['#7c5438', '#483428'],
+    stock: { 'King (72×78") · Natural Sheesham': 4, 'King (72×78") · Dark Walnut': 3, 'Queen (60×78") · Smoked Oak': 5 },
+    totalStock: 12,
+    tagline: 'Japanese-Inspired Floating Frame · Solid Hardwood Slats · Silent Lock',
+    desc: 'Calm architectural proportions for the modern bedroom. Recessed solid-wood legs create a floating silhouette while heavy-gauge steel corner brackets ensure zero creaking.',
+    features: [
+      'Solid Sheesham or Walnut frame with recessed floating leg geometry',
+      'Slatted hardwood mattress platform eliminates need for box spring',
+      'Angled ergonomic headboard for comfortable evening reading',
+      'Silent felt-lined steel corner brackets for tool-free assembly',
+      'Dimensions: 198 cm W × 214 cm L × 92 cm H (King)',
+    ],
+    featured: true,
+  },
+  {
+    id: 'hpf-janus-lamp-01',
+    name: 'Janus Brass & Bentwood Lamp',
+    slug: 'janus-brass-bentwood-lamp',
+    inStock: true,
+    category: 'lighting',
+    subcategory: 'lighting',
+    categoryLabel: 'Lighting & Decor',
+    price: 18500,
+    oldPrice: 22000,
+    rating: 4.8,
+    reviews: 19,
+    img: 'assets/images/prod-lamp-brass.png',
+    images: [
+      'assets/images/prod-lamp-brass.png',
+      'assets/images/prod-table-marble.png',
+    ],
+    dimensions: '32 cm Shade Ø × 48 cm H (Cord: 180 cm Braided)',
+    sizes: ['Brushed Brass / Dark Walnut', 'Matte Black / Natural Sheesham', 'Brushed Brass / Smoked Oak'],
+    variants: [
+      { size: 'Brushed Brass / Dark Walnut', price: 18500, oldPrice: 22000, stock: 14 },
+      { size: 'Matte Black / Natural Sheesham', price: 17500, oldPrice: 21000, stock: 11 },
+      { size: 'Brushed Brass / Smoked Oak', price: 19500, oldPrice: 23000, stock: 9 },
+    ],
+    colors: ['#c5a059', '#2b211a'],
+    stock: { 'Brushed Brass / Dark Walnut': 14, 'Matte Black / Natural Sheesham': 11, 'Brushed Brass / Smoked Oak': 9 },
+    totalStock: 34,
+    tagline: 'Spun Brass Dome · Steam-Bent Walnut Stem · 2700K Warm Glow',
+    desc: 'Soft ambient illumination for bedside tables and reading consoles. Combines a hand-spun brushed brass dome diffuser with a sculptural bentwood stem and woven fabric cord.',
+    features: [
+      'Hand-spun solid brass shade casts glare-free downward light',
+      'Steam-bent solid walnut neck on a weighted non-slip base',
+      'Includes warm 2700K E27 LED bulb (220V Pakistan standard)',
+      '180 cm braided linen cord with inline tactile rocker switch',
+      'Dimensions: 32 cm Ø × 48 cm H',
+    ],
+    featured: false,
+  },
+  {
+    id: 'hpf-sled-sideboard-01',
+    name: 'Sled Fluted Oak Sideboard',
+    slug: 'sled-fluted-oak-sideboard',
+    inStock: true,
+    category: 'beds',
+    subcategory: 'beds',
+    categoryLabel: 'Bedroom & Storage',
+    price: 89000,
+    oldPrice: 102000,
+    rating: 4.9,
+    reviews: 17,
+    img: 'assets/images/prod-sideboard-oak.png',
+    images: [
+      'assets/images/prod-sideboard-oak.png',
+      'assets/images/prod-dining-sheesham.png',
+    ],
+    dimensions: '160 cm W × 45 cm D × 78 cm H',
+    sizes: ['160 cm · Smoked Oak', '160 cm · Natural Sheesham', '190 cm · Dark Walnut'],
+    variants: [
+      { size: '160 cm · Smoked Oak', price: 89000, oldPrice: 102000, stock: 5 },
+      { size: '160 cm · Natural Sheesham', price: 86000, oldPrice: 98000, stock: 6 },
+      { size: '190 cm · Dark Walnut', price: 104000, oldPrice: 118000, stock: 3 },
+    ],
+    colors: ['#a88967', '#5c422f'],
+    stock: { '160 cm · Smoked Oak': 5, '160 cm · Natural Sheesham': 6, '190 cm · Dark Walnut': 3 },
+    totalStock: 14,
+    tagline: 'Tambour Fluted Doors · Soft-Close Hinges · Adjustable Shelving',
+    desc: 'Tactile fluted wood doors conceal generous dining or media storage. Built with precision soft-close European hinges, solid timber sled legs, and discreet rear cable management.',
+    features: [
+      'Vertical fluted solid-wood door fronts with concealed finger pulls',
+      'Soft-close European hinges and 3 height-adjustable interior shelves',
+      'Rear ventilation and cable pass-through cutouts for media setups',
+      'Solid timber sled base with leveling feet for uneven floors',
+      'Dimensions: 160 cm W × 45 cm D × 78 cm H',
+    ],
+    featured: false,
+  },
+  {
+    id: 'hpf-travertine-table-01',
+    name: 'Travertine & Walnut Coffee Table',
+    slug: 'travertine-walnut-coffee-table',
+    inStock: true,
+    category: 'dining',
+    subcategory: 'dining',
+    categoryLabel: 'Dining Tables & Consoles',
+    price: 54000,
+    oldPrice: 62000,
+    rating: 5.0,
+    reviews: 23,
+    img: 'assets/images/prod-table-marble.png',
+    images: [
+      'assets/images/prod-table-marble.png',
+      'assets/images/prod-sofa-walnut.png',
+    ],
+    dimensions: '115 cm L × 65 cm W × 38 cm H',
+    sizes: ['115 cm · Honed Travertine / Dark Walnut', '115 cm · Honed Travertine / Natural Sheesham', '90 cm Round · Smoked Oak'],
+    variants: [
+      { size: '115 cm · Honed Travertine / Dark Walnut', price: 54000, oldPrice: 62000, stock: 7 },
+      { size: '115 cm · Honed Travertine / Natural Sheesham', price: 52000, oldPrice: 60000, stock: 5 },
+      { size: '90 cm Round · Smoked Oak', price: 49500, oldPrice: 57000, stock: 6 },
+    ],
+    colors: ['#e5dec9', '#4a3525'],
+    stock: { '115 cm · Honed Travertine / Dark Walnut': 7, '115 cm · Honed Travertine / Natural Sheesham': 5, '90 cm Round · Smoked Oak': 6 },
+    totalStock: 18,
+    tagline: 'Honed Natural Travertine · Sculpted Walnut Legs · Sealed Stone',
+    desc: 'Organic stone meets warm Pakistani walnut. A 20 mm honed travertine slab rests securely on interlocking solid walnut legs, sealed against everyday coffee rings.',
+    features: [
+      '20 mm thick honed natural travertine stone top with bullnose edge',
+      'Impregnating matte stone sealer resists spills and staining',
+      'Cross-braced solid walnut base for rock-solid stability',
+      'Each stone slab carries unique natural veining',
+      'Dimensions: 115 cm L × 65 cm W × 38 cm H',
+    ],
+    featured: true,
+  },
+  // ── Additional Sofas ──
+  {
+    id: 'hpf-karakoram-lshape-02',
+    name: 'Karakoram L-Shape Linen Sofa',
+    slug: 'karakoram-l-shape-linen-sofa',
+    category: 'sofas',
+    categoryLabel: 'Sofas & Loungers',
+    price: 195000,
+    oldPrice: 220000,
+    badge: 'Bestseller',
+    inStock: true,
+    img: 'assets/images/prod-sofa-walnut.png',
+    gallery: ['assets/images/prod-sofa-walnut.png'],
+    sizes: ['Left Chaise (108 in)', 'Right Chaise (108 in)'],
+    tagline: 'Generous corner sectional with kiln-dried Sheesham frame',
+    desc: 'Built for spacious Pakistani drawing rooms, featuring high-resilience foam cushions, breathable Belgian linen upholstery, and solid walnut plinth legs.',
+    specs: ['Solid Sheesham inner frame', 'Removable linen cushion covers', 'Dimensions: 274 cm W × 165 cm D × 76 cm H'],
+    featured: false,
+  },
+  {
+    id: 'hpf-indus-2seater-03',
+    name: 'Indus 2-Seater Loveseat',
+    slug: 'indus-2-seater-loveseat',
+    category: 'sofas',
+    categoryLabel: 'Sofas & Loungers',
+    price: 112000,
+    oldPrice: null,
+    badge: 'New',
+    inStock: true,
+    img: 'assets/images/prod-sofa-walnut.png',
+    gallery: ['assets/images/prod-sofa-walnut.png'],
+    sizes: ['Oatmeal Linen', 'Charcoal Velvet'],
+    tagline: 'Compact apartment-friendly two-seater in natural walnut',
+    desc: 'Tailored proportions for modern lounges and bedrooms, crafted with mortise-and-tenon joinery and plush feather-blend back pillows.',
+    specs: ['Kiln-dried walnut base', 'Stain-resistant performance fabric', 'Dimensions: 158 cm W × 86 cm D × 78 cm H'],
+    featured: false,
+  },
+  {
+    id: 'hpf-swat-daybed-04',
+    name: 'Swat Boucle Daybed',
+    slug: 'swat-boucle-daybed',
+    category: 'sofas',
+    categoryLabel: 'Sofas & Loungers',
+    price: 98000,
+    oldPrice: 115000,
+    badge: '',
+    inStock: true,
+    img: 'assets/images/hero-chair.png',
+    gallery: ['assets/images/hero-chair.png'],
+    sizes: ['Ivory Boucle', 'Warm Sand'],
+    tagline: 'Architectural low daybed with sculpted bolster',
+    desc: 'A versatile lounge piece for living rooms or studies, upholstered in tactile boucle over a solid teak platform.',
+    specs: ['Solid teakwood platform', 'Includes cylindrical bolster', 'Dimensions: 195 cm L × 88 cm W × 42 cm H'],
+    featured: false,
+  },
+  {
+    id: 'hpf-lahore-chester-05',
+    name: 'Lahore Minimalist 3-Seater',
+    slug: 'lahore-minimalist-3-seater',
+    category: 'sofas',
+    categoryLabel: 'Sofas & Loungers',
+    price: 158000,
+    oldPrice: null,
+    badge: '',
+    inStock: true,
+    img: 'assets/images/prod-sofa-walnut.png',
+    gallery: ['assets/images/prod-sofa-walnut.png'],
+    sizes: ['Forest Moss', 'Warm Taupe'],
+    tagline: 'Clean-lined 3-seater with recessed solid oak legs',
+    desc: 'Balanced seat depth and supportive lumbar cushions make this a timeless centerpiece for contemporary Pakistani homes.',
+    specs: ['Solid oak & Sheesham frame', 'High-density pocket-spring seat', 'Dimensions: 218 cm W × 90 cm D × 79 cm H'],
+    featured: false,
+  },
+  // ── Additional Dining ──
+  {
+    id: 'hpf-margalla-round-dining-02',
+    name: 'Margalla Round Sheesham Table',
+    slug: 'margalla-round-sheesham-table',
+    category: 'dining',
+    categoryLabel: 'Dining Tables & Consoles',
+    price: 118000,
+    oldPrice: 135000,
+    badge: 'New',
+    inStock: true,
+    img: 'assets/images/prod-dining-sheesham.png',
+    gallery: ['assets/images/prod-dining-sheesham.png'],
+    sizes: ['4-Seater (48 in)', '6-Seater (54 in)'],
+    tagline: 'Sculptural pedestal dining table in solid Sheesham',
+    desc: 'Round dining fosters effortless conversation. Finished in hand-rubbed matte beeswax to highlight natural Pakistani rosewood grain.',
+    specs: ['Solid seasoned Sheesham', 'Fluted central pedestal', 'Dimensions: 122 cm Dia × 76 cm H'],
+    featured: false,
+  },
+  {
+    id: 'hpf-ravi-console-03',
+    name: 'Ravi Entryway Console Table',
+    slug: 'ravi-entryway-console-table',
+    category: 'dining',
+    categoryLabel: 'Dining Tables & Consoles',
+    price: 62000,
+    oldPrice: null,
+    badge: '',
+    inStock: true,
+    img: 'assets/images/prod-sideboard-oak.png',
+    gallery: ['assets/images/prod-sideboard-oak.png'],
+    sizes: ['48 in Wide', '60 in Wide'],
+    tagline: 'Slim foyer console with twin soft-close drawers',
+    desc: 'Designed for hallways and behind sofas, pairing warm walnut veneer with solid brass drawer pulls.',
+    specs: ['Soft-close concealed runners', 'Solid walnut legs', 'Dimensions: 122 cm W × 38 cm D × 78 cm H'],
+    featured: false,
+  },
+  {
+    id: 'hpf-chenab-extendable-04',
+    name: 'Chenab 8-Seater Dining Table',
+    slug: 'chenab-8-seater-dining-table',
+    category: 'dining',
+    categoryLabel: 'Dining Tables & Consoles',
+    price: 189000,
+    oldPrice: 215000,
+    badge: 'Bestseller',
+    inStock: true,
+    img: 'assets/images/prod-dining-sheesham.png',
+    gallery: ['assets/images/prod-dining-sheesham.png'],
+    sizes: ['8-Seater (84 in)', '10-Seater (96 in)'],
+    tagline: 'Grand family dining table with chamfered edge profile',
+    desc: 'Handcrafted in Chiniot from thick-slab seasoned Sheesham, sealed with heat- and spill-resistant matte lacquer.',
+    specs: ['40 mm solid Sheesham top', 'Tapered splayed legs', 'Dimensions: 213 cm L × 100 cm W × 76 cm H'],
+    featured: false,
+  },
+  // ── Additional Chairs & Stools ──
+  {
+    id: 'hpf-hunza-dining-chair-03',
+    name: 'Hunza Curved Back Dining Chair',
+    slug: 'hunza-curved-back-dining-chair',
+    category: 'chairs',
+    categoryLabel: 'Chairs & Stools',
+    price: 26500,
+    oldPrice: null,
+    badge: '',
+    inStock: true,
+    img: 'assets/images/prod-chair-cane.png',
+    gallery: ['assets/images/prod-chair-cane.png'],
+    sizes: ['Natural Ash', 'Dark Walnut'],
+    tagline: 'Steam-bent backrest with upholstered linen seat',
+    desc: 'Ergonomically curved solid wood backrest provides hours of dining comfort with a feather-light silhouette.',
+    specs: ['Steam-bent solid wood', 'Linen-blend seat pad', 'Dimensions: 52 cm W × 54 cm D × 79 cm H'],
+    featured: false,
+  },
+  {
+    id: 'hpf-potohar-barstool-04',
+    name: 'Potohar Leather & Teak Stool',
+    slug: 'potohar-leather-teak-stool',
+    category: 'chairs',
+    categoryLabel: 'Chairs & Stools',
+    price: 28000,
+    oldPrice: 32000,
+    badge: 'New',
+    inStock: true,
+    img: 'assets/images/prod-stool-teak.png',
+    gallery: ['assets/images/prod-stool-teak.png'],
+    sizes: ['Counter (26 in)', 'Bar (30 in)'],
+    tagline: 'Full-grain saddle leather seat on solid teak legs',
+    desc: 'Built for kitchen islands and home bars with a brushed brass footrest and hand-stitched leather saddle.',
+    specs: ['Full-grain leather', 'Brass-clad footrest', 'Dimensions: 42 cm W × 40 cm D × 66 cm H'],
+    featured: false,
+  },
+  {
+    id: 'hpf-multan-ottoman-05',
+    name: 'Multan Boucle Accent Ottoman',
+    slug: 'multan-boucle-accent-ottoman',
+    category: 'chairs',
+    categoryLabel: 'Chairs & Stools',
+    price: 19500,
+    oldPrice: null,
+    badge: '',
+    inStock: true,
+    img: 'assets/images/hero-chair.png',
+    gallery: ['assets/images/hero-chair.png'],
+    sizes: ['18 in Round'],
+    tagline: 'Compact cylindrical footstool and extra seating',
+    desc: 'Plush ivory boucle wrapped around a kiln-dried timber core with recessed walnut plinth.',
+    specs: ['Kiln-dried timber core', 'Heavy-duty boucle fabric', 'Dimensions: 46 cm Dia × 42 cm H'],
+    featured: false,
+  },
+  // ── Additional Bedroom & Storage ──
+  {
+    id: 'hpf-zafar-nightstand-03',
+    name: 'Zafar Fluted Bedside Table',
+    slug: 'zafar-fluted-bedside-table',
+    category: 'beds',
+    categoryLabel: 'Bedroom & Storage',
+    price: 34000,
+    oldPrice: null,
+    badge: '',
+    inStock: true,
+    img: 'assets/images/prod-sideboard-oak.png',
+    gallery: ['assets/images/prod-sideboard-oak.png'],
+    sizes: ['Single Drawer', 'Two Drawers'],
+    tagline: 'Fluted walnut nightstand with recessed cable pass-through',
+    desc: 'Clean bedside storage with soft-close drawers and a chamfered solid wood top.',
+    specs: ['Solid walnut & oak', 'Soft-close drawer glides', 'Dimensions: 52 cm W × 42 cm D × 54 cm H'],
+    featured: false,
+  },
+  {
+    id: 'hpf-ayubia-dresser-04',
+    name: 'Ayubia 6-Drawer Chest',
+    slug: 'ayubia-6-drawer-chest',
+    category: 'beds',
+    categoryLabel: 'Bedroom & Storage',
+    price: 96000,
+    oldPrice: 110000,
+    badge: 'New',
+    inStock: true,
+    img: 'assets/images/prod-sideboard-oak.png',
+    gallery: ['assets/images/prod-sideboard-oak.png'],
+    sizes: ['6-Drawer (56 in)'],
+    tagline: 'Wide bedroom dresser with finger-pull timber fronts',
+    desc: 'Generous wardrobe storage crafted in seasoned oak with dovetail drawer boxes.',
+    specs: ['Dovetail solid wood drawers', 'Matte natural oil finish', 'Dimensions: 142 cm W × 46 cm D × 82 cm H'],
+    featured: false,
+  },
+  {
+    id: 'hpf-chiniot-canopy-bed-05',
+    name: 'Chiniot Minimalist King Bed',
+    slug: 'chiniot-minimalist-king-bed',
+    category: 'beds',
+    categoryLabel: 'Bedroom & Storage',
+    price: 148000,
+    oldPrice: null,
+    badge: '',
+    inStock: true,
+    img: 'assets/images/prod-bed-chiniot.png',
+    gallery: ['assets/images/prod-bed-chiniot.png'],
+    sizes: ['King (72 × 78 in)', 'Queen (60 × 78 in)'],
+    tagline: 'Floating-effect solid Sheesham frame with linen headboard',
+    desc: 'Combines traditional Chiniot joinery strength with a serene, low-slung contemporary silhouette.',
+    specs: ['Heavy-duty slatted base', 'Upholstered linen headboard', 'Dimensions: 196 cm W × 214 cm L × 96 cm H'],
+    featured: false,
+  },
+  // ── Additional Lighting & Decor ──
+  {
+    id: 'hpf-discus-floor-lamp-02',
+    name: 'Discus Architectural Floor Lamp',
+    slug: 'discus-architectural-floor-lamp',
+    category: 'lighting',
+    categoryLabel: 'Lighting & Decor',
+    price: 32500,
+    oldPrice: 38000,
+    badge: 'Bestseller',
+    inStock: true,
+    img: 'assets/images/prod-lamp-brass.png',
+    gallery: ['assets/images/prod-lamp-brass.png'],
+    sizes: ['Matte Black / Brass'],
+    tagline: 'Slender standing floor lamp with warm diffused LED halo',
+    desc: 'Cast-iron weighted base with a slim brushed brass stem and warm 2700K dimmable glow.',
+    specs: ['2700K warm dimmable LED', 'Foot-switch braided cord', 'Dimensions: 30 cm Base × 158 cm H'],
+    featured: false,
+  },
+  {
+    id: 'hpf-nocturne-pendant-03',
+    name: 'Nocturne Bentwood Pendant',
+    slug: 'nocturne-bentwood-pendant',
+    category: 'lighting',
+    categoryLabel: 'Lighting & Decor',
+    price: 24500,
+    oldPrice: null,
+    badge: 'New',
+    inStock: true,
+    img: 'assets/images/banner-craft.png',
+    gallery: ['assets/images/banner-craft.png'],
+    sizes: ['16 in Shade', '22 in Shade'],
+    tagline: 'Hand-layered walnut veneer pendant light',
+    desc: 'Casts a soft, glare-free ambient glow over dining tables and kitchen islands.',
+    specs: ['Steam-bent walnut veneer', 'Adjustable 1.5m linen cord', 'Dimensions: 40 cm Dia × 28 cm H'],
+    featured: false,
+  },
+  {
+    id: 'hpf-sialkot-brass-sconce-04',
+    name: 'Safa Brushed Brass Wall Sconce',
+    slug: 'safa-brushed-brass-wall-sconce',
+    category: 'lighting',
+    categoryLabel: 'Lighting & Decor',
+    price: 14500,
+    oldPrice: null,
+    badge: '',
+    inStock: true,
+    img: 'assets/images/prod-lamp-brass.png',
+    gallery: ['assets/images/prod-lamp-brass.png'],
+    sizes: ['Single Sconce'],
+    tagline: 'Minimalist bedside or hallway wall lamp',
+    desc: 'Frosted opal glass globe paired with a solid turned brass backplate.',
+    specs: ['Solid turned brass', 'Opal glass diffuser', 'Dimensions: 14 cm W × 22 cm H'],
+    featured: false,
+  },
+  {
+    id: 'hpf-travertine-bowl-05',
+    name: 'Honed Travertine Centerpiece',
+    slug: 'honed-travertine-centerpiece',
+    category: 'lighting',
+    categoryLabel: 'Lighting & Decor',
+    price: 12500,
+    oldPrice: null,
+    badge: '',
+    inStock: true,
+    img: 'assets/images/prod-table-marble.png',
+    gallery: ['assets/images/prod-table-marble.png'],
+    sizes: ['12 in Dia'],
+    tagline: 'Sculpted natural stone bowl for coffee & dining tables',
+    desc: 'Hand-turned from a single block of natural travertine with a softly honed matte surface.',
+    specs: ['100% natural travertine', 'Felt-padded base', 'Dimensions: 30 cm Dia × 9 cm H'],
     featured: false,
   },
 ];
 
-// Helper to retrieve catalog products (defaults to MASTER_PRODUCTS or custom products if added in Admin)
+// Retrieve catalog products (MASTER_PRODUCTS or custom products saved in Admin)
+function getStoreCategories() {
+  try {
+    const custom = localStorage.getItem('hpf_custom_categories');
+    if (custom) {
+      const parsed = JSON.parse(custom);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch (e) {}
+  return HPF_CONFIG.categories;
+}
+
 function getCatalogProducts() {
   try {
-    const custom = localStorage.getItem('revmoto_custom_products');
-    if (custom) {
+    const ver = localStorage.getItem('hpf_catalog_version');
+    const custom = localStorage.getItem('hpf_custom_products') || localStorage.getItem('revmoto_custom_products');
+    if (custom && ver === 'v2') {
       const parsed = JSON.parse(custom);
       if (Array.isArray(parsed) && parsed.length > 0) {
         return parsed.map(p => {
@@ -385,10 +807,10 @@ function getCatalogProducts() {
           const { badge, ...rest } = p;
           return {
             ...rest,
-            inStock: (p.inStock !== false),
+            inStock: p.inStock !== false,
             rating: p.rating || (master && master.rating) || 5.0,
-            reviews: p.reviews || (master && master.reviews) || 36,
-            slug: p.slug || (master && master.slug) || (p.name ? p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') : 'product')
+            reviews: p.reviews || (master && master.reviews) || 24,
+            slug: p.slug || (master && master.slug) || (p.name ? p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') : 'product'),
           };
         });
       }
@@ -396,8 +818,15 @@ function getCatalogProducts() {
   } catch (e) {}
   return MASTER_PRODUCTS.map(m => {
     const { badge, ...rest } = m;
-    return { ...rest, inStock: (m.inStock !== false) };
+    return { ...rest, inStock: m.inStock !== false };
   });
+}
+
+function getProductById(id) {
+  const list = (typeof STORE_PRODUCTS !== 'undefined' && STORE_PRODUCTS.length)
+    ? STORE_PRODUCTS
+    : getCatalogProducts();
+  return list.find(p => String(p.id) === String(id)) || null;
 }
 
 let STORE_PRODUCTS = getCatalogProducts();
@@ -407,16 +836,16 @@ function reloadStoreProducts() {
   if (typeof window.renderHomeProducts === 'function') window.renderHomeProducts();
   if (typeof window.renderShopProducts === 'function') window.renderShopProducts();
   if (typeof window.renderProduct === 'function') window.renderProduct();
+  window.dispatchEvent(new CustomEvent('hpf:products-reloaded', { detail: STORE_PRODUCTS }));
   window.dispatchEvent(new CustomEvent('rev:products-reloaded', { detail: STORE_PRODUCTS }));
 }
 
-// Listen to custom products updates from Admin (same window)
-window.addEventListener('revmoto_products_updated', (e) => {
+function handleProductsUpdatedEvent(e) {
   if (Array.isArray(e.detail)) {
     STORE_PRODUCTS = e.detail.map(p => ({
       ...p,
       inStock: p.inStock !== false,
-      slug: p.slug || (p.name ? p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') : 'product')
+      slug: p.slug || (p.name ? p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') : 'product'),
     }));
   } else {
     STORE_PRODUCTS = getCatalogProducts();
@@ -424,21 +853,23 @@ window.addEventListener('revmoto_products_updated', (e) => {
   if (typeof window.renderHomeProducts === 'function') window.renderHomeProducts();
   if (typeof window.renderShopProducts === 'function') window.renderShopProducts();
   if (typeof window.renderProduct === 'function') window.renderProduct();
-});
+}
 
-// Cross-tab real-time sync when Admin toggles stock or edits products
+window.addEventListener('hpf_products_updated', handleProductsUpdatedEvent);
+window.addEventListener('revmoto_products_updated', handleProductsUpdatedEvent);
+
 window.addEventListener('storage', (e) => {
-  if (e.key === 'revmoto_custom_products') {
+  if (e.key === 'hpf_custom_products' || e.key === 'revmoto_custom_products') {
     reloadStoreProducts();
   }
 });
 
-
 /* ── Cart & Wishlist Storage ── */
 function getCart() {
   try {
-    const cart = JSON.parse(localStorage.getItem('revmoto_luxury_cart')) || [];
-    // Ensure every item has a safe alphanumeric cartItemId without raw quotes or symbols
+    const raw = localStorage.getItem('hpf_cart') || localStorage.getItem('revmoto_luxury_cart');
+    const cart = JSON.parse(raw) || [];
+    if (!Array.isArray(cart)) return [];
     cart.forEach(item => {
       if (!item.cartItemId || /["'`\\]/.test(item.cartItemId)) {
         const safeSize = String(item.size || 'standard').replace(/[^a-zA-Z0-9]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '') || 'std';
@@ -452,44 +883,122 @@ function getCart() {
 }
 
 function saveCart(cart) {
-  localStorage.setItem('revmoto_luxury_cart', JSON.stringify(cart));
+  localStorage.setItem('hpf_cart', JSON.stringify(cart));
   updateBadges();
   renderCartDrawer();
+  window.dispatchEvent(new CustomEvent('hpf:cart-updated', { detail: cart }));
   window.dispatchEvent(new CustomEvent('rev:cart-updated', { detail: cart }));
 }
 
 function getWishlist() {
   try {
-    return JSON.parse(localStorage.getItem('revmoto_luxury_wishlist')) || [];
+    const raw = localStorage.getItem('hpf_wishlist') || localStorage.getItem('revmoto_luxury_wishlist');
+    const list = JSON.parse(raw) || [];
+    return Array.isArray(list) ? list : [];
   } catch (e) {
     return [];
   }
 }
 
 function saveWishlist(list) {
-  localStorage.setItem('revmoto_luxury_wishlist', JSON.stringify(list));
+  localStorage.setItem('hpf_wishlist', JSON.stringify(list));
   updateBadges();
+  window.dispatchEvent(new CustomEvent('hpf:wishlist-updated', { detail: list }));
   window.dispatchEvent(new CustomEvent('rev:wishlist-updated', { detail: list }));
 }
 
 function getCartCount() {
-  return getCart().reduce((sum, item) => sum + (item.qty || 1), 0);
+  return getCart().reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
 }
 
 function getCartSubtotal() {
-  return getCart().reduce((sum, item) => sum + (item.price * (item.qty || 1)), 0);
+  return getCart().reduce((sum, item) => sum + (Number(item.price || 0) * (Number(item.qty) || 1)), 0);
 }
 
 function isWishlisted(id) {
   return getWishlist().some(item => String(item.id) === String(id));
 }
 
+function isInWishlist(id) {
+  return isWishlisted(id);
+}
+
+function formatPrice(val) {
+  return `${HPF_CONFIG.currency.symbol} ${Number(val || 0).toLocaleString('en-PK')}`;
+}
+
 function formatPKR(val) {
-  return `${RM_CONFIG.currency.symbol} ${Number(val).toLocaleString('en-PK')}`;
+  return formatPrice(val);
 }
 
 /* ── Cart Operations ── */
-function addToCart(product, options = {}) {
+function animateFlyToCart(triggerEl, imgSrc) {
+  try {
+    const cartBtn = document.getElementById('navCartBtn') || document.getElementById('floatingCartDock');
+    if (!cartBtn || !triggerEl) return;
+
+    const card = triggerEl.closest('.product-card, .auros-product-card, .pdp-gallery-main, .qv-modal-card');
+    const sourceImg = card ? card.querySelector('img') : null;
+    const startRect = (sourceImg || triggerEl).getBoundingClientRect();
+    const endRect = cartBtn.getBoundingClientRect();
+    if (!startRect.width || !endRect.width) return;
+
+    const flyer = document.createElement('img');
+    flyer.src = imgSrc || (sourceImg ? sourceImg.src : 'assets/images/prod-sofa-walnut.png');
+    flyer.alt = '';
+    const startX = startRect.left + startRect.width / 2 - 26;
+    const startY = startRect.top + startRect.height / 2 - 26;
+    const endX = endRect.left + endRect.width / 2 - 14;
+    const endY = endRect.top + endRect.height / 2 - 14;
+
+    Object.assign(flyer.style, {
+      position: 'fixed',
+      left: `${startX}px`,
+      top: `${startY}px`,
+      width: '52px',
+      height: '52px',
+      objectFit: 'cover',
+      borderRadius: '50%',
+      boxShadow: '0 10px 25px rgba(0, 0, 0, 0.22)',
+      border: '2px solid #ffffff',
+      zIndex: '9999999',
+      pointerEvents: 'none',
+      transition: 'transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease',
+      transform: 'translate3d(0, 0, 0) scale(1)',
+      opacity: '1'
+    });
+    document.body.appendChild(flyer);
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const dx = endX - startX;
+        const dy = endY - startY;
+        flyer.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(0.32)`;
+        flyer.style.opacity = '0.25';
+      });
+    });
+
+    setTimeout(() => {
+      flyer.remove();
+      cartBtn.style.transition = 'transform 0.18s ease';
+      cartBtn.style.transform = 'scale(1.18)';
+      setTimeout(() => { cartBtn.style.transform = 'scale(1)'; }, 180);
+    }, 430);
+  } catch (e) {}
+}
+
+function addToCart(productOrId, optionsOrQty = {}, variantArg = null) {
+  try {
+    const evtTarget = (typeof window !== 'undefined' && window.event && window.event.target) ? window.event.target : null;
+    const prodObj = (typeof productOrId === 'string' || typeof productOrId === 'number') ? getProductById(productOrId) : productOrId;
+    if (evtTarget && prodObj && prodObj.inStock !== false) {
+      animateFlyToCart(evtTarget, prodObj.img);
+    }
+  } catch (e) {}
+  const product = (typeof productOrId === 'string' || typeof productOrId === 'number')
+    ? getProductById(productOrId)
+    : productOrId;
+
   if (!product) return false;
   if (product.inStock === false) {
     if (typeof showToast === 'function') {
@@ -497,13 +1006,24 @@ function addToCart(product, options = {}) {
     }
     return false;
   }
+
+  let options = {};
+  if (typeof optionsOrQty === 'number') {
+    options = { qty: optionsOrQty };
+    if (variantArg) {
+      if (typeof variantArg === 'string') options.size = variantArg;
+      else if (typeof variantArg === 'object') Object.assign(options, variantArg);
+    }
+  } else if (optionsOrQty && typeof optionsOrQty === 'object') {
+    options = optionsOrQty;
+  }
+
   const cart = getCart();
   const selectedSize = options.size || (product.sizes ? product.sizes[0] : 'Standard');
   const safeSizeSlug = String(selectedSize).replace(/[^a-zA-Z0-9]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '') || 'std';
   const qty = Number(options.qty) || 1;
   const cartItemId = `${product.id}-${safeSizeSlug}`;
 
-  // Resolve variation price
   let itemPrice = product.price;
   if (options.price !== undefined && options.price !== null) {
     itemPrice = Number(options.price);
@@ -532,21 +1052,15 @@ function addToCart(product, options = {}) {
   }
 
   saveCart(cart);
-  // (Toast suppressed per client request for a cleaner shopping experience)
 
-  // Trigger bezier fly animation to floating cart dock
-  if (options.sourceEl) {
-    animateFlyToFloatingCart(options.sourceEl, product.img);
-  }
-
-  // Automatic cart drawer opening disabled per user request: "dont open the cart automatically when i add an item"
   if (options.forceOpenDrawer === true) {
     setTimeout(openCartDrawer, 450);
   }
+  return true;
 }
 
 function removeFromCartIndex(index) {
-  let cart = getCart();
+  const cart = getCart();
   const idx = Number(index);
   if (idx >= 0 && idx < cart.length) {
     cart.splice(idx, 1);
@@ -555,10 +1069,10 @@ function removeFromCartIndex(index) {
 }
 
 function updateCartQtyByIndex(index, delta) {
-  let cart = getCart();
+  const cart = getCart();
   const idx = Number(index);
   if (idx >= 0 && idx < cart.length) {
-    cart[idx].qty = (cart[idx].qty || 1) + Number(delta);
+    cart[idx].qty = (Number(cart[idx].qty) || 1) + Number(delta);
     if (cart[idx].qty <= 0) {
       cart.splice(idx, 1);
     }
@@ -567,14 +1081,15 @@ function updateCartQtyByIndex(index, delta) {
 }
 
 function updateCartQty(cartItemId, delta) {
-  if (typeof cartItemId === 'number' || (/^\d+$/.test(String(cartItemId)) && Number(cartItemId) < getCart().length)) {
+  const currentCart = getCart();
+  if (typeof cartItemId === 'number' || (/^\d+$/.test(String(cartItemId)) && Number(cartItemId) < currentCart.length)) {
     return updateCartQtyByIndex(Number(cartItemId), delta);
   }
-  let cart = getCart();
+  let cart = currentCart;
   const item = cart.find(i => i.cartItemId === cartItemId || String(i.id) === String(cartItemId));
   if (!item) return;
 
-  item.qty += Number(delta);
+  item.qty = (Number(item.qty) || 1) + Number(delta);
   if (item.qty <= 0) {
     cart = cart.filter(i => i !== item);
   }
@@ -582,21 +1097,27 @@ function updateCartQty(cartItemId, delta) {
 }
 
 function removeFromCart(cartItemId) {
-  if (typeof cartItemId === 'number' || (/^\d+$/.test(String(cartItemId)) && Number(cartItemId) < getCart().length)) {
+  const currentCart = getCart();
+  if (typeof cartItemId === 'number' || (/^\d+$/.test(String(cartItemId)) && Number(cartItemId) < currentCart.length)) {
     return removeFromCartIndex(Number(cartItemId));
   }
-  let cart = getCart();
-  cart = cart.filter(i => i.cartItemId !== cartItemId && String(i.id) !== String(cartItemId));
+  const cart = currentCart.filter(i => i.cartItemId !== cartItemId && String(i.id) !== String(cartItemId));
   saveCart(cart);
 }
 
-function toggleWishlist(product) {
+function toggleWishlist(productOrId) {
+  const product = (typeof productOrId === 'string' || typeof productOrId === 'number')
+    ? getProductById(productOrId)
+    : productOrId;
+  if (!product) return false;
+
   let list = getWishlist();
   const exists = list.some(i => String(i.id) === String(product.id));
   if (exists) {
     list = list.filter(i => String(i.id) !== String(product.id));
     saveWishlist(list);
-    showToast(`Removed from saved gear`, 'info');
+    showToast('Removed from saved pieces', 'info');
+    return false;
   } else {
     list.push({
       id: product.id,
@@ -606,13 +1127,14 @@ function toggleWishlist(product) {
       category: product.category,
     });
     saveWishlist(list);
-    showToast(`Saved to wishlist!`, 'love');
+    showToast('Saved to wishlist!', 'love');
+    return true;
   }
 }
 
-/* ── 3D Bezier Curve Fly-to-Cart Animation ── */
+/* ── Fly-to-Cart Animation ── */
 function animateFlyToFloatingCart(sourceElement, imgSrc) {
-  const targetDock = document.getElementById('floatingCartDock') || document.getElementById('pillCartBtn');
+  const targetDock = document.getElementById('floatingCartDock') || document.getElementById('navCartBtn');
   if (!targetDock || !sourceElement) return;
 
   const startRect = sourceElement.getBoundingClientRect();
@@ -620,7 +1142,7 @@ function animateFlyToFloatingCart(sourceElement, imgSrc) {
 
   const flyer = document.createElement('div');
   flyer.className = 'cart-flyer';
-  flyer.innerHTML = `<img src="${imgSrc}" alt="Flying to bag" onerror="this.src='assets/images/jacket_cyber.jpg'">`;
+  flyer.innerHTML = `<img src="${escapeHtml(imgSrc || 'assets/images/hero-chair.png')}" alt="Flying to bag" onerror="this.src='assets/images/hero-chair.png'">`;
 
   flyer.style.top = `${startRect.top + startRect.height / 2 - 28}px`;
   flyer.style.left = `${startRect.left + startRect.width / 2 - 28}px`;
@@ -656,10 +1178,10 @@ function showToast(message, type = 'info') {
   };
 
   const toast = document.createElement('div');
-  toast.className = `toast-item toast-${type}`;
+  toast.className = `toast-item toast-${escapeHtml(type)}`;
   toast.innerHTML = `
     <div class="toast-icon"><i class="fas ${icons[type] || 'fa-info-circle'}"></i></div>
-    <div class="toast-text">${message}</div>
+    <div class="toast-text">${escapeHtml(message)}</div>
     <button class="toast-close" onclick="this.parentElement.remove()" aria-label="Close"><i class="fas fa-times"></i></button>
   `;
 
@@ -677,15 +1199,12 @@ function updateBadges() {
   const subtotal = getCartSubtotal();
   const wCount = getWishlist().length;
 
-  // Floating dock update
   const dockBadge = document.getElementById('floatingCartBadge');
   const dockSubtotal = document.getElementById('floatingCartSubtotal');
-  const dockPill = document.getElementById('floatingCartDock');
 
   if (dockBadge) dockBadge.textContent = cCount;
-  if (dockSubtotal) dockSubtotal.textContent = formatPKR(subtotal);
+  if (dockSubtotal) dockSubtotal.textContent = formatPrice(subtotal);
 
-  // Pill header count
   document.querySelectorAll('.cart-count-pill').forEach(b => {
     b.textContent = cCount;
     if (cCount > 0) {
@@ -731,9 +1250,6 @@ function renderCartDrawer() {
 
   const cart = getCart();
   const subtotal = getCartSubtotal();
-  const threshold = RM_CONFIG.delivery.freeThreshold;
-  const awayFromFree = Math.max(0, threshold - subtotal);
-  const freePct = Math.min(100, Math.round((subtotal / threshold) * 100));
 
   if (cart.length === 0) {
     body.innerHTML = `
@@ -742,7 +1258,7 @@ function renderCartDrawer() {
           <i class="fas fa-shopping-bag"></i>
         </div>
         <h3 style="font-size: 1.25rem; margin-bottom: 8px; color: var(--text-pure);">Your Shopping Bag is Empty</h3>
-        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 24px;">Explore our protective riding jackets, carbon gloves, and bags.</p>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 24px;">Explore our solid-wood sofas, dining tables, and sculptural chairs.</p>
         <a href="shop.html" class="btn btn-primary btn-sm" onclick="closeCartDrawer()">
           Explore Collection <i class="fas fa-arrow-right"></i>
         </a>
@@ -754,26 +1270,26 @@ function renderCartDrawer() {
 
   if (foot) foot.style.display = 'block';
 
-  let itemsHtml = cart.map((item, index) => `
+  const itemsHtml = cart.map((item, index) => `
     <div style="display: grid; grid-template-columns: 80px 1fr; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 18px;">
-      <a href="product.html?id=${item.id}" style="width: 80px; height: 80px; border-radius: var(--radius-md); overflow: hidden; background: #f1f5f9; border: 1px solid var(--border-subtle); display: block;">
-        <img src="${item.img}" alt="${item.name}" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" decoding="async" onerror="this.src='assets/images/jacket_cyber.jpg'">
+      <a href="product.html?id=${encodeURIComponent(item.id)}" style="width: 80px; height: 80px; border-radius: var(--radius-md); overflow: hidden; background: #f6f6f6; border: 1px solid var(--border-subtle); display: block;">
+        <img src="${escapeHtml(item.img || item.image || 'assets/images/hero-chair.png')}" alt="${escapeHtml(item.name)}" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" decoding="async" onerror="this.src='assets/images/hero-chair.png'">
       </a>
       <div style="display: flex; flex-direction: column;">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
-          <a href="product.html?id=${item.id}" style="font-family: var(--font-display); font-weight: 700; font-size: 0.98rem; color: var(--text-pure); line-height: 1.3;">${item.name}</a>
+          <a href="product.html?id=${encodeURIComponent(item.id)}" style="font-family: var(--font-display); font-weight: 700; font-size: 0.98rem; color: var(--text-pure); line-height: 1.3;">${escapeHtml(item.name)}</a>
           <button type="button" onclick="removeFromCartIndex(${index})" style="background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 4px; transition: color 0.2s;" onmouseover="this.style.color='#ef4444'" onmouseout="this.style.color='var(--text-muted)'" aria-label="Remove item" title="Remove item">
             <i class="fas fa-trash-alt"></i>
           </button>
         </div>
-        <div style="font-size: 0.78rem; color: var(--text-muted); margin: 4px 0 8px;">Size: ${item.size}</div>
+        <div style="font-size: 0.78rem; color: var(--text-muted); margin: 4px 0 8px;">Finish: ${escapeHtml(item.size || 'Standard')}</div>
         <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto;">
           <div style="display: inline-flex; align-items: center; background: var(--bg-surface-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); overflow: hidden;">
-            <button type="button" onclick="updateCartQtyByIndex(${index}, -1)" style="background: none; border: none; color: var(--text-pure); width: 28px; height: 28px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.75rem;"><i class="fas fa-minus"></i></button>
-            <span style="font-size: 0.88rem; font-weight: 700; min-width: 24px; text-align: center; color: var(--text-pure);">${item.qty}</span>
-            <button type="button" onclick="updateCartQtyByIndex(${index}, 1)" style="background: none; border: none; color: var(--text-pure); width: 28px; height: 28px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.75rem;"><i class="fas fa-plus"></i></button>
+            <button type="button" onclick="updateCartQtyByIndex(${index}, -1)" style="background: none; border: none; color: var(--text-pure); width: 28px; height: 28px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.75rem;" aria-label="Decrease quantity"><i class="fas fa-minus"></i></button>
+            <span style="font-size: 0.88rem; font-weight: 700; min-width: 24px; text-align: center; color: var(--text-pure);">${Number(item.qty) || 1}</span>
+            <button type="button" onclick="updateCartQtyByIndex(${index}, 1)" style="background: none; border: none; color: var(--text-pure); width: 28px; height: 28px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.75rem;" aria-label="Increase quantity"><i class="fas fa-plus"></i></button>
           </div>
-          <div style="font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; color: var(--accent-cyan);">${formatPKR(item.price * item.qty)}</div>
+          <div style="font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; color: var(--text-pure);">${formatPrice(Number(item.price || 0) * (Number(item.qty) || 1))}</div>
         </div>
       </div>
     </div>
@@ -783,7 +1299,7 @@ function renderCartDrawer() {
 
   const subtotalEl = document.getElementById('drawerSubtotalVal');
   if (subtotalEl) {
-    subtotalEl.textContent = formatPKR(subtotal);
+    subtotalEl.textContent = formatPrice(subtotal);
   }
 }
 
@@ -822,42 +1338,43 @@ function renderSearchResults(query) {
 
   if (!q) {
     resContainer.innerHTML = `
-      <div style="font-size: 0.78rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; margin-bottom: 12px; letter-spacing: 0.08em;">Quick Links & Disciplines</div>
+      <div style="font-size: 0.78rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; margin-bottom: 12px; letter-spacing: 0.08em;">Browse Categories</div>
       <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-        <a href="shop.html?cat=apparel" class="btn btn-glass btn-sm" onclick="closeSearchModal()"><i class="fas fa-vest text-cyan"></i> Cyber Jackets</a>
-        <a href="shop.html?cat=gloves" class="btn btn-glass btn-sm" onclick="closeSearchModal()"><i class="fas fa-mitten text-cyan"></i> Carbon Gloves</a>
-        <a href="shop.html?cat=packs" class="btn btn-glass btn-sm" onclick="closeSearchModal()"><i class="fas fa-box text-cyan"></i> Modular Luggage</a>
-        <a href="shop.html?cat=masks" class="btn btn-glass btn-sm" onclick="closeSearchModal()"><i class="fas fa-mask text-cyan"></i> Climate Shields</a>
+        <a href="shop.html?cat=sofas" class="btn btn-glass btn-sm" onclick="closeSearchModal()"><i class="fas fa-couch"></i> Sofas &amp; Loungers</a>
+        <a href="shop.html?cat=dining" class="btn btn-glass btn-sm" onclick="closeSearchModal()"><i class="fas fa-utensils"></i> Dining &amp; Consoles</a>
+        <a href="shop.html?cat=chairs" class="btn btn-glass btn-sm" onclick="closeSearchModal()"><i class="fas fa-chair"></i> Chairs &amp; Stools</a>
+        <a href="shop.html?cat=beds" class="btn btn-glass btn-sm" onclick="closeSearchModal()"><i class="fas fa-bed"></i> Bedroom &amp; Storage</a>
+        <a href="shop.html?cat=lighting" class="btn btn-glass btn-sm" onclick="closeSearchModal()"><i class="fas fa-lightbulb"></i> Lighting &amp; Decor</a>
       </div>
     `;
     return;
   }
 
   const matches = STORE_PRODUCTS.filter(p =>
-    p.name.toLowerCase().includes(q) ||
-    p.desc.toLowerCase().includes(q) ||
-    p.category.toLowerCase().includes(q) ||
-    p.categoryLabel.toLowerCase().includes(q)
+    (p.name || '').toLowerCase().includes(q) ||
+    (p.desc || '').toLowerCase().includes(q) ||
+    (p.category || '').toLowerCase().includes(q) ||
+    (p.categoryLabel || '').toLowerCase().includes(q)
   );
 
   if (matches.length === 0) {
     resContainer.innerHTML = `
       <div style="text-align: center; padding: 40px 20px; color: var(--text-muted);">
         <i class="fas fa-search" style="font-size: 2.2rem; margin-bottom: 12px; display: block;"></i>
-        <h4>No gear matching "${query}"</h4>
-        <p style="font-size: 0.88rem; margin-top: 6px;">Try searching for jacket, carbon, gloves, or luggage.</p>
+        <h4>No furniture matching "${escapeHtml(query)}"</h4>
+        <p style="font-size: 0.88rem; margin-top: 6px;">Try searching for sofa, sheesham, walnut, chair, bed, or lamp.</p>
       </div>
     `;
     return;
   }
 
   resContainer.innerHTML = matches.map(p => `
-    <a href="product.html?id=${p.id}" class="glass-card" style="display: flex; align-items: center; gap: 16px; padding: 12px 18px; margin-bottom: 8px;" onclick="closeSearchModal()">
-      <img src="${p.img}" alt="${p.name}" style="width: 52px; height: 52px; border-radius: var(--radius-sm); object-fit: cover;" loading="lazy" decoding="async" onerror="this.src='assets/images/jacket_cyber.jpg'">
+    <a href="product.html?id=${encodeURIComponent(p.id)}" class="glass-card" style="display: flex; align-items: center; gap: 16px; padding: 12px 18px; margin-bottom: 8px;" onclick="closeSearchModal()">
+      <img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.name)}" style="width: 52px; height: 52px; border-radius: var(--radius-sm); object-fit: cover;" loading="lazy" decoding="async" onerror="this.src='assets/images/hero-chair.png'">
       <div style="flex: 1;">
-        <div style="font-size: 0.72rem; color: var(--accent-cyan); text-transform: uppercase; font-weight: 700;">${p.categoryLabel}</div>
-        <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; color: var(--text-pure);">${p.name}</div>
-        <div style="font-family: var(--font-display); font-weight: 800; color: var(--accent-cyan); font-size: 0.9rem;">${formatPKR(p.price)}</div>
+        <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">${escapeHtml(p.categoryLabel)}</div>
+        <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; color: var(--text-pure);">${escapeHtml(p.name)}</div>
+        <div style="font-family: var(--font-display); font-weight: 800; color: var(--text-pure); font-size: 0.9rem;">${formatPrice(p.price)}</div>
       </div>
       <i class="fas fa-chevron-right text-muted"></i>
     </a>

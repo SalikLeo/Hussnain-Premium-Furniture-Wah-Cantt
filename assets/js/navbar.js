@@ -1,9 +1,37 @@
 /**
- * REV MOTO — Modern Translucent Pill Header, Floating Cart Dock & Modals
+ * HUSSNAIN. (Hussnain Premium Furniture) — Minimal Header, Cart Drawer, Quick View & Footer
  */
 
 (function () {
   const currentPath = window.location.pathname;
+  const cfg = (typeof HPF_CONFIG !== 'undefined') ? HPF_CONFIG : {
+    brand: {
+      name: 'HUSSNAIN.',
+      fullName: 'Hussnain Premium Furniture',
+      email: 'info@hussnainpremiumfurniture.store',
+      phone: '0312-6641104',
+      displayPhone: '0312-6641104',
+      address: 'Wah Cantt, Punjab, Pakistan',
+      instagram: 'https://www.instagram.com/hussnainpremiumfurniture',
+    },
+    whatsapp: { number: '923126641104' },
+  };
+
+  function safeEsc(val) {
+    if (typeof escapeHtml === 'function') return escapeHtml(val);
+    if (val === null || val === undefined) return '';
+    return String(val)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  function fmtPrice(val) {
+    if (typeof formatPrice === 'function') return formatPrice(val);
+    return `Rs. ${Number(val || 0).toLocaleString('en-PK')}`;
+  }
 
   function isActive(page) {
     if (page === 'index.html' && (currentPath.endsWith('/') || currentPath.endsWith('index.html') || currentPath === '')) {
@@ -12,15 +40,15 @@
     return currentPath.endsWith(page) ? 'active' : '';
   }
 
-  // Translucent Pill Header HTML
+  // Minimal Auros-style Header + Drawers + Modals
   const pillHeaderHtml = `
     <div class="pill-header-wrapper">
       <nav class="pill-navbar" id="pillNavbar" aria-label="Main Navigation">
-        <!-- Brand Logo -->
-        <a href="index.html" class="pill-brand" aria-label="Rev Moto Home">
-          <img src="assets/images/logo.png" alt="REV MOTO" class="brand-logo-img" width="36" height="36">
+        <!-- Brand Wordmark -->
+        <a href="index.html" class="pill-brand" aria-label="Hussnain Premium Furniture Home">
+          <img src="assets/images/logo.png" alt="HUSSNAIN." class="brand-logo-img" width="32" height="32" onerror="this.style.display='none'">
           <div class="brand-logotype">
-            REV<span>MOTO</span>
+            HUSSNAIN<span>.</span>
           </div>
         </a>
 
@@ -28,16 +56,16 @@
         <div class="pill-nav-links">
           <a href="index.html" class="pill-link ${isActive('index.html')}">Home</a>
           <a href="shop.html" class="pill-link ${isActive('shop.html')}">Shop</a>
-          <a href="about.html" class="pill-link ${isActive('about.html')}">About Us</a>
+          <a href="about.html" class="pill-link ${isActive('about.html')}">About</a>
           <a href="contact.html" class="pill-link ${isActive('contact.html')}">Contact</a>
         </div>
 
         <!-- Right Quick Actions -->
         <div class="pill-actions">
-          <button class="pill-action-btn pill-user-btn" id="navUserBtn" onclick="openUserProfileModal()" title="My Profile & Orders" aria-label="User Profile">
-            <svg id="navUserIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="user-icon-svg">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-              <circle cx="12" cy="7" r="4"></circle>
+          <button class="pill-action-btn" id="navSearchBtn" onclick="openSearchModal()" title="Search Catalog" aria-label="Search Catalog">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
           </button>
 
@@ -50,7 +78,7 @@
             <span class="pill-cart-badge cart-count-pill" id="navCartBadge" style="display: none;">0</span>
           </button>
 
-          <a href="https://wa.me/${RM_CONFIG.whatsapp.number}" target="_blank" rel="noopener" class="pill-action-btn pill-contact-btn pill-whatsapp-btn" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
+          <a href="https://wa.me/${safeEsc(cfg.whatsapp.number)}" target="_blank" rel="noopener" class="pill-action-btn pill-contact-btn pill-whatsapp-btn" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
             <i class="fab fa-whatsapp"></i>
           </a>
 
@@ -72,7 +100,7 @@
           <span class="dock-label">Shopping Bag</span>
           <span class="dock-subtotal" id="floatingCartSubtotal">Rs. 0</span>
         </div>
-        <i class="fas fa-chevron-up text-cyan" style="font-size: 0.75rem; margin-left: 4px;"></i>
+        <i class="fas fa-chevron-up" style="font-size: 0.75rem; margin-left: 4px;"></i>
       </div>
     </div>
 
@@ -81,64 +109,56 @@
     <div class="cart-drawer mobile-nav-drawer" id="mobileDrawer" style="left: 0; right: auto; transform: translateX(-100%); width: 280px;">
       <div class="cart-drawer-header">
         <div class="pill-brand">
-          <img src="assets/images/logo.png" alt="REV MOTO" class="brand-logo-img" width="24" height="24" style="height: 24px;">
-          <div class="brand-logotype">REV<span>MOTO</span></div>
+          <img src="assets/images/logo.png" alt="HUSSNAIN." class="brand-logo-img" width="24" height="24" style="height: 24px;" onerror="this.style.display='none'">
+          <div class="brand-logotype">HUSSNAIN<span>.</span></div>
         </div>
-        <button class="drawer-close-btn" onclick="closeMobileDrawer()"><i class="fas fa-times"></i></button>
+        <button class="drawer-close-btn" onclick="closeMobileDrawer()" aria-label="Close Menu"><i class="fas fa-times"></i></button>
       </div>
       <div class="cart-drawer-body">
-        <!-- Customer Profile Quick Access inside Menu -->
-        <div style="margin-bottom: 8px; margin-top: 2px;">
-          <button class="pill-link" style="width: 100%; text-align: left; padding: 10px 14px; font-size: 0.88rem; background: rgba(37,99,235,0.06); border: 1px solid rgba(37,99,235,0.18); border-radius: 8px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;" onclick="closeMobileDrawer(); openUserProfileModal();">
-            <div style="display: flex; align-items: center; gap: 10px;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-cyan); flex-shrink: 0;">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle>
-              </svg>
-              <span id="drawerUserName" style="font-weight: 700; color: var(--text-pure);">My Account &amp; Orders</span>
-            </div>
-            <i class="fas fa-chevron-right text-cyan" style="font-size: 0.72rem;"></i>
-          </button>
-        </div>
-
         <!-- Quick Search Bar inside Menu -->
         <div class="drawer-search-box" style="margin-bottom: 8px; margin-top: 2px;">
           <button class="drawer-search-trigger" onclick="closeMobileDrawer(); openSearchModal();" aria-label="Search Catalog">
-            <i class="fas fa-search text-cyan"></i>
-            <span>Search products & gear...</span>
+            <i class="fas fa-search"></i>
+            <span>Search sofas, chairs, dining...</span>
           </button>
         </div>
 
         <div class="mobile-menu-links" style="display: flex; flex-direction: column; gap: 5px;">
           <a href="index.html" class="pill-link ${isActive('index.html')}" style="padding: 9px 12px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
-            <i class="fas fa-home text-cyan" style="width: 20px;"></i> Home
+            <i class="fas fa-home" style="width: 20px;"></i> Home
           </a>
           <a href="shop.html" class="pill-link ${isActive('shop.html')}" style="padding: 9px 12px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
-            <i class="fas fa-th-large text-cyan" style="width: 20px;"></i> Shop All
+            <i class="fas fa-th-large" style="width: 20px;"></i> Shop All
           </a>
-          <a href="shop.html?cat=apparel" class="pill-link" style="padding: 9px 12px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
-            <i class="fas fa-vest text-cyan" style="width: 20px;"></i> Jackets
+          <a href="shop.html?cat=sofas" class="pill-link" style="padding: 9px 12px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
+            <i class="fas fa-couch" style="width: 20px;"></i> Sofas &amp; Loungers
           </a>
-          <a href="shop.html?cat=gloves" class="pill-link" style="padding: 9px 12px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
-            <i class="fas fa-mitten text-cyan" style="width: 20px;"></i> Gloves
+          <a href="shop.html?cat=dining" class="pill-link" style="padding: 9px 12px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
+            <i class="fas fa-utensils" style="width: 20px;"></i> Dining &amp; Consoles
           </a>
-          <a href="shop.html?cat=packs" class="pill-link" style="padding: 9px 12px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
-            <i class="fas fa-box text-cyan" style="width: 20px;"></i> Bags & Packs
+          <a href="shop.html?cat=chairs" class="pill-link" style="padding: 9px 12px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
+            <i class="fas fa-chair" style="width: 20px;"></i> Chairs &amp; Stools
+          </a>
+          <a href="shop.html?cat=beds" class="pill-link" style="padding: 9px 12px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
+            <i class="fas fa-bed" style="width: 20px;"></i> Bedroom &amp; Storage
+          </a>
+          <a href="shop.html?cat=lighting" class="pill-link" style="padding: 9px 12px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
+            <i class="fas fa-lightbulb" style="width: 20px;"></i> Lighting &amp; Decor
           </a>
           <a href="about.html" class="pill-link ${isActive('about.html')}" style="padding: 9px 12px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
-            <i class="fas fa-shield-halved text-cyan" style="width: 20px;"></i> About Us
+            <i class="fas fa-compass" style="width: 20px;"></i> About
           </a>
           <a href="contact.html" class="pill-link ${isActive('contact.html')}" style="padding: 9px 12px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
-            <i class="fas fa-headset text-cyan" style="width: 20px;"></i> Contact Us
+            <i class="fas fa-headset" style="width: 20px;"></i> Contact
           </a>
         </div>
 
-        <div class="drawer-bottom-cta" style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-glass);">
-          <a href="https://wa.me/${RM_CONFIG.whatsapp.number}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-full" style="height: 40px; font-size: 0.84rem;">
+        <div class="drawer-bottom-cta" style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-subtle);">
+          <a href="https://wa.me/${safeEsc(cfg.whatsapp.number)}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-full" style="height: 40px; font-size: 0.84rem;">
             <i class="fab fa-whatsapp"></i> Chat On WhatsApp
           </a>
           <div class="drawer-bottom-info" style="font-size: 0.72rem; color: var(--text-muted); text-align: center; margin-top: 10px; line-height: 1.4;">
-            ${RM_CONFIG.brand.displayPhone} • ${RM_CONFIG.brand.address}
+            ${safeEsc(cfg.brand.displayPhone)} &bull; ${safeEsc(cfg.brand.address)}
           </div>
         </div>
       </div>
@@ -149,10 +169,10 @@
     <div class="search-modal" id="searchModal">
       <div class="search-modal-header">
         <div class="search-input-wrap">
-          <i class="fas fa-search text-cyan"></i>
-          <input type="text" id="searchModalInput" placeholder="Search riding jackets, carbon gloves, magnetic bags, or masks..." autocomplete="off">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchModalInput" placeholder="Search solid-wood sofas, dining sets, chairs, beds, or lamps..." autocomplete="off">
         </div>
-        <button class="drawer-close-btn" onclick="closeSearchModal()" style="width: 32px; height: 32px;"><i class="fas fa-times"></i></button>
+        <button class="drawer-close-btn" onclick="closeSearchModal()" style="width: 32px; height: 32px;" aria-label="Close Search"><i class="fas fa-times"></i></button>
       </div>
       <div class="search-modal-body" id="searchResultsContainer">
         <!-- Rendered by store.js -->
@@ -164,10 +184,10 @@
     <div class="cart-drawer" id="cartDrawer">
       <div class="cart-drawer-header">
         <div style="display: flex; align-items: center; gap: 10px;">
-          <i class="fas fa-shopping-bag text-cyan"></i>
+          <i class="fas fa-shopping-bag"></i>
           <h3 style="font-size: 1.25rem;">Your Shopping Bag</h3>
         </div>
-        <button class="drawer-close-btn" onclick="closeCartDrawer()"><i class="fas fa-times"></i></button>
+        <button class="drawer-close-btn" onclick="closeCartDrawer()" aria-label="Close Cart"><i class="fas fa-times"></i></button>
       </div>
       <div class="cart-drawer-body" id="cartDrawerBody">
         <!-- Rendered by store.js -->
@@ -175,15 +195,15 @@
       <div class="cart-drawer-foot" id="cartDrawerFoot">
         <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;">
           <span style="color: var(--text-secondary); font-size: 0.95rem;">Subtotal</span>
-          <span style="font-family: var(--font-display); font-size: 1.45rem; font-weight: 800; color: var(--accent-cyan);" id="drawerSubtotalVal">Rs. 0</span>
+          <span style="font-family: var(--font-display); font-size: 1.45rem; font-weight: 800; color: var(--text-pure);" id="drawerSubtotalVal">Rs. 0</span>
         </div>
-        <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 18px;">Tracked courier fee calculated at checkout.</p>
+        <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 18px;">Nationwide freight calculated at checkout (Free over Rs. 75,000).</p>
         <div style="display: flex; flex-direction: column; gap: 10px;">
           <a href="checkout.html" class="btn btn-primary btn-full">
             <i class="fas fa-lock"></i> Proceed to Checkout
           </a>
           <a href="cart.html" class="btn btn-glass btn-full" onclick="closeCartDrawer()">
-            View Full Bag & Promo Codes
+            View Full Bag &amp; Summary
           </a>
         </div>
       </div>
@@ -195,7 +215,7 @@
       <div class="qv-modal-header" style="display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; border-bottom: 1px solid var(--border-subtle); background: #ffffff;">
         <div style="display: flex; align-items: center; gap: 10px;">
           <span class="brand-tag-dot"></span>
-          <span style="font-size: 0.85rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent-cyan);">Quick Product Overview</span>
+          <span style="font-size: 0.85rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-pure);">Quick Piece Overview</span>
         </div>
         <button class="drawer-close-btn" onclick="closeQuickView()" aria-label="Close Quick View"><i class="fas fa-times"></i></button>
       </div>
@@ -205,85 +225,107 @@
     </div>
   `;
 
-  // Luxury Modern Monolithic Dark Footer
+  // Clean 4-Column Auros-Inspired Footer
   const footerHtml = `
     <footer class="site-footer">
-      <div class="footer-top-glow"></div>
       <div class="site-container">
         <div class="footer-grid">
-          <!-- Brand Column -->
+          <!-- Column 1: Brand & Contact -->
           <div class="footer-col-brand">
-            <div class="pill-brand" style="margin-bottom: 18px;">
-              <img src="assets/images/logo_light.png" alt="REV MOTO" class="brand-logo-img" width="38" height="38" style="height: 38px;">
-              <div class="brand-logotype">REV<span>MOTO</span></div>
+            <div class="pill-brand" style="margin-bottom: 14px;">
+              <div class="brand-logotype">HUSSNAIN<span>.</span></div>
             </div>
-            <p class="footer-brand-desc">
-              Next-generation aerodynamic motorcycle armor and technical riding apparel engineered in Sialkot for electric velocity and highway safety.
+            <p class="footer-brand-desc" style="margin-bottom: 14px;">
+              Minimal Pakistani solid-wood &amp; contemporary furniture crafted for calm, enduring homes.
             </p>
-            <div class="footer-social-row">
-              <a href="${RM_CONFIG.brand.instagram}" target="_blank" rel="noopener" class="social-icon-btn" aria-label="Instagram" title="Follow on Instagram"><i class="fab fa-instagram"></i></a>
-              <a href="https://wa.me/${RM_CONFIG.whatsapp.number}" target="_blank" rel="noopener" class="social-icon-btn" aria-label="WhatsApp" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
-              <a href="mailto:${RM_CONFIG.brand.email}" class="social-icon-btn" aria-label="Email" title="Email Concierge"><i class="fas fa-envelope"></i></a>
-            </div>
-          </div>
-
-          <!-- Quick Navigation -->
-          <div>
-            <h4 class="footer-heading">Gear Collections</h4>
-            <ul class="footer-nav-list">
-              <li><a href="shop.html?cat=apparel">Riding Jackets</a></li>
-              <li><a href="shop.html?cat=gloves">Motorcycle Gloves</a></li>
-              <li><a href="shop.html?cat=packs">Magnetic Bags & Packs</a></li>
-              <li><a href="shop.html?cat=masks">Face Masks & Balaclavas</a></li>
-              <li><a href="shop.html">Browse Complete Catalog</a></li>
-            </ul>
-          </div>
-
-          <!-- Customer Support -->
-          <div>
-            <h4 class="footer-heading">Support & Info</h4>
-            <ul class="footer-nav-list">
-              <li><a href="about.html">About REV MOTO & Craftsmanship</a></li>
-              <li><a href="contact.html">Contact Us & Sizing Advice</a></li>
-              <li><a href="terms.html">Tracked Shipping & Orders</a></li>
-              <li><a href="terms.html">Warranty & Guarantee</a></li>
-              <li><a href="privacy.html">Privacy Policy</a></li>
-            </ul>
-          </div>
-
-          <!-- Workshop & Contact -->
-          <div>
-            <h4 class="footer-heading">Workshop & Dispatch</h4>
-            <div class="footer-info-item">
+            <div class="footer-info-item" style="margin-bottom: 6px;">
               <div class="footer-info-icon"><i class="fas fa-location-dot"></i></div>
-              <span>${RM_CONFIG.brand.address}</span>
+              <span>${safeEsc(cfg.brand.address)}</span>
             </div>
-            <div class="footer-info-item">
+            <div class="footer-info-item" style="margin-bottom: 6px;">
               <div class="footer-info-icon"><i class="fas fa-phone"></i></div>
-              <a href="tel:${RM_CONFIG.brand.phone}">${RM_CONFIG.brand.displayPhone}</a>
+              <a href="tel:${safeEsc(cfg.brand.phone)}">${safeEsc(cfg.brand.displayPhone)}</a>
             </div>
-            <div class="footer-info-item">
-              <div class="footer-info-icon"><i class="fas fa-truck-fast"></i></div>
-              <span>Cash on Delivery (COD) Nationwide &bull; Flat Rs. 350 Tracked Courier</span>
+            <div class="footer-info-item" style="margin-bottom: 14px;">
+              <div class="footer-info-icon"><i class="fas fa-envelope"></i></div>
+              <a href="mailto:${safeEsc(cfg.brand.email)}">${safeEsc(cfg.brand.email)}</a>
+            </div>
+            <div class="footer-social-row">
+              <a href="${safeEsc(cfg.brand.instagram)}" target="_blank" rel="noopener" class="social-icon-btn" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="https://wa.me/${safeEsc(cfg.whatsapp.number)}" target="_blank" rel="noopener" class="social-icon-btn" aria-label="WhatsApp" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+              <a href="mailto:${safeEsc(cfg.brand.email)}" class="social-icon-btn" aria-label="Email" title="Email Us"><i class="fas fa-envelope"></i></a>
+            </div>
+          </div>
+
+          <!-- Column 2: Our Furniture -->
+          <div>
+            <h4 class="footer-heading">Our Furniture</h4>
+            <ul class="footer-nav-list">
+              <li><a href="shop.html?cat=sofas">Sofas &amp; Loungers</a></li>
+              <li><a href="shop.html?cat=dining">Dining Tables &amp; Consoles</a></li>
+              <li><a href="shop.html?cat=chairs">Chairs &amp; Stools</a></li>
+              <li><a href="shop.html?cat=beds">Bedroom &amp; Storage</a></li>
+              <li><a href="shop.html?cat=lighting">Lighting &amp; Decor</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Useful Links -->
+          <div>
+            <h4 class="footer-heading">Useful Links</h4>
+            <ul class="footer-nav-list">
+              <li><a href="about.html">About Hussnain Craft</a></li>
+              <li><a href="contact.html">Contact &amp; Custom Orders</a></li>
+              <li><a href="terms.html">Nationwide Freight &amp; Terms</a></li>
+              <li><a href="privacy.html">Privacy Policy</a></li>
+              <li><a href="shop.html">Browse Full Catalog</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 4: Newsletter -->
+          <div>
+            <h4 class="footer-heading">Newsletter</h4>
+            <p style="font-size: 0.84rem; color: var(--text-secondary); line-height: 1.55; margin-bottom: 12px;">
+              Receive seasonal timber notes, new Chiniot releases, and workshop invitations.
+            </p>
+            <form onsubmit="handleFooterNewsletter(event)" style="display: flex; gap: 6px;">
+              <input type="email" id="footerNewsletterEmail" placeholder="Your email address" required style="flex: 1; min-width: 0; height: 40px; padding: 0 12px; border: 1px solid var(--border-subtle); border-radius: 6px; font-size: 0.84rem; background: #ffffff; color: #111111;">
+              <button type="submit" class="btn btn-primary" style="height: 40px; padding: 0 14px; font-size: 0.78rem; white-space: nowrap;">Join</button>
+            </form>
+            <div id="footerNewsletterMsg" style="font-size: 0.76rem; color: #16a34a; margin-top: 8px; display: none;">
+              Thank you for subscribing to HUSSNAIN.
             </div>
           </div>
         </div>
 
         <div class="footer-bottom">
-          <div>&copy; 2026 REV MOTO Technologies Ltd. Engineered for electric velocity.</div>
-          <div style="display: flex; gap: 18px;">
-            <a href="terms.html">Terms & Conditions</a>
-            <span style="color: rgba(255, 255, 255, 0.2);">&bull;</span>
+          <div>&copy; 2026 Hussnain Premium Furniture. Crafted in Pakistan.</div>
+          <div style="display: flex; gap: 18px; flex-wrap: wrap;">
+            <a href="terms.html">Terms &amp; Conditions</a>
+            <span style="opacity: 0.35;">&bull;</span>
             <a href="privacy.html">Privacy</a>
-            <span style="color: rgba(255, 255, 255, 0.2);">&bull;</span>
+            <span style="opacity: 0.35;">&bull;</span>
             <a href="contact.html">Support</a>
-            <span style="color: rgba(255, 255, 255, 0.2);">&bull;</span>
-            <a href="admin/" style="opacity: 0.65;"><i class="fas fa-lock" style="font-size: 0.72rem; margin-right: 4px;"></i>Admin</a>
+            <span style="opacity: 0.35;">&bull;</span>
+            <a href="admin/" style="opacity: 0.7;"><i class="fas fa-lock" style="font-size: 0.72rem; margin-right: 4px;"></i>Admin</a>
           </div>
         </div>
       </div>
     </footer>
   `;
+
+  window.handleFooterNewsletter = function (e) {
+    e.preventDefault();
+    const input = document.getElementById('footerNewsletterEmail');
+    const msg = document.getElementById('footerNewsletterMsg');
+    if (input) input.value = '';
+    if (msg) {
+      msg.style.display = 'block';
+      setTimeout(() => { msg.style.display = 'none'; }, 4000);
+    }
+    if (typeof showToast === 'function') {
+      showToast('Subscribed to HUSSNAIN. updates!', 'success');
+    }
+  };
 
   // Scroll Reveal Observer
   function initScrollReveal() {
@@ -293,8 +335,8 @@
       return;
     }
     if ('IntersectionObserver' in window) {
-      if (!window.__revScrollObserver) {
-        window.__revScrollObserver = new IntersectionObserver((entries, obs) => {
+      if (!window.__hpfScrollObserver) {
+        window.__hpfScrollObserver = new IntersectionObserver((entries, obs) => {
           entries.forEach(entry => {
             if (entry.isIntersecting) {
               entry.target.classList.add('revealed');
@@ -303,12 +345,12 @@
           });
         }, {
           threshold: 0.05,
-          rootMargin: '100px 0px 100px 0px'
+          rootMargin: '100px 0px 100px 0px',
         });
       }
       reveals.forEach(el => {
         if (!el.classList.contains('revealed')) {
-          window.__revScrollObserver.observe(el);
+          window.__hpfScrollObserver.observe(el);
         }
       });
     } else {
@@ -316,42 +358,26 @@
     }
   }
 
-  // Light Blur Color Accent Atmospheric Background
-  const ambientBgHtml = `
-    <div class="site-ambient-bg" aria-hidden="true">
-      <div class="ambient-glow orb-1"></div>
-      <div class="ambient-glow orb-2"></div>
-      <div class="ambient-glow orb-3"></div>
-      <div class="ambient-glow orb-4"></div>
-      <div class="ambient-glow orb-5"></div>
-    </div>
-  `;
-
-  // Instant Seamless Component Injection (Prevents Header Jerk on Tab Switch)
   function injectComponents() {
     if (document.getElementById('pillNavbar')) return;
-    document.body.insertAdjacentHTML('afterbegin', ambientBgHtml);
     document.body.insertAdjacentHTML('afterbegin', pillHeaderHtml);
     if (typeof updateBadges === 'function') {
-      try { updateBadges(); } catch(e) {}
+      try { updateBadges(); } catch (e) {}
     }
     document.body.insertAdjacentHTML('beforeend', footerHtml);
 
-    // Navbar scroll elevation
     const nav = document.getElementById('pillNavbar');
-
     window.addEventListener('scroll', () => {
-      const scrollPos = window.scrollY;
-      if (scrollPos > 30) {
+      if (window.scrollY > 30) {
         nav?.classList.add('scrolled');
       } else {
         nav?.classList.remove('scrolled');
       }
     }, { passive: true });
 
-    // Initialize Scroll Reveals
     initScrollReveal();
     setTimeout(initScrollReveal, 300);
+    window.addEventListener('hpf:products-reloaded', () => setTimeout(initScrollReveal, 100));
     window.addEventListener('rev:products-loaded', () => setTimeout(initScrollReveal, 100));
 
     // Smooth Anchor Navigation
@@ -377,7 +403,6 @@
     });
   }
 
-  // Fallback: Ensure SmoothScroll is loaded if not already included
   if (!window.SmoothScroll && !document.querySelector('script[src*="smooth-scroll.js"]')) {
     const sc = document.createElement('script');
     sc.src = 'assets/js/smooth-scroll.js';
@@ -439,31 +464,31 @@
         }));
 
     content.innerHTML = `
-      <div class="qv-media-col" style="border-radius: var(--radius-md); overflow: hidden; background: #f1f5f9; aspect-ratio: 1; border: 1px solid var(--border-subtle);">
-        <img src="${product.img}" alt="${product.name}" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" decoding="async" onerror="this.src='assets/images/jacket_cyber.jpg'">
+      <div class="qv-media-col" style="border-radius: var(--radius-md); overflow: hidden; background: #f6f6f6; aspect-ratio: 1; border: 1px solid var(--border-subtle);">
+        <img src="${safeEsc(product.img)}" alt="${safeEsc(product.name)}" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" decoding="async" onerror="this.src='assets/images/hero-chair.png'">
       </div>
       <div class="qv-info-col" style="display: flex; flex-direction: column; gap: 14px;">
-        <span class="qv-category" style="font-size: 0.75rem; color: var(--accent-cyan); font-weight: 700; text-transform: uppercase;">${product.categoryLabel || product.category}</span>
+        <span class="qv-category" style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">${safeEsc(product.categoryLabel || product.category)}</span>
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
-          <h2 class="qv-title" style="font-size: 1.6rem; line-height: 1.2; margin: 0;">${product.name}</h2>
+          <h2 class="qv-title" style="font-size: 1.6rem; line-height: 1.2; margin: 0;">${safeEsc(product.name)}</h2>
           <span class="pdp-stock-status ${product.inStock === false ? 'out-of-stock' : 'in-stock'}">
             <i class="fas ${product.inStock === false ? 'fa-circle-xmark' : 'fa-circle-check'}"></i>
             ${product.inStock === false ? 'Out of Stock' : 'In Stock'}
           </span>
         </div>
         <div class="qv-price-row" style="display: flex; align-items: baseline; gap: 12px;">
-          <span id="qvCurrentPrice" class="qv-price-val" style="font-family: var(--font-display); font-size: 1.8rem; font-weight: 800; color: var(--accent-cyan);">${formatPKR(variants[0].price)}</span>
-          <span id="qvOldPrice" class="qv-old-price" style="color: var(--text-muted); text-decoration: line-through; ${variants[0].oldPrice ? '' : 'display:none;'}">${variants[0].oldPrice ? formatPKR(variants[0].oldPrice) : ''}</span>
+          <span id="qvCurrentPrice" class="qv-price-val" style="font-family: var(--font-display); font-size: 1.8rem; font-weight: 800; color: var(--text-pure);">${fmtPrice(variants[0].price)}</span>
+          <span id="qvOldPrice" class="qv-old-price" style="color: var(--text-muted); text-decoration: line-through; ${variants[0].oldPrice ? '' : 'display:none;'}">${variants[0].oldPrice ? fmtPrice(variants[0].oldPrice) : ''}</span>
         </div>
-        <p class="qv-desc" style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;">${product.desc}</p>
-        
+        <p class="qv-desc" style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;">${safeEsc(product.desc)}</p>
+
         <div class="qv-options-wrap" style="margin: 8px 0;">
-          <label style="font-size: 0.78rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">Select Option / Size:</label>
+          <label style="font-size: 0.78rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">Select Wood Finish / Size:</label>
           <div class="qv-size-grid" style="display: flex; gap: 8px; flex-wrap: wrap;">
             ${variants.map((v, i) => `
-              <button type="button" class="size-option-btn ${i === 0 ? 'active' : ''}" onclick="selectQuickViewVariant('${product.id}', ${i}, this)" data-index="${i}">
-                <span class="size-name">${v.size}</span>
-                <span class="size-price-tag">${formatPKR(v.price)}</span>
+              <button type="button" class="size-option-btn ${i === 0 ? 'active' : ''}" onclick="selectQuickViewVariant('${safeEsc(product.id)}', ${i}, this)" data-index="${i}">
+                <span class="size-name">${safeEsc(v.size)}</span>
+                <span class="size-price-tag">${fmtPrice(v.price)}</span>
               </button>
             `).join('')}
           </div>
@@ -475,11 +500,11 @@
               <i class="fas fa-ban"></i> Out of Stock
             </button>
           ` : `
-            <button class="btn btn-primary" onclick="addFromQuickView('${product.id}')" style="flex: 1.35; white-space: nowrap;">
+            <button class="btn btn-primary" onclick="addFromQuickView('${safeEsc(product.id)}')" style="flex: 1.35; white-space: nowrap;">
               <i class="fas fa-shopping-bag"></i> Add to Bag
             </button>
           `}
-          <a href="product.html?id=${product.id}" class="btn btn-glass" style="flex: 1; white-space: nowrap; justify-content: center;">
+          <a href="product.html?id=${encodeURIComponent(product.id)}" class="btn btn-glass" style="flex: 1; white-space: nowrap; justify-content: center;">
             Full Details <i class="fas fa-arrow-right"></i>
           </a>
         </div>
@@ -510,10 +535,10 @@
 
     const qvPrice = document.getElementById('qvCurrentPrice');
     const qvOld = document.getElementById('qvOldPrice');
-    if (qvPrice) qvPrice.textContent = formatPKR(v.price);
+    if (qvPrice) qvPrice.textContent = fmtPrice(v.price);
     if (qvOld) {
       if (v.oldPrice) {
-        qvOld.textContent = formatPKR(v.oldPrice);
+        qvOld.textContent = fmtPrice(v.oldPrice);
         qvOld.style.display = 'inline';
       } else {
         qvOld.style.display = 'none';
@@ -545,7 +570,7 @@
       addToCart(product, {
         size: selectedVariant.size,
         price: selectedVariant.price,
-        openDrawer: false,
+        forceOpenDrawer: false,
       });
     }
     closeQuickView();
@@ -563,11 +588,9 @@
     }
   });
 
-  // Dynamically load user-profile.js engine if not already present
   if (!document.querySelector('script[src*="user-profile.js"]')) {
     const userScript = document.createElement('script');
-    userScript.src = 'assets/js/user-profile.js?v=1.5';
+    userScript.src = 'assets/js/user-profile.js?v=2.0';
     document.head.appendChild(userScript);
   }
-
 })();

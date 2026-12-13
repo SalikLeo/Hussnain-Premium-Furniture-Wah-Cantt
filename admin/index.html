@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Rev Moto — Order Management Admin Portal</title>
-  <meta name="description" content="Modern responsive order management portal for Rev Moto. Manage customer orders, track COD deliveries, and connect with riders.">
-  <meta name="theme-color" content="#f8fafc">
+  <title>HUSSNAIN. Admin — Hussnain Premium Furniture</title>
+  <meta name="description" content="Order and catalog management portal for Hussnain Premium Furniture. Manage customer orders, COD deliveries, products, and showroom settings.">
+  <meta name="theme-color" content="#f6f6f6">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="../assets/images/logo.png">
@@ -34,10 +34,10 @@
     <div class="admin-nav-container">
       <div style="display: flex; align-items: center; gap: 14px;">
         <a href="index.html" class="admin-brand">
-          <img src="../assets/images/logo.png" alt="REV MOTO" class="admin-logo-img">
+          <img src="../assets/images/logo.png" alt="HUSSNAIN." class="admin-logo-img">
           <div class="admin-brand-text">
-            REV<span>MOTO</span>
-            <span class="admin-badge-pill">ADMIN</span>
+            HUSSNAIN.
+            <span class="admin-badge-pill">Admin</span>
           </div>
         </a>
       </div>
@@ -51,7 +51,10 @@
           <i class="fas fa-chart-line"></i> <span>Sales</span>
         </button>
         <button type="button" class="admin-top-tab" id="tabNavProducts" onclick="switchAdminView('products')">
-          <i class="fas fa-vest"></i> <span>Products</span>
+          <i class="fas fa-couch"></i> <span>Products</span>
+        </button>
+        <button type="button" class="admin-top-tab" id="tabNavUpload" onclick="switchAdminView('upload')">
+          <i class="fas fa-plus-circle"></i> <span>Upload Product</span>
         </button>
         <button type="button" class="admin-top-tab" id="tabNavCustomers" onclick="switchAdminView('customers')">
           <i class="fas fa-users"></i> <span>Customers</span>
@@ -65,9 +68,9 @@
       </nav>
 
       <div class="admin-nav-actions">
-        <!-- Quick Lock Button -->
-        <button class="admin-icon-btn" id="quickLockBtn" onclick="lockAdminPanel(true)" title="Lock Admin Panel Now (PIN Security)">
-          <i class="fas fa-lock"></i>
+        <!-- Session Lock / Sign Out Button -->
+        <button type="button" class="admin-signout-btn" id="quickLockBtn" onclick="lockAdminPanel(true)" title="Lock session &amp; Sign Out">
+          <i class="fas fa-right-from-bracket"></i> <span>Sign Out</span>
         </button>
 
         <!-- Sound Alert Toggle -->
@@ -171,7 +174,7 @@
             <th>Order # / Date</th>
             <th>Customer</th>
             <th>Items</th>
-            <th>Amount (COD)</th>
+            <th>Amount</th>
             <th>Status</th>
             <th style="text-align: right;">Actions</th>
           </tr>
@@ -255,7 +258,7 @@
         <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
           <div class="search-input-wrapper" style="max-width: 240px;">
             <i class="fas fa-search"></i>
-            <input type="text" id="salesSearchInput" class="admin-search-input" placeholder="Search gear..." oninput="handleSalesSearch()">
+            <input type="text" id="salesSearchInput" class="admin-search-input" placeholder="Search furniture..." oninput="handleSalesSearch()">
           </div>
           <select id="salesSortSelect" class="form-control-select" onchange="handleSalesSortChange()">
             <option value="rev_desc">Highest Revenue</option>
@@ -298,7 +301,7 @@
         <div class="metric-card">
           <div class="metric-label">
             <span>Total Products</span>
-            <div class="metric-icon-wrap orders" style="background: rgba(37,99,235,0.1); color: #2563eb;"><i class="fas fa-vest"></i></div>
+            <div class="metric-icon-wrap orders" style="background: rgba(17,17,17,0.08); color: #111111;"><i class="fas fa-couch"></i></div>
           </div>
           <div class="metric-value" id="prodMetricTotal">0</div>
         </div>
@@ -335,10 +338,10 @@
         </div>
 
         <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-          <button type="button" class="btn-admin" style="height: 36px; padding: 0 13px; font-weight: 700; background: #eff6ff; color: #2563eb; border: 1.5px solid #bfdbfe; font-size: 0.82rem; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; transition: all 0.2s ease;" onclick="openCategoryManagerModal()" title="Manage store gear categories">
+          <button type="button" class="btn-admin btn-admin-subtle" style="height: 36px; padding: 0 13px; font-weight: 700; font-size: 0.82rem; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;" onclick="openCategoryManagerModal()" title="Manage furniture categories">
             <i class="fas fa-tags"></i> Manage Categories
           </button>
-          <button type="button" class="btn-admin btn-admin-primary" style="height: 36px; padding: 0 14px;" onclick="openProductModal()" title="Add a new product to store catalog">
+          <button type="button" class="btn-admin btn-admin-primary" style="height: 36px; padding: 0 14px;" onclick="switchAdminView('upload')" title="Upload a new product to store catalog">
             <i class="fas fa-plus"></i> Add New Product
           </button>
         </div>
@@ -370,6 +373,88 @@
       </div>
     </div>
 
+    <!-- ════ SIMPLE UPLOAD PRODUCT VIEW ══════════════════════════════ -->
+    <div id="uploadView" class="admin-tab-view" style="display: none;">
+      <div style="max-width: 640px; margin: 12px auto 32px; background: #ffffff; border: 1px solid var(--border-subtle); border-radius: 14px; padding: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.03);">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle);">
+          <div>
+            <h2 style="margin: 0; font-size: 1.25rem; font-weight: 800; color: #111111;">Upload New Product</h2>
+            <p style="margin: 4px 0 0; font-size: 0.82rem; color: #666666;">Select images, enter item name, size, price, and description.</p>
+          </div>
+          <button type="button" class="btn-admin btn-admin-subtle" onclick="switchAdminView('products')" style="height: 34px; padding: 0 12px; font-size: 0.8rem;">
+            <i class="fas fa-arrow-left"></i> Back to Products
+          </button>
+        </div>
+
+        <form id="simpleUploadForm" onsubmit="handleSimpleProductUpload(event)" style="display: flex; flex-direction: column; gap: 18px;">
+          <!-- 1. Select Images -->
+          <div>
+            <label class="form-label" style="font-weight: 700; font-size: 0.84rem; color: #111111; display: block; margin-bottom: 8px;">
+              Product Images *
+            </label>
+            <label for="upProdImages" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 26px 18px; border: 1.5px dashed #cbd5e1; border-radius: 12px; background: #f8fafc; cursor: pointer; text-align: center;">
+              <i class="fas fa-cloud-arrow-up" style="font-size: 1.6rem; color: #111111;"></i>
+              <span style="font-size: 0.88rem; font-weight: 700; color: #111111;">Click to select product images</span>
+              <span style="font-size: 0.75rem; color: #666666;">JPG, PNG or WEBP (you can select multiple)</span>
+              <input type="file" id="upProdImages" accept="image/*" multiple style="display: none;" onchange="handleSimpleImageUpload(event)">
+            </label>
+            <div id="upProdImgPreviews" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;"></div>
+          </div>
+
+          <!-- 2. Item Name & Category -->
+          <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px;">
+            <div>
+              <label class="form-label" for="upProdName" style="font-weight: 700; font-size: 0.84rem; color: #111111; display: block; margin-bottom: 6px;">
+                Item Name *
+              </label>
+              <input type="text" id="upProdName" class="admin-search-input" style="width: 100%; height: 42px; padding: 0 14px;" placeholder="e.g. Chiniot Carved Sheesham Sofa" required>
+            </div>
+            <div>
+              <label class="form-label" for="upProdCategory" style="font-weight: 700; font-size: 0.84rem; color: #111111; display: block; margin-bottom: 6px;">
+                Category *
+              </label>
+              <select id="upProdCategory" class="form-control-select" style="width: 100%; height: 42px; padding: 0 14px; border-radius: 9999px;" required>
+                <!-- Populated by admin.js -->
+              </select>
+            </div>
+          </div>
+
+          <!-- 3. Size & 4. Price -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div>
+              <label class="form-label" for="upProdSize" style="font-weight: 700; font-size: 0.84rem; color: #111111; display: block; margin-bottom: 6px;">
+                Size *
+              </label>
+              <input type="text" id="upProdSize" class="admin-search-input" style="width: 100%; height: 42px; padding: 0 14px;" placeholder="e.g. 72 x 36 in (3-Seater)" required>
+            </div>
+            <div>
+              <label class="form-label" for="upProdPrice" style="font-weight: 700; font-size: 0.84rem; color: #111111; display: block; margin-bottom: 6px;">
+                Price (Rs.) *
+              </label>
+              <input type="number" id="upProdPrice" class="admin-search-input" style="width: 100%; height: 42px; padding: 0 14px;" placeholder="e.g. 85000" min="1" required>
+            </div>
+          </div>
+
+          <!-- 5. Description -->
+          <div>
+            <label class="form-label" for="upProdDesc" style="font-weight: 700; font-size: 0.84rem; color: #111111; display: block; margin-bottom: 6px;">
+              Description *
+            </label>
+            <textarea id="upProdDesc" class="admin-search-input" style="width: 100%; min-height: 110px; padding: 12px 14px; border-radius: 10px; resize: vertical; font-family: inherit;" placeholder="Describe the wood, finish, and craftsmanship..." required></textarea>
+          </div>
+
+          <div style="display: flex; gap: 10px; padding-top: 6px;">
+            <button type="button" class="btn-admin btn-admin-subtle" onclick="resetSimpleUploadForm()" style="height: 44px; padding: 0 18px;">
+              Clear
+            </button>
+            <button type="submit" class="btn-admin btn-admin-primary" style="flex: 1; height: 44px; font-weight: 800; font-size: 0.92rem; justify-content: center;">
+              <i class="fas fa-check"></i> Publish Product
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
 
     <!-- ════ CUSTOMERS VIEW ═════════════════════════════════════════ -->
     <div id="customersView" class="admin-tab-view" style="display: none;">
@@ -378,7 +463,7 @@
         <div class="metric-card">
           <div class="metric-label">
             <span>Total Customers</span>
-            <div class="metric-icon-wrap orders" style="background: rgba(37,99,235,0.1); color: #2563eb;"><i class="fas fa-users"></i></div>
+            <div class="metric-icon-wrap orders" style="background: rgba(17,17,17,0.08); color: #111111;"><i class="fas fa-users"></i></div>
           </div>
           <div class="metric-value" id="custMetricTotal">0</div>
         </div>
@@ -519,7 +604,7 @@
                 <label class="form-label" for="settingDeliveryFee">Standard Flat Delivery Fee (PKR) *</label>
                 <div style="position: relative;">
                   <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-weight: 700; color: var(--text-secondary); font-size: 0.85rem;">Rs.</span>
-                  <input type="number" id="settingDeliveryFee" class="admin-search-input" style="padding-left: 42px; width: 100%;" value="350" min="0" step="50">
+                  <input type="number" id="settingDeliveryFee" class="admin-search-input" style="padding-left: 42px; width: 100%;" value="2500" min="0" step="100">
                 </div>
                 <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 4px;">Applied to all orders at checkout across Pakistan.</div>
               </div>
@@ -572,92 +657,6 @@
           </div>
         </div>
 
-        <!-- Admin Security & PIN Lock Card -->
-        <div class="settings-card" id="securitySettingsCard">
-          <div class="settings-card-header">
-            <div class="settings-card-icon" style="background: rgba(99, 102, 241, 0.1); color: #6366f1;">
-              <i class="fas fa-shield-halved"></i>
-            </div>
-            <div style="flex: 1;">
-              <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-                <h3 style="margin: 0; font-size: 1.05rem; font-weight: 800; color: var(--text-pure);">Admin Security &amp; 4-Digit PIN Lock</h3>
-                <span class="badge-tag" id="pinLockStatusBadge" style="background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; font-size: 0.72rem; padding: 2px 8px; border-radius: 99px;">
-                  <i class="fas fa-lock"></i> PIN Lock Active
-                </span>
-              </div>
-              <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">
-                Protect sensitive orders, financial metrics, and customer contacts with a clean 4-digit PIN lock screen and inactivity auto-lock.
-              </div>
-            </div>
-          </div>
-
-          <div class="settings-card-body">
-            <!-- Toggle & Auto-Lock Options -->
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 18px;">
-              <div class="form-group">
-                <label class="form-label" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-                  <input type="checkbox" id="settingPinEnabled" checked onchange="handlePinToggleChange(this.checked)" style="width: 16px; height: 16px; accent-color: var(--accent-blue);">
-                  <span style="font-weight: 700;">Enable 4-Digit PIN Protection</span>
-                </label>
-                <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 4px;">
-                  When enabled, the PIN keypad appears upon opening the admin panel or after inactivity.
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="settingAutoLockTimeout">Auto-Lock Inactivity Timeout</label>
-                <select id="settingAutoLockTimeout" class="form-control-select" style="width: 100%; height: 38px;" onchange="handleTimeoutChange(this.value)">
-                  <option value="5">5 Minutes</option>
-                  <option value="15" selected>15 Minutes (Recommended)</option>
-                  <option value="30">30 Minutes</option>
-                  <option value="60">1 Hour</option>
-                  <option value="0">Never (Only manual lock)</option>
-                </select>
-                <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 4px;">
-                  Automatically locks the panel when no mouse, tap, or keyboard activity is detected.
-                </div>
-              </div>
-            </div>
-
-            <!-- Change PIN Section -->
-            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; margin-bottom: 16px;">
-              <div style="font-size: 0.85rem; font-weight: 700; color: #1e293b; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
-                <i class="fas fa-key" style="color: #6366f1;"></i> Change Security PIN
-              </div>
-              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px;">
-                <div class="form-group" style="margin: 0;">
-                  <label class="form-label" for="settingOldPin" style="font-size: 0.74rem;">Current PIN *</label>
-                  <input type="password" id="settingOldPin" class="admin-search-input" style="width: 100%; height: 36px; text-align: center; letter-spacing: 0.25em; font-weight: 700;" maxlength="4" placeholder="••••">
-                </div>
-                <div class="form-group" style="margin: 0;">
-                  <label class="form-label" for="settingNewPin" style="font-size: 0.74rem;">New 4-Digit PIN *</label>
-                  <input type="password" id="settingNewPin" class="admin-search-input" style="width: 100%; height: 36px; text-align: center; letter-spacing: 0.25em; font-weight: 700;" maxlength="4" placeholder="••••">
-                </div>
-                <div class="form-group" style="margin: 0;">
-                  <label class="form-label" for="settingConfirmPin" style="font-size: 0.74rem;">Confirm New PIN *</label>
-                  <input type="password" id="settingConfirmPin" class="admin-search-input" style="width: 100%; height: 36px; text-align: center; letter-spacing: 0.25em; font-weight: 700;" maxlength="4" placeholder="••••">
-                </div>
-              </div>
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px; flex-wrap: wrap; gap: 8px;">
-                <div style="font-size: 0.72rem; color: #64748b;">Default PIN is <strong>1234</strong>. Exactly 4 numeric digits.</div>
-                <button type="button" class="btn-admin btn-admin-subtle" onclick="updateAdminPin()" style="height: 32px; font-size: 0.76rem; padding: 0 14px; gap: 5px;">
-                  <i class="fas fa-check"></i> Update PIN
-                </button>
-              </div>
-            </div>
-
-            <!-- Quick Lock Action Button -->
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-top: 4px;">
-              <div style="font-size: 0.76rem; color: var(--text-secondary);">
-                Need to step away right now? Lock the admin panel immediately.
-              </div>
-              <button type="button" class="btn-admin btn-admin-primary" onclick="lockAdminPanel(true)" style="gap: 6px; height: 34px; font-size: 0.8rem; background: #0f172a;">
-                <i class="fas fa-lock"></i> Lock Admin Panel Now
-              </button>
-            </div>
-          </div>
-        </div>
-
         <!-- Save Button Bar -->
         <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px;">
           <button type="button" class="btn-admin btn-admin-primary" style="height: 42px; padding: 0 24px; font-size: 0.9rem;" onclick="saveStoreSettings()">
@@ -703,7 +702,7 @@
         </div>
 
         <!-- Ordered Items -->
-        <div class="modal-section-title"><i class="fas fa-vest"></i> Items in this Order</div>
+        <div class="modal-section-title"><i class="fas fa-couch"></i> Items in this Order</div>
         <div class="order-items-detail-list" id="modalItemsList">
           <!-- Rendered by admin.js -->
         </div>
@@ -888,8 +887,8 @@
     <div class="admin-modal-content" style="max-width: 520px;">
       <div class="admin-modal-header" style="padding: 14px 18px;">
         <div class="admin-modal-title" style="font-size: 1.05rem;">
-          <i class="fas fa-tags" style="color: var(--accent-blue);"></i>
-          <span>Manage Gear Categories</span>
+          <i class="fas fa-tags" style="color: #111111;"></i>
+          <span>Manage Furniture Categories</span>
         </div>
         <button class="admin-modal-close" onclick="closeCategoryManagerModal()" title="Close"><i class="fas fa-times"></i></button>
       </div>
@@ -904,11 +903,11 @@
             <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin-bottom: 10px;">
               <div>
                 <label style="font-size: 0.74rem; font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 4px;">Category Full Name *</label>
-                <input type="text" id="newCatLabelInput" class="admin-search-input" placeholder="e.g. Helmets &amp; Visors" style="width: 100%;" required oninput="autoSuggestCatSlug()">
+                <input type="text" id="newCatLabelInput" class="admin-search-input" placeholder="e.g. Sofas &amp; Lounges" style="width: 100%;" required oninput="autoSuggestCatSlug()">
               </div>
               <div>
                 <label style="font-size: 0.74rem; font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 4px;">Pill Label (Short) *</label>
-                <input type="text" id="newCatShortInput" class="admin-search-input" placeholder="e.g. Helmets" style="width: 100%;" required>
+                <input type="text" id="newCatShortInput" class="admin-search-input" placeholder="e.g. Sofas" style="width: 100%;" required>
               </div>
             </div>
             <button type="submit" class="btn-admin btn-admin-primary" style="height: 38px; width: 100%; font-weight: 700;">
@@ -942,8 +941,8 @@
       <!-- Header -->
       <div class="admin-modal-header" style="padding: 16px 22px; border-bottom: 1.5px solid #e2e8f0; background: #ffffff;">
         <div style="display: flex; align-items: center; gap: 12px;">
-          <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(37,99,235,0.08); display: flex; align-items: center; justify-content: center; color: var(--accent-blue); font-size: 1.15rem;">
-            <i class="fas fa-vest"></i>
+          <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(17,17,17,0.06); display: flex; align-items: center; justify-content: center; color: #111111; font-size: 1.15rem;">
+            <i class="fas fa-couch"></i>
           </div>
           <div>
             <div class="admin-modal-title" id="productModalTitle" style="font-size: 1.12rem; font-weight: 800; color: #0f172a; margin-bottom: 2px;">
@@ -974,7 +973,7 @@
               <label class="form-label" for="prodNameInput" style="font-weight: 700; font-size: 0.8rem; color: #334155; margin-bottom: 6px; display: block;">
                 Product Name <span style="color: #ef4444;">*</span>
               </label>
-              <input type="text" id="prodNameInput" class="admin-search-input" style="width: 100%; height: 40px; font-size: 0.88rem;" placeholder="e.g. Armored Cyber Riding Jacket" required>
+              <input type="text" id="prodNameInput" class="admin-search-input" style="width: 100%; height: 40px; font-size: 0.88rem;" placeholder="e.g. Miro 3-Seater Walnut Sofa" required>
             </div>
 
             <div class="form-group" style="margin-bottom: 12px;">
@@ -1036,12 +1035,12 @@
                     Available Sizes (Comma-separated)
                   </label>
                   <div style="display: flex; gap: 4px;">
-                    <button type="button" class="quick-chip-btn" onclick="applySimpleSizesPreset('M, L, XL, XXL')">M-XXL</button>
-                    <button type="button" class="quick-chip-btn" onclick="applySimpleSizesPreset('S, M, L, XL')">S-XL</button>
-                    <button type="button" class="quick-chip-btn" onclick="applySimpleSizesPreset('Universal / One-Size')">One Size</button>
+                    <button type="button" class="quick-chip-btn" onclick="applySimpleSizesPreset('2-Seater, 3-Seater, L-Shape')">Sofa Sizes</button>
+                    <button type="button" class="quick-chip-btn" onclick="applySimpleSizesPreset('Queen, King')">Bed Sizes</button>
+                    <button type="button" class="quick-chip-btn" onclick="applySimpleSizesPreset('Standard')">Standard</button>
                   </div>
                 </div>
-                <input type="text" id="prodSizesInput" class="admin-search-input" style="width: 100%; height: 40px; font-size: 0.86rem;" placeholder="e.g. M, L, XL, XXL or Universal">
+                <input type="text" id="prodSizesInput" class="admin-search-input" style="width: 100%; height: 40px; font-size: 0.86rem;" placeholder="e.g. 2-Seater, 3-Seater, King or Standard">
               </div>
             </div>
 
@@ -1092,7 +1091,7 @@
                     <i class="fas fa-cloud-upload-alt"></i> Upload from Device
                   </button>
                 </div>
-                <input type="text" id="prodImageUrlInput" class="admin-search-input" style="width: 100%; height: 38px; font-size: 0.82rem;" placeholder="Or paste image URL (e.g. assets/images/jacket_cyber.jpg)" oninput="updateProductImagePreview(this.value)">
+                <input type="text" id="prodImageUrlInput" class="admin-search-input" style="width: 100%; height: 38px; font-size: 0.82rem;" placeholder="Or paste image URL (e.g. assets/images/sofa_miro.jpg)" oninput="updateProductImagePreview(this.value)">
               </div>
             </div>
           </div>
@@ -1108,14 +1107,14 @@
               <label class="form-label" for="prodTaglineInput" style="font-weight: 700; font-size: 0.8rem; color: #334155; margin-bottom: 6px; display: block;">
                 Tagline / Key Features
               </label>
-              <input type="text" id="prodTaglineInput" class="admin-search-input" style="width: 100%; height: 38px; font-size: 0.86rem;" placeholder="e.g. Molded Carbon Armor Plates · High-Flow Airflow Mesh · 360° Reflective">
+              <input type="text" id="prodTaglineInput" class="admin-search-input" style="width: 100%; height: 38px; font-size: 0.86rem;" placeholder="e.g. Kiln-Dried Solid Walnut · Bouclé Upholstery · Handcrafted Finish">
             </div>
 
             <div class="form-group">
               <label class="form-label" for="prodDescInput" style="font-weight: 700; font-size: 0.8rem; color: #334155; margin-bottom: 6px; display: block;">
                 Product Description
               </label>
-              <textarea id="prodDescInput" class="admin-search-input" style="width: 100%; font-size: 0.86rem; line-height: 1.5; padding: 10px 12px;" rows="3" placeholder="Full product details, safety specifications, and riding fit..."></textarea>
+              <textarea id="prodDescInput" class="admin-search-input" style="width: 100%; font-size: 0.86rem; line-height: 1.5; padding: 10px 12px;" rows="3" placeholder="Full furniture dimensions, wood species, fabric details, and craftsmanship notes..."></textarea>
             </div>
           </div>
 
@@ -1134,57 +1133,33 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════════
-       ADMIN 4-DIGIT PIN KEYPAD LOCK SCREEN
+       ADMIN SINGLE-PASSWORD LOGIN GATE
        ═══════════════════════════════════════════════════════════════ -->
-  <div id="adminPinLockOverlay" class="pin-lock-overlay" style="display: none;">
-    <div class="pin-lock-container">
-      <!-- Brand & Security Shield -->
-      <div class="pin-brand-wrapper">
-        <div class="pin-shield-icon">
-          <i class="fas fa-shield-halved"></i>
+  <div id="adminLoginOverlay" class="admin-login-overlay" style="display: none;">
+    <div class="admin-login-card">
+      <div class="admin-login-brand">
+        <div class="admin-login-icon">
+          <i class="fas fa-couch"></i>
         </div>
-        <div class="pin-brand-title">REV MOTO ADMIN</div>
-        <div class="pin-brand-sub">Security Lock Active</div>
+        <div class="admin-login-title">HUSSNAIN. Admin</div>
+        <div class="admin-login-sub">Hussnain Premium Furniture</div>
       </div>
 
-      <!-- Instructions / Prompt -->
-      <div class="pin-prompt-text" id="pinPromptText">Enter 4-Digit Security PIN</div>
-
-      <!-- 4 Dots Indicators -->
-      <div class="pin-dots" id="pinDots">
-        <div class="pin-dot" id="pinDot0"></div>
-        <div class="pin-dot" id="pinDot1"></div>
-        <div class="pin-dot" id="pinDot2"></div>
-        <div class="pin-dot" id="pinDot3"></div>
-      </div>
-
-      <!-- Error / Status Message -->
-      <div class="pin-status-msg" id="pinStatusMsg"></div>
-
-      <!-- Numeric Keypad Grid -->
-      <div class="pin-keypad">
-        <button type="button" class="pin-key" onclick="pinKeypadPress('1')"><span>1</span></button>
-        <button type="button" class="pin-key" onclick="pinKeypadPress('2')"><span>2</span><small>ABC</small></button>
-        <button type="button" class="pin-key" onclick="pinKeypadPress('3')"><span>3</span><small>DEF</small></button>
-        <button type="button" class="pin-key" onclick="pinKeypadPress('4')"><span>4</span><small>GHI</small></button>
-        <button type="button" class="pin-key" onclick="pinKeypadPress('5')"><span>5</span><small>JKL</small></button>
-        <button type="button" class="pin-key" onclick="pinKeypadPress('6')"><span>6</span><small>MNO</small></button>
-        <button type="button" class="pin-key" onclick="pinKeypadPress('7')"><span>7</span><small>PQRS</small></button>
-        <button type="button" class="pin-key" onclick="pinKeypadPress('8')"><span>8</span><small>TUV</small></button>
-        <button type="button" class="pin-key" onclick="pinKeypadPress('9')"><span>9</span><small>WXYZ</small></button>
-        <button type="button" class="pin-key pin-key-fn" onclick="pinKeypadClear()" title="Clear">
-          <i class="fas fa-rotate-left"></i>
+      <form id="adminLoginForm" class="admin-login-form" onsubmit="handleAdminLogin(event)" autocomplete="off">
+        <label for="adminPasswordInput" class="admin-login-label">Admin Password</label>
+        <input
+          type="password"
+          id="adminPasswordInput"
+          class="admin-login-input"
+          placeholder="Enter admin password"
+          autocomplete="current-password"
+          required
+        >
+        <div class="admin-login-status" id="adminLoginStatusMsg" role="alert"></div>
+        <button type="submit" id="adminLoginSubmitBtn" class="admin-login-btn">
+          Sign In
         </button>
-        <button type="button" class="pin-key" onclick="pinKeypadPress('0')"><span>0</span></button>
-        <button type="button" class="pin-key pin-key-fn" onclick="pinKeypadBackspace()" title="Backspace">
-          <i class="fas fa-delete-left"></i>
-        </button>
-      </div>
-
-      <!-- Footer Actions -->
-      <div class="pin-footer-actions">
-        <button type="button" class="pin-forgot-btn" onclick="promptForgotPin()">Forgot PIN?</button>
-      </div>
+      </form>
     </div>
   </div>
 

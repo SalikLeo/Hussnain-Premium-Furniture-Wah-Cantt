@@ -1,30 +1,31 @@
 /* ==========================================================================
-   REV MOTO — Admin Portal Stylesheet (Light Luxury Tech Theme)
+   HUSSNAIN. Admin — Admin Portal Stylesheet (Minimal Luxury Furniture Theme)
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --bg-body: #f8fafc;
-  --bg-surface: #ffffff;
-  --bg-card: #ffffff;
-  --bg-card-hover: #f1f5f9;
-  --bg-glass: rgba(255, 255, 255, 0.92);
+  --bg-body: #F6F6F6;
+  --bg-surface: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F3F4F6;
+  --bg-glass: rgba(255, 255, 255, 0.94);
   
-  --border-subtle: #e2e8f0;
-  --border-medium: #cbd5e1;
-  --border-focus: #3b82f6;
-  --border-active: #2563eb;
+  --border-subtle: #E5E5E5;
+  --border-medium: #D4D4D4;
+  --border-focus: #111111;
+  --border-active: #111111;
   
-  --text-pure: #0f172a;
-  --text-primary: #1e293b;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
+  --text-pure: #111111;
+  --text-primary: #1A1A1A;
+  --text-secondary: #525252;
+  --text-muted: #737373;
   
-  --primary-blue: #2563eb;
-  --primary-blue-glow: rgba(37, 99, 235, 0.25);
-  --accent-cyan: #0284c7;
-  --accent-cyan-glow: rgba(2, 132, 199, 0.2);
+  --primary-blue: #111111;
+  --primary-blue-glow: rgba(17, 17, 17, 0.14);
+  --accent-blue: #111111;
+  --accent-cyan: #111111;
+  --accent-cyan-glow: rgba(17, 17, 17, 0.12);
   --whatsapp-green: #16a34a;
   --whatsapp-green-glow: rgba(22, 163, 74, 0.2);
   
@@ -33,9 +34,9 @@
   --status-pending-border: #fde68a;
   --status-pending-text: #b45309;
   
-  --status-confirmed-bg: #eff6ff;
+  --status-confirmed-bg: #f6f6f6;
   --status-confirmed-border: #bfdbfe;
-  --status-confirmed-text: #1d4ed8;
+  --status-confirmed-text: #111111;
   
   --status-dispatched-bg: #faf5ff;
   --status-dispatched-border: #e9d5ff;
@@ -106,17 +107,9 @@ body {
   position: relative;
 }
 
-/* Light Ambient Glow */
+/* Minimal Neutral Surface */
 body::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 400px;
-  background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(37, 99, 235, 0.08) 0%, rgba(2, 132, 199, 0.04) 50%, transparent 100%);
-  pointer-events: none;
-  z-index: 0;
+  display: none;
 }
 
 /* Top Navigation Bar */
@@ -171,9 +164,9 @@ body::before {
   font-weight: 800;
   padding: 2px 8px;
   border-radius: var(--radius-pill);
-  background: #eff6ff;
-  color: var(--primary-blue);
-  border: 1px solid #bfdbfe;
+  background: #111111;
+  color: #FFFFFF;
+  border: 1px solid #111111;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -250,7 +243,7 @@ body::before {
 }
 
 .admin-icon-btn:hover {
-  background: #eff6ff;
+  background: #f6f6f6;
   color: var(--primary-blue);
   border-color: #bfdbfe;
 }
@@ -258,7 +251,7 @@ body::before {
 .admin-icon-btn.active {
   color: var(--primary-blue);
   border-color: #bfdbfe;
-  background: #eff6ff;
+  background: #f6f6f6;
 }
 
 /* Main Layout Container */
@@ -272,7 +265,7 @@ body::before {
 
 /* Setup Banner */
 .setup-banner {
-  background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+  background: linear-gradient(135deg, #f6f6f6 0%, #f0fdf4 100%);
   border: 1px solid #bfdbfe;
   border-radius: var(--radius-md);
   padding: 14px 18px;
@@ -282,7 +275,7 @@ body::before {
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.05);
+  box-shadow: 0 2px 8px rgba(17, 17, 17, 0.05);
 }
 
 .setup-banner-text {
@@ -323,14 +316,14 @@ body::before {
 }
 
 .btn-admin-primary {
-  background: linear-gradient(135deg, var(--primary-blue) 0%, #1d4ed8 100%);
+  background: linear-gradient(135deg, var(--primary-blue) 0%, #111111 100%);
   color: #ffffff;
   box-shadow: 0 3px 12px var(--primary-blue-glow);
 }
 
 .btn-admin-primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 5px 16px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 5px 16px rgba(17, 17, 17, 0.35);
 }
 
 .btn-admin-subtle {
@@ -366,9 +359,9 @@ body::before {
 }
 
 .btn-call-sm {
-  background: #eff6ff;
+  background: #f6f6f6;
   border: 1px solid #bfdbfe;
-  color: #1d4ed8;
+  color: #111111;
 }
 
 .btn-call-sm:hover {
@@ -434,7 +427,7 @@ body::before {
 .btn-action-receipt:hover {
   background: #f1f5f9;
   border-color: #94a3b8;
-  color: #0f172a;
+  color: #111111;
   box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
 }
 
@@ -454,16 +447,16 @@ body::before {
 
 /* Call Action Button (Royal Blue) */
 .btn-action-call {
-  background: #eff6ff;
+  background: #f6f6f6;
   border-color: #bfdbfe;
-  color: #2563eb;
+  color: #111111;
 }
 
 .btn-action-call:hover {
   background: #dbeafe;
   border-color: #93c5fd;
-  color: #1d4ed8;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+  color: #111111;
+  box-shadow: 0 4px 12px rgba(17, 17, 17, 0.22);
 }
 
 /* View Details Action Button (Modern Violet) */
@@ -517,23 +510,23 @@ body::before {
 /* Card 1: Electric Blue / Azure Tint */
 .metric-card:nth-child(1),
 .metric-card.card-blue {
-  background: linear-gradient(145deg, #ffffff 45%, #eff6ff 100%);
+  background: linear-gradient(145deg, #ffffff 45%, #f6f6f6 100%);
   border: 1px solid #bfdbfe;
-  border-top: 3.5px solid #2563eb;
-  box-shadow: 0 4px 14px -2px rgba(37, 99, 235, 0.08);
+  border-top: 3.5px solid #111111;
+  box-shadow: 0 4px 14px -2px rgba(17, 17, 17, 0.08);
 }
 .metric-card:nth-child(1):hover,
 .metric-card.card-blue:hover {
   border-color: #93c5fd;
-  border-top-color: #1d4ed8;
+  border-top-color: #111111;
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.16);
+  box-shadow: 0 8px 24px -4px rgba(17, 17, 17, 0.16);
 }
 .metric-card:nth-child(1) .metric-icon-wrap,
 .metric-card.card-blue .metric-icon-wrap {
   background: #dbeafe !important;
-  color: #1d4ed8 !important;
-  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.18);
+  color: #111111 !important;
+  box-shadow: 0 2px 6px rgba(17, 17, 17, 0.18);
 }
 
 /* Card 2: Fresh Emerald / Mint Tint */
@@ -624,8 +617,8 @@ body::before {
   font-size: 0.95rem;
 }
 
-.metric-icon-wrap.rev { background: #dbeafe; color: #1d4ed8; }
-.metric-icon-wrap.orders { background: #eff6ff; color: #2563eb; }
+.metric-icon-wrap.rev { background: #dbeafe; color: #111111; }
+.metric-icon-wrap.orders { background: #f6f6f6; color: #111111; }
 .metric-icon-wrap.pending { background: #fef3c7; color: #b45309; }
 .metric-icon-wrap.dispatched { background: #f3e8ff; color: #7e22ce; }
 
@@ -652,7 +645,7 @@ body::before {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  box-shadow: 0 3px 12px -2px rgba(37, 99, 235, 0.05);
+  box-shadow: 0 3px 12px -2px rgba(17, 17, 17, 0.05);
 }
 
 .filter-tabs-track {
@@ -731,22 +724,22 @@ body::before {
 .filter-pill-btn.status-all .filter-count-badge {
   background: #f1f5f9;
   border: 1px solid #cbd5e1;
-  color: #0f172a;
+  color: #111111;
 }
 .filter-pill-btn.status-all:hover {
   background: #f8fafc;
   border-color: #94a3b8;
-  color: #0f172a;
+  color: #111111;
 }
 .filter-pill-btn.status-all.active {
-  background: #eff6ff;
-  border-color: #2563eb;
-  color: #1d4ed8;
-  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.18);
+  background: #f6f6f6;
+  border-color: #111111;
+  color: #111111;
+  box-shadow: 0 3px 10px rgba(17, 17, 17, 0.18);
 }
 .filter-pill-btn.status-all.active .filter-count-badge {
-  background: #2563eb;
-  border-color: #1d4ed8;
+  background: #111111;
+  border-color: #111111;
   color: #ffffff;
 }
 
@@ -781,8 +774,8 @@ body::before {
 /* 3. Confirmed - Crisp Ocean Blue */
 .filter-pill-btn.status-confirmed {
   background: #ffffff;
-  border-color: #3b82f6;
-  color: #1d4ed8;
+  border-color: #444444;
+  color: #111111;
 }
 .filter-pill-btn.status-confirmed .filter-count-badge {
   background: #dbeafe;
@@ -790,19 +783,19 @@ body::before {
   color: #1e40af;
 }
 .filter-pill-btn.status-confirmed:hover {
-  background: #eff6ff;
-  border-color: #2563eb;
+  background: #f6f6f6;
+  border-color: #111111;
   color: #1e40af;
 }
 .filter-pill-btn.status-confirmed.active {
-  background: #eff6ff;
-  border-color: #2563eb;
+  background: #f6f6f6;
+  border-color: #111111;
   color: #1e40af;
-  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.2);
+  box-shadow: 0 3px 10px rgba(17, 17, 17, 0.2);
 }
 .filter-pill-btn.status-confirmed.active .filter-count-badge {
-  background: #2563eb;
-  border-color: #1d4ed8;
+  background: #111111;
+  border-color: #111111;
   color: #ffffff;
 }
 
@@ -901,7 +894,7 @@ body::before {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  box-shadow: 0 3px 12px -2px rgba(37, 99, 235, 0.05);
+  box-shadow: 0 3px 12px -2px rgba(17, 17, 17, 0.05);
 }
 
 .period-filter-left {
@@ -943,12 +936,12 @@ body::before {
 }
 
 .period-segment-btn:hover {
-  color: #0f172a;
+  color: #111111;
 }
 
 .period-segment-btn.active {
   background: #ffffff;
-  color: #0f172a;
+  color: #111111;
   font-weight: 700;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
 }
@@ -980,7 +973,7 @@ body::before {
 
 .period-nav-arrow:hover {
   background: #f1f5f9;
-  color: #0f172a;
+  color: #111111;
 }
 
 .period-date-display {
@@ -990,7 +983,7 @@ body::before {
   gap: 8px;
   font-size: 0.8rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #111111;
   cursor: pointer;
   padding: 2px 4px;
   border-radius: 6px;
@@ -1028,7 +1021,7 @@ body::before {
   font-family: var(--font-body);
   font-size: 0.8rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #111111;
   cursor: pointer;
   outline: none;
   padding: 2px 14px 2px 4px;
@@ -1064,7 +1057,7 @@ body::before {
 
 .period-quick-btn:hover {
   background: #e2e8f0;
-  color: #0f172a;
+  color: #111111;
 }
 .period-reset-cross {
   width: 22px;
@@ -1138,7 +1131,7 @@ body::before {
 .admin-search-input:focus {
   border-color: var(--primary-blue);
   background: #ffffff;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.12);
 }
 
 /* Status Badges */
@@ -1240,7 +1233,7 @@ body::before {
 .order-id-link {
   font-family: var(--font-display);
   font-weight: 800;
-  color: #2563eb;
+  color: #111111;
   font-size: 0.95rem;
   letter-spacing: -0.01em;
   text-decoration: none;
@@ -1249,7 +1242,7 @@ body::before {
 }
 
 .order-id-link:hover {
-  color: #1d4ed8;
+  color: #111111;
   text-decoration: underline;
 }
 
@@ -1527,12 +1520,12 @@ body::before {
 .form-control-select:focus {
   border-color: var(--primary-blue);
   background: #ffffff;
-  box-shadow: 0 0 10px rgba(37, 99, 235, 0.15);
+  box-shadow: 0 0 10px rgba(17, 17, 17, 0.15);
 }
 
 .form-control-select option {
   background: #ffffff;
-  color: #0f172a;
+  color: #111111;
 }
 
 /* Toast Notification in Admin */
@@ -1613,9 +1606,9 @@ body::before {
 }
 
 .page-nav-btn:hover:not(:disabled) {
-  background: #eff6ff;
+  background: #f6f6f6;
   border-color: #93c5fd;
-  color: #1d4ed8;
+  color: #111111;
 }
 
 .page-nav-btn:disabled {
@@ -1654,10 +1647,10 @@ body::before {
 }
 
 .page-num-btn.active {
-  background: #2563eb;
-  border-color: #2563eb;
+  background: #111111;
+  border-color: #111111;
   color: #ffffff;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 2px 8px rgba(17, 17, 17, 0.3);
 }
 
 .page-size-selector {
@@ -1683,7 +1676,7 @@ body::before {
 }
 
 .page-size-select:focus {
-  border-color: #2563eb;
+  border-color: #111111;
 }
 
 /* ── 80MM THERMAL RECEIPT MODAL ──────────────────────────── */
@@ -2129,8 +2122,8 @@ button.status-badge:active {
 
 .qs-status-opt.selected {
   border-color: var(--accent-blue) !important;
-  background: #eff6ff !important;
-  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18) !important;
+  background: #f6f6f6 !important;
+  box-shadow: 0 0 0 2px rgba(17, 17, 17, 0.18) !important;
 }
 
 /* Prominent highlight for current active order status */
@@ -2144,7 +2137,7 @@ button.status-badge:active {
 }
 
 .qs-status-opt.is-current.current-confirmed {
-  border-color: #2563eb;
+  border-color: #111111;
   background: #f8faff;
 }
 
@@ -2182,7 +2175,7 @@ button.status-badge:active {
 
 .qs-status-opt.current-confirmed .qs-current-tag {
   background: #dbeafe;
-  color: #1d4ed8;
+  color: #111111;
 }
 
 .qs-status-opt.current-dispatched .qs-current-tag {
@@ -2284,44 +2277,52 @@ button.status-badge:active {
 .admin-header-tabs {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   background: #f1f5f9;
   padding: 4px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.admin-header-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .admin-top-tab {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 6px 14px;
+  gap: 6px;
+  padding: 6px 10px;
   border-radius: 6px;
   border: 1px solid transparent;
   background: transparent;
   color: #475569;
   font-family: inherit;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   transition: all 0.16s ease;
   white-space: nowrap;
 }
 
 .admin-top-tab:hover {
-  color: #0f172a;
+  color: #111111;
   background: rgba(255, 255, 255, 0.8);
 }
 
 .admin-top-tab.active {
-  background: #eff6ff;
-  color: #1d4ed8;
+  background: #f6f6f6;
+  color: #111111;
   border: 1px solid #bfdbfe;
-  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.12);
+  box-shadow: 0 2px 6px rgba(17, 17, 17, 0.12);
 }
 
 .admin-top-tab.active i {
-  color: #2563eb;
+  color: #111111;
 }
 
 @media (max-width: 920px) {
@@ -2930,7 +2931,7 @@ body, button, input, select, textarea, table, th, td {
 .admin-search-wrapper .admin-search-input:focus {
   border-color: var(--border-focus);
   background: #ffffff;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.1);
 }
 
 /* Category & Rating Filter Pills */
@@ -2960,17 +2961,17 @@ body, button, input, select, textarea, table, th, td {
 }
 
 .filter-tab:hover {
-  color: #1d4ed8;
-  background: #eff6ff;
+  color: #111111;
+  background: #f6f6f6;
   border-color: #93c5fd;
 }
 
 .filter-tab.active {
-  background: #eff6ff;
-  border-color: #3b82f6;
-  color: #1d4ed8;
+  background: #f6f6f6;
+  border-color: #444444;
+  color: #111111;
   font-weight: 700;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.15);
+  box-shadow: 0 2px 8px rgba(17, 17, 17, 0.15);
 }
 
 .badge-count {
@@ -2984,7 +2985,7 @@ body, button, input, select, textarea, table, th, td {
 
 .filter-tab.active .badge-count {
   background: #dbeafe;
-  color: #1d4ed8;
+  color: #111111;
 }
 
 .form-control-select {
@@ -3035,8 +3036,8 @@ body, button, input, select, textarea, table, th, td {
   padding: 5px 10px;
   font-size: 0.74rem;
   font-weight: 700;
-  background: #eff6ff;
-  color: #2563eb;
+  background: #f6f6f6;
+  color: #111111;
   border: 1px solid #bfdbfe;
   border-radius: 7px;
   display: inline-flex;
@@ -3047,7 +3048,7 @@ body, button, input, select, textarea, table, th, td {
 }
 .btn-table-edit:hover {
   background: #dbeafe;
-  color: #1d4ed8;
+  color: #111111;
   border-color: #93c5fd;
   transform: translateY(-1px);
 }
@@ -3101,12 +3102,12 @@ body, button, input, select, textarea, table, th, td {
 }
 
 .mode-switch-btn:hover {
-  color: #0f172a;
+  color: #111111;
 }
 
 .mode-switch-btn.active {
   background: #ffffff;
-  color: #2563eb;
+  color: #111111;
   font-weight: 700;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
 }
@@ -3180,7 +3181,7 @@ body, button, input, select, textarea, table, th, td {
 
 .prod-form-card:focus-within {
   border-color: #bfdbfe !important;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.06) !important;
+  box-shadow: 0 4px 12px rgba(17, 17, 17, 0.06) !important;
 }
 
 /* ── CARRYOVER & PREVIOUS UNDELIVERED ORDERS ──────────────── */
@@ -3261,14 +3262,42 @@ body, button, input, select, textarea, table, th, td {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   ADMIN 4-DIGIT PIN KEYPAD LOCK SCREEN STYLES
+   ADMIN SIGN OUT BUTTON & SINGLE-PASSWORD LOGIN GATE
    ═══════════════════════════════════════════════════════════════ */
-.pin-lock-overlay {
+.admin-signout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: #FFFFFF;
+  color: #111111;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.admin-signout-btn:hover {
+  background: #111111;
+  color: #FFFFFF;
+  border-color: #111111;
+}
+
+@media (max-width: 520px) {
+  .admin-signout-btn span {
+    display: none;
+  }
+  .admin-signout-btn {
+    padding: 0 10px;
+  }
+}
+
+.admin-login-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
   min-height: 100vh;
@@ -3277,268 +3306,146 @@ body, button, input, select, textarea, table, th, td {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #090d16;
-  background: radial-gradient(circle at 50% 25%, #1e293b 0%, #090d16 100%);
-  padding: 16px;
+  background: #F6F6F6;
+  padding: 20px;
   box-sizing: border-box;
   opacity: 1;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
-  user-select: none;
-  -webkit-user-select: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
-.pin-lock-overlay.hidden {
+.admin-login-overlay.hidden {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
 
-.pin-lock-container {
+.admin-login-card {
   width: 100%;
-  max-width: 340px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  animation: pinFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  max-width: 380px;
+  background: #FFFFFF;
+  border: 1px solid #E5E5E5;
+  border-radius: 14px;
+  padding: 32px 28px;
+  box-shadow: 0 10px 30px rgba(17, 17, 17, 0.06);
+  animation: loginFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes pinFadeIn {
+@keyframes loginFadeIn {
   from {
     opacity: 0;
-    transform: scale(0.94) translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: scale(1) translateY(0);
+    transform: translateY(0);
   }
 }
 
-.pin-brand-wrapper {
-  margin-bottom: 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.admin-login-brand {
+  text-align: center;
+  margin-bottom: 24px;
 }
 
-.pin-shield-icon {
-  width: 54px;
-  height: 54px;
-  border-radius: 16px;
-  background: linear-gradient(135deg, rgba(37, 99, 235, 0.25), rgba(59, 130, 246, 0.1));
-  border: 1.5px solid rgba(59, 130, 246, 0.45);
-  color: #60a5fa;
+.admin-login-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 12px;
+  border-radius: 12px;
+  background: #111111;
+  color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
-  margin-bottom: 10px;
-  box-shadow: 0 0 24px rgba(37, 99, 235, 0.35);
-}
-
-.pin-brand-title {
-  font-family: var(--font-display, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
   font-size: 1.25rem;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  color: #ffffff;
-  margin-bottom: 3px;
 }
 
-.pin-brand-sub {
-  font-size: 0.70rem;
-  font-weight: 700;
-  color: #94a3b8;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.admin-login-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #111111;
 }
 
-.pin-prompt-text {
-  font-size: 0.90rem;
-  font-weight: 600;
-  color: #cbd5e1;
-  margin-bottom: 16px;
-}
-
-/* 4 Dots Indicator */
-.pin-dots {
-  display: flex;
-  gap: 16px;
-  justify-content: center;
-  margin-bottom: 10px;
-  padding: 6px 16px;
-}
-
-.pin-dot {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.35);
-  background: transparent;
-  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.pin-dot.filled {
-  background: #3b82f6;
-  border-color: #3b82f6;
-  box-shadow: 0 0 14px rgba(59, 130, 246, 0.9);
-  transform: scale(1.15);
-}
-
-.pin-dots.shake {
-  animation: pinShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-}
-
-.pin-dot.error {
-  background: #ef4444 !important;
-  border-color: #ef4444 !important;
-  box-shadow: 0 0 14px rgba(239, 68, 68, 0.9) !important;
-}
-
-.pin-dot.success {
-  background: #10b981 !important;
-  border-color: #10b981 !important;
-  box-shadow: 0 0 14px rgba(16, 185, 129, 0.9) !important;
-  transform: scale(1.2);
-}
-
-@keyframes pinShake {
-  10%, 90% { transform: translate3d(-3px, 0, 0); }
-  20%, 80% { transform: translate3d(5px, 0, 0); }
-  30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
-  40%, 60% { transform: translate3d(6px, 0, 0); }
-}
-
-.pin-status-msg {
-  min-height: 20px;
+.admin-login-sub {
   font-size: 0.78rem;
-  font-weight: 600;
-  color: #94a3b8;
-  margin-bottom: 14px;
-  transition: color 0.2s ease;
+  font-weight: 500;
+  color: #737373;
+  margin-top: 3px;
 }
 
-.pin-status-msg.error {
-  color: #f87171;
-}
-
-.pin-status-msg.success {
-  color: #34d399;
-}
-
-/* Keypad Grid */
-.pin-keypad {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px 18px;
-  margin-bottom: 18px;
-  width: 100%;
-  max-width: 270px;
-}
-
-.pin-key {
-  width: 66px;
-  height: 66px;
-  margin: 0 auto;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #ffffff;
+.admin-login-form {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
+}
+
+.admin-login-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #111111;
+  margin-bottom: 6px;
+}
+
+.admin-login-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid #D4D4D4;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #111111;
+  font-size: 0.92rem;
+  font-weight: 500;
   outline: none;
-  transition: all 0.12s ease;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-  padding: 0;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.pin-key:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.28);
-  transform: translateY(-1px);
+.admin-login-input:focus {
+  border-color: #111111;
+  box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.08);
 }
 
-.pin-key:active {
-  background: rgba(59, 130, 246, 0.35);
-  border-color: rgba(59, 130, 246, 0.7);
-  transform: scale(0.92);
-  box-shadow: 0 0 16px rgba(59, 130, 246, 0.4);
+.admin-login-input:disabled {
+  background: #F6F6F6;
+  color: #737373;
+  cursor: not-allowed;
 }
 
-.pin-key span {
-  font-size: 1.45rem;
-  font-weight: 700;
-  line-height: 1.1;
-  color: #f8fafc;
-}
-
-.pin-key small {
-  font-size: 0.50rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: #94a3b8;
-  margin-top: 1px;
-}
-
-.pin-key-fn {
-  background: transparent;
-  border-color: transparent;
-  color: #94a3b8;
-}
-
-.pin-key-fn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-}
-
-.pin-key-fn i {
-  font-size: 1.15rem;
-}
-
-.pin-footer-actions {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-}
-
-.pin-forgot-btn {
-  background: transparent;
-  border: none;
-  color: #94a3b8;
+.admin-login-status {
+  min-height: 20px;
+  margin: 10px 0 12px;
   font-size: 0.78rem;
   font-weight: 600;
+  color: #525252;
+  text-align: center;
+}
+
+.admin-login-status.error {
+  color: #dc2626;
+}
+
+.admin-login-status.success {
+  color: #16a34a;
+}
+
+.admin-login-btn {
+  width: 100%;
+  height: 44px;
+  border: none;
+  border-radius: 8px;
+  background: #111111;
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 700;
   cursor: pointer;
-  padding: 6px 12px;
-  border-radius: 6px;
-  transition: color 0.2s ease;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
 }
 
-.pin-forgot-btn:hover {
-  color: #60a5fa;
+.admin-login-btn:hover:not(:disabled) {
+  background: #262626;
 }
 
-@media (max-width: 480px) {
-  .pin-keypad {
-    gap: 10px 14px;
-    max-width: 250px;
-  }
-  .pin-key {
-    width: 60px;
-    height: 60px;
-  }
-  .pin-key span {
-    font-size: 1.35rem;
-  }
-  .pin-shield-icon {
-    width: 48px;
-    height: 48px;
-    font-size: 1.35rem;
-    margin-bottom: 8px;
-  }
+.admin-login-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }

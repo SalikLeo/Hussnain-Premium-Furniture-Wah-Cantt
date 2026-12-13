@@ -1,37 +1,36 @@
-# REV MOTO — Modern Motorcycle & Electric Bike Gear Store
+# HUSSNAIN. — Hussnain Premium Furniture
 
-A responsive, high-performance e-commerce storefront for **REV MOTO**, featuring technical aerodynamic motorcycle armor, carbon-fiber riding gloves, modular luggage packs, and electric velocity apparel.
+A minimal, editorial e-commerce storefront for **Hussnain Premium Furniture** (Wah Cantt, Pakistan), showcasing handcrafted solid wood sofas, dining sets, lounge chairs, Chiniot beds, and architectural brass lighting.
 
 ## ✨ Key Features
 
-- **Luxury Cyber-EV Aesthetics**: Translucent pill navigation, subtle glows, and clean responsive typography.
-- **Full Catalog & Filtering**: Categorized browsing for riding jackets, carbon gloves, luggage packs, and anti-fog face masks.
-- **Interactive Product Details**: Size selectors, dynamic variation pricing, image gallery with hover-to-zoom, and size guide modal.
+- **Minimal Editorial Design**: Crisp `#FFFFFF` gallery canvas, `#F6F6F6` product pedestals, sage-mint hero showcase, and `#111111` typography.
+- **Full Catalog & Filtering**: Browse by `sofas`, `dining`, `chairs`, `beds`, and `lighting`, with live search and sorting.
+- **Interactive Product Details**: Wood finish & seating variant selectors, dynamic pricing, hover-to-zoom image gallery, and dimensions guide modal.
 - **Cart & Fast Checkout**:
-  - Floating slide-out cart drawer with animated add-to-bag bezier effects.
-  - Cart bag page with real-time subtotal and nationwide delivery calculator.
-  - Multi-step checkout with Cash on Delivery (COD) and WhatsApp direct order integration.
-- **Ultra-Smooth Momentum Gliding**: Integrated Lenis scroll physics with modal scroll-locking.
-- **Optimized Performance**: Zero bloat, native lazy loading, async decoding, and CDN preconnects.
+  - Slide-out shopping bag drawer with live subtotal updates.
+  - Full cart page with promo codes (`HUSSNAIN10` / `WELCOME10`) and nationwide delivery calculator.
+  - Cash on Delivery (COD) checkout with confirmation modal, 80mm receipt view, and WhatsApp order dispatch (`0312-6641104`).
+- **Admin Portal**: Password-protected order, catalog, customer, and store settings management (`admin/`).
 
 ## 🚀 Pages Included
 
-- `index.html` — Homepage featuring hero section, bento showcase, flagship drops, and customer reviews.
-- `shop.html` — Catalog with category filters and live search.
-- `product.html` — Single product page with image gallery and size selector.
-- `cart.html` — Shopping bag page with order overview.
-- `checkout.html` — Two-step checkout with contact, shipping, and COD payment options.
-- `about.html` — Brand heritage and engineering story.
-- `contact.html` — Customer support channels and direct WhatsApp link.
+- `index.html` — Editorial homepage with sage-mint hero, 2-column category showcase, Trending This Week grid, New Design bento filter grid, Chiniot Crafted banner, Journal, and customer testimonial.
+- `shop.html` — Full furniture catalog with category filters, wishlist view, and sorting.
+- `product.html` — Single product page with image gallery, finish/size selector, dimensions guide, and care instructions.
+- `cart.html` — Shopping bag page with order overview and promo codes.
+- `checkout.html` — Checkout with contact, delivery address, and COD order confirmation.
+- `about.html` — Chiniot & Wah Cantt craftsmanship story and 4 core standards.
+- `contact.html` — Wah Cantt showroom details (`0312-6641104`, `info@hussnainpremiumfurniture.store`) and inquiry form.
 - `privacy.html` — Privacy policy.
 - `terms.html` — Terms of service.
 
 ## 🛠️ Tech Stack
 
-- **HTML5 & Vanilla JavaScript**: Framework-free, lightweight, and ultra-fast.
-- **Modern CSS3**: CSS Grid, Flexbox, CSS Variables, and custom backdrop filters.
+- **HTML5 & Vanilla JavaScript**: Lightweight, framework-free, and fast.
+- **Modern CSS3**: CSS Grid, Flexbox, CSS Variables, and responsive editorial layouts.
 - **Font Awesome 6**: Vector icons via CDN.
 - **Lenis**: Smooth scrolling engine.
 
 ---
-© 2026 REV MOTO. Handcrafted in Sialkot, Pakistan.
+© 2026 Hussnain Premium Furniture. Wah Cantt, Punjab, Pakistan.

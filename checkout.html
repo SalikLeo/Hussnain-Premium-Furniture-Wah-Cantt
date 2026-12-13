@@ -1,50 +1,28 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
   <meta charset="UTF-8">
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Secure Checkout — REV MOTO</title>
-
-  <meta name="description" content="Complete your Rev Moto technical gear dispatch securely via Nationwide Cash on Delivery.">
-
+  <title>Secure Checkout — HUSSNAIN.</title>
+  <meta name="description" content="Complete your Hussnain Premium Furniture order securely via Nationwide Cash on Delivery.">
   <link rel="icon" type="image/png" href="assets/images/logo.png">
-
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
-
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
   <link rel="stylesheet" href="assets/css/main.css?v=5.1">
-
   <link rel="stylesheet" href="assets/css/pages.css?v=4.6">
-
 </head>
-
 <body>
 
-
-
   <!-- ═══ CHECKOUT MAIN ═════════════════════════════════════════════ -->
-
   <section class="checkout-section">
-
     <div class="site-container">
-
       <div class="checkout-header-wrap reveal-up">
-
-        <div class="section-badge"><i class="fas fa-lock"></i> 256-Bit SSL Encrypted</div>
-
+        <div class="section-badge"><i class="fas fa-lock"></i> Safe &amp; Easy Checkout</div>
         <h1 class="section-title">ORDER CHECKOUT</h1>
-
       </div>
 
-      <!-- Store Closed Screen (Shown when store is closed in admin) -->
+      <!-- Store Closed Screen -->
       <div id="storeClosedNotice" class="reveal-up" style="display: none; max-width: 580px; margin: 30px auto; text-align: center; padding: 44px 28px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.06), 0 4px 14px rgba(0, 0, 0, 0.03);">
         <div style="width: 68px; height: 68px; border-radius: 50%; background: #fef2f2; border: 2px solid #fecaca; color: #dc2626; font-size: 1.85rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; box-shadow: 0 4px 14px rgba(220, 38, 38, 0.12);">
           <i class="fas fa-store-slash"></i>
@@ -59,7 +37,7 @@
         </h2>
         <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 18px; margin: 0 auto 24px; max-width: 480px;">
           <p id="storeClosedMessageText" style="color: #475569; font-size: 0.92rem; line-height: 1.55; margin: 0; font-weight: 500;">
-            We are currently pausing new orders for inventory restocking. Resuming shortly!
+            We are currently pausing new orders for workshop scheduling. Resuming shortly!
           </p>
         </div>
         <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
@@ -75,7 +53,6 @@
       <div class="checkout-grid" id="checkoutGrid">
         <div class="checkout-forms-col">
           <form id="checkoutMasterForm" onsubmit="handleCheckoutSubmit(event)">
-            
             <!-- Shipping & Contact Card -->
             <div class="glass-card reveal-up stagger-2" id="checkoutStage1">
               <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle); flex-wrap: wrap; gap: 10px;">
@@ -98,14 +75,52 @@
 
               <div class="form-field" style="margin-top: 16px;">
                 <label for="coAddress">Complete Street Address *</label>
-                <textarea id="coAddress" rows="2" placeholder="House / Building #, Street, Area / Sector, City, Landmark..." required></textarea>
+                <textarea id="coAddress" rows="2" placeholder="House / Building #, Street, Sector / Phase, City, Landmark..." required></textarea>
               </div>
 
               <div class="form-field" style="margin-top: 16px;">
-                <label for="coNotes">Special Delivery Instructions (Optional)</label>
-                <input type="text" id="coNotes" placeholder="e.g. Call before delivery, leave with reception...">
+                <label for="coNotes">Delivery &amp; Floor Access Instructions (Optional)</label>
+                <input type="text" id="coNotes" placeholder="e.g. Ground floor, call before arrival, service lift available...">
               </div>
 
+              <!-- Payment Method Selection -->
+              <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border-subtle);">
+                <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-pure); margin-bottom: 12px;">
+                  Select Payment Method *
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
+                  <label id="pmCardCod" style="display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border: 1.5px solid #111111; background: #f6f6f6; border-radius: 10px; cursor: pointer; transition: all 0.2s;">
+                    <input type="radio" name="coPaymentMethod" value="cod" checked onchange="handlePaymentMethodChange()" style="margin-top: 3px; accent-color: #111111;">
+                    <div>
+                      <div style="font-weight: 700; font-size: 0.92rem; color: #111111;">Cash on Delivery (COD)</div>
+                      <div style="font-size: 0.76rem; color: #666666; margin-top: 2px;">Pay cash at your doorstep upon furniture inspection.</div>
+                    </div>
+                  </label>
+                  <label id="pmCardOnline" style="display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border: 1.5px solid var(--border-subtle); background: #ffffff; border-radius: 10px; cursor: pointer; transition: all 0.2s;">
+                    <input type="radio" name="coPaymentMethod" value="online" onchange="handlePaymentMethodChange()" style="margin-top: 3px; accent-color: #111111;">
+                    <div>
+                      <div style="font-weight: 700; font-size: 0.92rem; color: #111111;">Online Payment</div>
+                      <div style="font-size: 0.76rem; color: #666666; margin-top: 2px;">Bank Transfer / JazzCash / Easypaisa.</div>
+                    </div>
+                  </label>
+                </div>
+
+                <!-- Online Payment Details Box -->
+                <div id="onlinePaymentDetailsBox" style="display: none; margin-top: 12px; padding: 14px 16px; background: #f6f6f6; border: 1px solid #e2e8f0; border-radius: 10px;">
+                  <div style="font-size: 0.82rem; font-weight: 700; color: #111111; margin-bottom: 6px;">
+                    <i class="fas fa-building-columns"></i> Bank / Wallet Transfer Details
+                  </div>
+                  <div style="font-size: 0.78rem; color: #444444; line-height: 1.6; margin-bottom: 10px;">
+                    <div><strong>Account Title:</strong> Hussnain Premium Furniture</div>
+                    <div><strong>JazzCash / Easypaisa:</strong> 0312-6641104</div>
+                    <div><strong>Bank IBFT:</strong> Share receipt on WhatsApp (0312-6641104) after order</div>
+                  </div>
+                  <div class="form-field" style="margin: 0;">
+                    <label for="coPaymentRef" style="font-size: 0.75rem;">Transaction ID / Reference (Optional)</label>
+                    <input type="text" id="coPaymentRef" placeholder="e.g. TID-849201 or Bank Transfer Ref">
+                  </div>
+                </div>
+              </div>
 
               <!-- Submit -->
               <div style="margin-top: 24px;">
@@ -117,165 +132,89 @@
                 </div>
               </div>
             </div>
-
           </form>
-
         </div>
-
-
 
         <!-- Sidebar Summary -->
-
         <div>
-
           <div class="glass-card" style="padding: 28px; position: sticky; top: 110px;">
-
             <h3 style="font-size: 1.25rem; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border-subtle); color: var(--text-pure);">
-
               Order Summary
-
             </h3>
 
-
-
             <div id="coSummaryItems" style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; max-height: 280px; overflow-y: auto;">
-
               <!-- Injected by JS -->
-
             </div>
-
-
 
             <div style="display: flex; flex-direction: column; gap: 10px; font-size: 0.92rem; border-top: 1px solid var(--border-subtle); padding-top: 16px;">
-
               <div style="display: flex; justify-content: space-between;">
-
-                <span style="color: var(--text-secondary);">Gear Subtotal:</span>
-
+                <span style="color: var(--text-secondary);">Furniture Subtotal:</span>
                 <span style="font-weight: 700; color: var(--text-pure);" id="coSubtotalVal">Rs. 0</span>
-
               </div>
-
               <div style="display: flex; justify-content: space-between;">
-
                 <span style="color: var(--text-secondary);">Delivery Fee:</span>
-
-                <span style="font-weight: 700; color: var(--accent-cyan);" id="coDeliveryVal">Rs. 350</span>
-
+                <span style="font-weight: 700; color: var(--accent-cyan);" id="coDeliveryVal">Rs. 2,500</span>
               </div>
-
               <div style="display: flex; justify-content: space-between;">
-
                 <span style="color: var(--text-secondary);">Payment Method:</span>
-
-                <span style="font-weight: 600; color: var(--text-pure);">Cash on Delivery</span>
-
+                <span style="font-weight: 600; color: var(--text-pure);" id="coPaymentMethodSummary">Cash on Delivery</span>
               </div>
-
               <div style="height: 1px; background: var(--border-subtle); margin: 6px 0;"></div>
-
               <div style="display: flex; justify-content: space-between; align-items: baseline;">
-
                 <span style="font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--text-pure);">Total Payable:</span>
-
                 <span style="font-family: var(--font-display); font-weight: 800; font-size: 1.85rem; color: var(--accent-cyan);" id="coGrandTotalVal">Rs. 0</span>
-
               </div>
-
             </div>
-
           </div>
-
         </div>
-
       </div>
-
-
 
       <!-- Confirmation Screen -->
-
       <div id="orderSuccessScreen" style="display: none; max-width: 680px; margin: 30px auto;" class="glass-card">
-
-        <div style="width: 80px; height: 80px; border-radius: 50%; background: var(--accent-cyan-dim); border: 2px solid var(--accent-cyan); color: var(--accent-cyan); font-size: 2.2rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; box-shadow: 0 0 30px var(--accent-cyan-glow);">
-
+        <div style="width: 80px; height: 80px; border-radius: 50%; background: var(--accent-cyan-dim); border: 2px solid var(--accent-cyan); color: var(--accent-cyan); font-size: 2.2rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;">
           <i class="fas fa-check"></i>
-
         </div>
-
-
 
         <h2 style="font-size: 2.3rem; margin-bottom: 10px; text-align: center; color: var(--text-pure);">ORDER CONFIRMED!</h2>
-
-        <p style="color: var(--text-secondary); font-size: 1.05rem; margin-bottom: 24px; text-align: center;">Thank you! Your order has been placed and is being prepared for tracked dispatch.</p>
-
-
+        <p style="color: var(--text-secondary); font-size: 1.05rem; margin-bottom: 24px; text-align: center;">Thank you! Your order has been placed and is being prepared at our Wah Cantt workshop.</p>
 
         <div style="background: var(--bg-surface-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 22px; text-align: left; margin-bottom: 28px;">
-
           <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px; margin-bottom: 10px;">
-
             <span style="color: var(--text-secondary); font-size: 0.85rem;">Order Number:</span>
-
             <strong style="color: var(--accent-cyan); font-size: 1.15rem; font-family: monospace;" id="successOrderId">INV-1</strong>
-
           </div>
-
           <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px; margin-bottom: 10px;">
-
             <span style="color: var(--text-secondary); font-size: 0.85rem;">Estimated Delivery:</span>
-
-            <strong style="color: var(--text-pure);" id="successDeliveryTime">3–5 Business Days</strong>
-
+            <strong style="color: var(--text-pure);" id="successDeliveryTime">5–7 Business Days</strong>
           </div>
-
           <div style="display: flex; justify-content: space-between;">
-
             <span style="color: var(--text-secondary); font-size: 0.85rem;">Total Amount:</span>
-
             <strong style="color: var(--accent-cyan); font-size: 1.25rem;" id="successTotalAmount">Rs. 0</strong>
-
           </div>
-
         </div>
-
-
 
         <div style="display: flex; flex-direction: column; gap: 12px;">
-
-          <button type="button" class="btn btn-primary btn-lg btn-full" onclick="if(window.openUserReceiptModal && placedOrderPayload) openUserReceiptModal(placedOrderPayload.orderId)" style="background: #18181b; color: #ffffff; border: none; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px;">
-
+          <button type="button" class="btn btn-primary btn-lg btn-full" onclick="if(window.openUserReceiptModal && placedOrderPayload) openUserReceiptModal(placedOrderPayload.orderId)" style="background: #111111; color: #ffffff; border: none; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px;">
             <i class="fas fa-receipt"></i> View &amp; Download 80mm Receipt
-
           </button>
-
           <button id="successWhatsAppBtn" class="btn btn-whatsapp btn-lg btn-full" onclick="dispatchOrderToWhatsApp()">
-
             <i class="fab fa-whatsapp"></i> Confirm Order With Us on WhatsApp
-
           </button>
-
           <a href="index.html" class="btn btn-glass">
-
             Back to Homepage <i class="fas fa-arrow-right"></i>
-
           </a>
-
         </div>
-
       </div>
-
     </div>
-
   </section>
 
   <!-- ═══ ORDER CONFIRMATION MODAL ═════════════════════════════════════ -->
   <div class="user-modal-overlay" id="orderConfirmModal" onclick="if(event.target===this) closeOrderConfirmModal()" style="z-index: 999999 !important;">
-    <div class="user-modal-card" style="max-width: 480px; max-height: min(90vh, 680px); max-height: min(90dvh, 680px); display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 60px -10px rgba(15, 23, 42, 0.4); border-radius: 18px;">
-      
-      <!-- Modal Header (Pinned at Top) -->
+    <div class="user-modal-card" style="background: #ffffff; max-width: 480px; max-height: min(90vh, 680px); max-height: min(90dvh, 680px); display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 60px -10px rgba(15, 23, 42, 0.4); border-radius: 18px;">
+      <!-- Modal Header -->
       <div class="user-modal-header" style="flex-shrink: 0; padding: 14px 20px; border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; background: #ffffff;">
         <div style="display: flex; align-items: center; gap: 10px;">
-          <div style="width: 36px; height: 36px; border-radius: 10px; background: rgba(37, 99, 235, 0.1); color: #2563eb; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;">
+          <div style="width: 36px; height: 36px; border-radius: 10px; background: rgba(17, 17, 17, 0.08); color: #111111; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;">
             <i class="fas fa-clipboard-check"></i>
           </div>
           <div>
@@ -290,11 +229,10 @@
 
       <!-- Scrollable Content Area -->
       <div style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 16px 20px; -webkit-overflow-scrolling: touch;">
-        
         <!-- Recipient & Delivery Box -->
         <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; margin-bottom: 12px;">
           <div style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
-            <i class="fas fa-location-dot" style="color: #2563eb;"></i> Delivery Destination
+            <i class="fas fa-location-dot" style="color: #111111;"></i> Delivery Destination
           </div>
           <div style="display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.82rem;">
             <span style="color: #64748b;">Recipient:</span>
@@ -317,7 +255,7 @@
         <!-- Order Items Preview -->
         <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; margin-bottom: 12px;">
           <div style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
-            <i class="fas fa-box-open" style="color: #2563eb;"></i> Order Items (<span id="confirmItemsCount">0</span>)
+            <i class="fas fa-box-open" style="color: #111111;"></i> Order Items (<span id="confirmItemsCount">0</span>)
           </div>
           <div id="confirmItemsList" style="display: flex; flex-direction: column; gap: 8px; max-height: 140px; overflow-y: auto; padding-right: 2px;">
             <!-- Injected by JS -->
@@ -325,62 +263,91 @@
         </div>
 
         <!-- Payable Amount Box -->
-        <div style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 12px 14px; margin-bottom: 12px;">
+        <div style="background: #f6f6f6; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; margin-bottom: 12px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-            <span style="font-size: 0.84rem; font-weight: 700; color: #1e3a8a;">Total Payable (COD):</span>
-            <strong style="font-size: 1.3rem; font-weight: 900; color: #1d4ed8; font-family: var(--font-display);" id="confirmTotalAmount">Rs. 0</strong>
+            <span style="font-size: 0.84rem; font-weight: 700; color: #111111;" id="confirmTotalLabel">Total Payable (COD):</span>
+            <strong style="font-size: 1.3rem; font-weight: 900; color: #111111; font-family: var(--font-display);" id="confirmTotalAmount">Rs. 0</strong>
           </div>
-          <div style="font-size: 0.74rem; color: #3b82f6; display: flex; align-items: center; gap: 5px;">
-            <i class="fas fa-hand-holding-dollar"></i> Payable in cash to courier agent at delivery
+          <div style="font-size: 0.74rem; color: #64748b; display: flex; align-items: center; gap: 5px;" id="confirmPaymentSubtext">
+            <i class="fas fa-hand-holding-dollar"></i> Payable in cash upon doorstep delivery
           </div>
         </div>
 
         <!-- Verification Reassurance Notice -->
         <div style="font-size: 0.74rem; color: #64748b; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 8px 12px; display: flex; align-items: center; gap: 8px;">
           <i class="fas fa-phone-volume" style="color: #d97706; font-size: 0.9rem; flex-shrink: 0;"></i>
-          <span>Our team will verify your order via WhatsApp/Call before dispatch.</span>
+          <span>Our Wah Cantt team will verify your order via WhatsApp/Call before dispatch.</span>
         </div>
-
       </div>
 
-      <!-- Modal Footer Actions (Pinned at Bottom) -->
+      <!-- Modal Footer Actions -->
       <div class="user-modal-footer" style="flex-shrink: 0; padding: 12px 20px; background: #ffffff; border-top: 1px solid #e2e8f0; display: flex; gap: 10px; box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.04);">
         <button type="button" class="btn btn-glass" onclick="closeOrderConfirmModal()" style="flex: 1; height: 42px; font-weight: 700; font-size: 0.88rem; border-radius: 10px;">
           Edit Details
         </button>
-        <button type="button" class="btn btn-primary" id="btnFinalPlaceOrder" onclick="executeFinalOrderPlacement()" style="flex: 1.5; height: 42px; font-weight: 800; font-size: 0.92rem; background: #2563eb; border-radius: 10px;">
+        <button type="button" class="btn btn-primary" id="btnFinalPlaceOrder" onclick="executeFinalOrderPlacement()" style="flex: 1.5; height: 42px; font-weight: 800; font-size: 0.92rem; background: #111111; border-radius: 10px;">
           <i class="fas fa-check"></i> Place Order Now
         </button>
       </div>
-
     </div>
   </div>
 
-
-
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <script src="assets/js/store.js?v=4.8"></script>
-
+  <script src="assets/js/store.js?v=5.0"></script>
   <script src="assets/js/smooth-scroll.js?v=4.6"></script>
-
   <script src="assets/js/user-profile.js?v=1.5"></script>
-  <script src="assets/js/navbar.js?v=4.8"></script>
-
+  <script src="assets/js/navbar.js?v=5.0"></script>
   <script>
-
-    let currentDeliveryMethod = 'standard';
-
-    let currentPaymentMethod = 'cod';
-
     let placedOrderPayload = null;
+    let pendingOrderData = null;
+
+    function getSelectedPaymentMethod() {
+      const checked = document.querySelector('input[name="coPaymentMethod"]:checked');
+      return checked ? checked.value : 'cod';
+    }
+
+    function handlePaymentMethodChange() {
+      const method = getSelectedPaymentMethod();
+      const onlineBox = document.getElementById('onlinePaymentDetailsBox');
+      const codCard = document.getElementById('pmCardCod');
+      const onlineCard = document.getElementById('pmCardOnline');
+      const submitBtn = document.getElementById('coSubmitBtn');
+      const summaryEl = document.getElementById('coPaymentMethodSummary');
+
+      if (method === 'online') {
+        if (onlineBox) onlineBox.style.display = 'block';
+        if (codCard) { codCard.style.borderColor = 'var(--border-subtle)'; codCard.style.background = '#ffffff'; }
+        if (onlineCard) { onlineCard.style.borderColor = '#111111'; onlineCard.style.background = '#f6f6f6'; }
+        if (submitBtn) submitBtn.innerHTML = '<i class="fas fa-bag-shopping"></i> Place Order (Online Payment)';
+        if (summaryEl) summaryEl.textContent = 'Online Payment';
+      } else {
+        if (onlineBox) onlineBox.style.display = 'none';
+        if (codCard) { codCard.style.borderColor = '#111111'; codCard.style.background = '#f6f6f6'; }
+        if (onlineCard) { onlineCard.style.borderColor = 'var(--border-subtle)'; onlineCard.style.background = '#ffffff'; }
+        if (submitBtn) submitBtn.innerHTML = '<i class="fas fa-bag-shopping"></i> Place Order (Cash on Delivery)';
+        if (summaryEl) summaryEl.textContent = 'Cash on Delivery';
+      }
+    }
+
+    function getDeliveryCost(subtotal = 0) {
+      if (subtotal >= 75000) return 0;
+      return (typeof HPF_CONFIG !== 'undefined' && HPF_CONFIG.delivery && HPF_CONFIG.delivery.cost !== undefined)
+        ? Number(HPF_CONFIG.delivery.cost)
+        : 2500;
+    }
+
+    function getDeliveryLabel() {
+      return (typeof HPF_CONFIG !== 'undefined' && HPF_CONFIG.delivery && HPF_CONFIG.delivery.standard && HPF_CONFIG.delivery.standard.label)
+        ? HPF_CONFIG.delivery.standard.label
+        : 'Standard Nationwide Freight (5–7 Days)';
+    }
 
     function checkStoreOperatingStatus() {
       try {
-        const raw = localStorage.getItem('revmoto_store_settings');
+        const raw = localStorage.getItem('hpf_store_settings') || localStorage.getItem('revmoto_store_settings');
         const settings = raw ? JSON.parse(raw) : {};
-        const isClosed = settings.isStoreClosed === true || localStorage.getItem('revmoto_store_closed') === 'true';
-        const message = settings.closedNotice || localStorage.getItem('revmoto_closed_notice') || 'We are currently pausing new orders for inventory restocking. Resuming shortly!';
+        const isClosed = settings.isStoreClosed === true || localStorage.getItem('hpf_store_closed') === 'true' || localStorage.getItem('revmoto_store_closed') === 'true';
+        const message = settings.closedNotice || localStorage.getItem('hpf_closed_notice') || 'We are currently pausing new orders for workshop scheduling. Resuming shortly!';
         return { isClosed, message };
       } catch (e) {
         return { isClosed: false, message: '' };
@@ -396,90 +363,55 @@
         if (notice) {
           notice.style.display = 'block';
           const msgEl = document.getElementById('storeClosedMessageText');
-          if (msgEl && storeStatus.message) {
-            msgEl.textContent = storeStatus.message;
-          }
+          if (msgEl && storeStatus.message) msgEl.textContent = storeStatus.message;
         }
         return;
       }
 
       const cart = getCart();
-
       if (cart.length === 0) {
-
         window.location.href = 'cart.html';
-
         return;
-
       }
 
       renderCheckoutSummary();
-
     }
-
-
 
     function renderCheckoutSummary() {
-
       const cart = getCart();
-
       const container = document.getElementById('coSummaryItems');
-
       const subtotalValEl = document.getElementById('coSubtotalVal');
-
       const deliveryValEl = document.getElementById('coDeliveryVal');
-
       const grandTotalValEl = document.getElementById('coGrandTotalVal');
-
-
-
       if (!container) return;
 
-
-
       const subtotal = getCartSubtotal();
+      const deliveryCost = getDeliveryCost(subtotal);
 
-      const deliveryCost = (typeof RM_CONFIG !== 'undefined' && RM_CONFIG.delivery && RM_CONFIG.delivery.cost !== undefined) ? RM_CONFIG.delivery.cost : 350;
-
-
-
-      container.innerHTML = cart.map(item => `
-
+      container.innerHTML = cart.map(item => {
+        const safeImg = escapeHtml(item.img || 'assets/images/prod-sofa-walnut.png');
+        const safeName = escapeHtml(item.name);
+        const safeSize = escapeHtml(item.size || 'Standard');
+        const safeQty = Number(item.qty) || 1;
+        return `
         <div style="display: flex; align-items: center; gap: 12px;">
-
-          <img src="${item.img}" alt="${item.name}" style="width: 48px; height: 48px; border-radius: var(--radius-sm); object-fit: cover; background: #f1f5f9; border: 1px solid var(--border-subtle);" loading="lazy" decoding="async" onerror="this.src='assets/images/jacket_cyber.jpg'">
-
+          <img src="${safeImg}" alt="${safeName}" style="width: 48px; height: 48px; border-radius: var(--radius-sm); object-fit: cover; background: #f6f6f6; border: 1px solid var(--border-subtle);" loading="lazy" decoding="async" onerror="this.src='assets/images/prod-sofa-walnut.png'">
           <div style="flex: 1; font-size: 0.85rem;">
-
-            <div style="font-weight: 700; color: var(--text-pure); line-height: 1.2;">${item.name}</div>
-
-            <div style="color: var(--text-secondary); font-size: 0.75rem;">Spec: ${item.size} • Qty: ${item.qty}</div>
-
+            <div style="font-weight: 700; color: var(--text-pure); line-height: 1.2;">${safeName}</div>
+            <div style="color: var(--text-secondary); font-size: 0.75rem;">Option: ${safeSize} • Qty: ${safeQty}</div>
           </div>
-
           <div style="font-family: var(--font-display); font-weight: 700; color: var(--accent-cyan); font-size: 0.95rem;">
-
-            ${formatPKR(item.price * item.qty)}
-
+            ${formatPrice(item.price * safeQty)}
           </div>
-
         </div>
+      `;
+      }).join('');
 
-      `).join('');
-
-
-
-      subtotalValEl.textContent = formatPKR(subtotal);
-
-      deliveryValEl.textContent = formatPKR(deliveryCost);
-
-      grandTotalValEl.textContent = formatPKR(subtotal + deliveryCost);
-
+      subtotalValEl.textContent = formatPrice(subtotal);
+      deliveryValEl.textContent = deliveryCost === 0 ? 'FREE' : formatPrice(deliveryCost);
+      deliveryValEl.style.color = deliveryCost === 0 ? '#16a34a' : 'var(--accent-cyan)';
+      grandTotalValEl.textContent = formatPrice(subtotal + deliveryCost);
     }
-
-
-
-    let pendingOrderData = null;
 
     function handleCheckoutSubmit(e) {
       e.preventDefault();
@@ -520,23 +452,28 @@
       }
 
       const subtotal = getCartSubtotal();
-      const deliveryCost = (typeof RM_CONFIG !== 'undefined' && RM_CONFIG.delivery && RM_CONFIG.delivery.cost !== undefined) ? RM_CONFIG.delivery.cost : 350;
+      const deliveryCost = getDeliveryCost(subtotal);
       const grandTotal = subtotal + deliveryCost;
+      const pmVal = getSelectedPaymentMethod();
+      const pmRef = document.getElementById('coPaymentRef') ? document.getElementById('coPaymentRef').value.trim() : '';
+      const paymentMethodLabel = pmVal === 'online'
+        ? ('Online Payment' + (pmRef ? ` (Ref: ${pmRef})` : ' (Bank / JazzCash / Easypaisa)'))
+        : 'Cash on Delivery (COD)';
 
-      // Store pending order details
       pendingOrderData = {
         fullName,
         phone,
         email,
         address,
         notes,
+        paymentMethodLabel,
+        pmVal,
         cart,
         subtotal,
         deliveryCost,
         grandTotal
       };
 
-      // Populate confirmation modal fields
       const nameEl = document.getElementById('confirmCustomerName');
       if (nameEl) nameEl.textContent = fullName;
 
@@ -558,40 +495,51 @@
       }
 
       const countEl = document.getElementById('confirmItemsCount');
-      if (countEl) countEl.textContent = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+      if (countEl) countEl.textContent = cart.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
 
       const itemsListEl = document.getElementById('confirmItemsList');
       if (itemsListEl) {
-        itemsListEl.innerHTML = cart.map(item => `
+        itemsListEl.innerHTML = cart.map(item => {
+          const safeImg = escapeHtml(item.img || 'assets/images/prod-sofa-walnut.png');
+          const safeName = escapeHtml(item.name);
+          const safeSize = escapeHtml(item.size || 'Std');
+          const safeQty = Number(item.qty) || 1;
+          return `
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.82rem; padding: 4px 0; border-bottom: 1px dashed #f1f5f9;">
             <div style="display: flex; align-items: center; gap: 8px; min-width: 0;">
-              <img src="${item.img || 'assets/images/jacket_cyber.jpg'}" alt="${item.name}" style="width: 28px; height: 28px; border-radius: 6px; object-fit: cover; border: 1px solid #e2e8f0; flex-shrink: 0;" onerror="this.src='assets/images/jacket_cyber.jpg'">
+              <img src="${safeImg}" alt="${safeName}" style="width: 28px; height: 28px; border-radius: 6px; object-fit: cover; border: 1px solid #e2e8f0; flex-shrink: 0;" onerror="this.src='assets/images/prod-sofa-walnut.png'">
               <div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                <strong style="color: #0f172a;">${item.name}</strong>
-                <span style="color: #64748b; font-size: 0.74rem;">(${item.size || 'Std'}) x${item.qty}</span>
+                <strong style="color: #0f172a;">${safeName}</strong>
+                <span style="color: #64748b; font-size: 0.74rem;">(${safeSize}) x${safeQty}</span>
               </div>
             </div>
-            <span style="font-weight: 700; color: #2563eb; flex-shrink: 0;">${formatPKR(item.price * item.qty)}</span>
+            <span style="font-weight: 700; color: #111111; flex-shrink: 0;">${formatPrice(item.price * safeQty)}</span>
           </div>
-        `).join('');
+        `;
+        }).join('');
       }
 
       const totalEl = document.getElementById('confirmTotalAmount');
-      if (totalEl) totalEl.textContent = formatPKR(grandTotal);
+      if (totalEl) totalEl.textContent = formatPrice(grandTotal);
+      const totalLabelEl = document.getElementById('confirmTotalLabel');
+      const pmSubtextEl = document.getElementById('confirmPaymentSubtext');
+      if (totalLabelEl) {
+        totalLabelEl.textContent = pendingOrderData.pmVal === 'online' ? 'Total Payable (Online Payment):' : 'Total Payable (COD):';
+      }
+      if (pmSubtextEl) {
+        pmSubtextEl.innerHTML = pendingOrderData.pmVal === 'online'
+          ? '<i class="fas fa-building-columns"></i> Bank Transfer / JazzCash / Easypaisa (0312-6641104)'
+          : '<i class="fas fa-hand-holding-dollar"></i> Payable in cash upon doorstep delivery';
+      }
 
-      // Open confirmation modal
       const modal = document.getElementById('orderConfirmModal');
       if (modal) {
-        if (modal.parentElement !== document.body) {
-          document.body.appendChild(modal);
-        }
+        if (modal.parentElement !== document.body) document.body.appendChild(modal);
         modal.classList.add('open');
       }
       document.documentElement.classList.add('modal-open');
       document.body.classList.add('modal-open');
-      if (window.lenis && typeof window.lenis.stop === 'function') {
-        window.lenis.stop();
-      }
+      if (window.lenis && typeof window.lenis.stop === 'function') window.lenis.stop();
     }
 
     function closeOrderConfirmModal() {
@@ -599,9 +547,7 @@
       if (modal) modal.classList.remove('open');
       document.documentElement.classList.remove('modal-open');
       document.body.classList.remove('modal-open');
-      if (window.lenis && typeof window.lenis.start === 'function') {
-        window.lenis.start();
-      }
+      if (window.lenis && typeof window.lenis.start === 'function') window.lenis.start();
     }
 
     function executeFinalOrderPlacement() {
@@ -620,12 +566,12 @@
         btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Placing Order...';
       }
 
-      const { fullName, phone, email, address, notes, cart, subtotal, deliveryCost, grandTotal } = pendingOrderData;
+      const { fullName, phone, email, address, notes, paymentMethodLabel, cart, deliveryCost, grandTotal } = pendingOrderData;
+      const deliveryLabel = getDeliveryLabel();
 
-      // Generate clean sequential invoice ID (e.g. INV-1, INV-2...)
       let nextInvoiceNum = 1;
       try {
-        const stored = JSON.parse(localStorage.getItem('rm_orders') || '[]');
+        const stored = JSON.parse(localStorage.getItem('hpf_orders') || localStorage.getItem('rm_orders') || '[]');
         if (Array.isArray(stored) && stored.length > 0) {
           let maxNum = 0;
           stored.forEach(o => {
@@ -649,9 +595,9 @@
         email,
         address,
         notes,
-        paymentMethod: 'Cash on Delivery (COD)',
+        paymentMethod: paymentMethodLabel || 'Cash on Delivery (COD)',
         deliveryMethod: 'standard',
-        deliveryLabel: 'Standard Tracked Delivery (3–5 Days)',
+        deliveryLabel,
         deliveryCost,
         items: cart,
         totalAmount: grandTotal,
@@ -665,8 +611,8 @@
         email: email,
         address: address,
         notes: notes,
-        payment_method: 'Cash on Delivery (COD)',
-        delivery_label: 'Standard Tracked Delivery (3–5 Days)',
+        payment_method: paymentMethodLabel || 'Cash on Delivery (COD)',
+        delivery_label: deliveryLabel,
         delivery_cost: deliveryCost,
         items: cart,
         total_amount: grandTotal,
@@ -677,13 +623,12 @@
       };
 
       try {
-        const existingOrders = JSON.parse(localStorage.getItem('rm_orders') || '[]');
+        const existingOrders = JSON.parse(localStorage.getItem('hpf_orders') || localStorage.getItem('rm_orders') || '[]');
         existingOrders.unshift(orderRecord);
-        localStorage.setItem('rm_orders', JSON.stringify(existingOrders));
+        localStorage.setItem('hpf_orders', JSON.stringify(existingOrders));
 
-        // Broadcast new order to open Admin tabs
         try {
-          const ch = new BroadcastChannel('revmoto_order_sync');
+          const ch = new BroadcastChannel('hpf_order_sync');
           ch.postMessage({
             type: 'NEW_ORDER_PLACED',
             orderId: orderId,
@@ -693,77 +638,64 @@
           setTimeout(() => { try { ch.close(); } catch (e) {} }, 3000);
         } catch (e) {}
 
-        // Update orders version for cross-tab storage listeners
         try {
-          localStorage.setItem('revmoto_orders_version', Date.now().toString() + '_' + Math.random().toString(36).slice(2));
+          localStorage.setItem('hpf_orders_version', Date.now().toString() + '_' + Math.random().toString(36).slice(2));
         } catch (e) {}
 
-        // Persist order to customer recent orders
         try {
-          const myIds = JSON.parse(localStorage.getItem('revmoto_my_order_ids') || '[]');
+          const myIds = JSON.parse(localStorage.getItem('hpf_my_order_ids') || '[]');
           if (!myIds.includes(orderId)) {
             myIds.unshift(orderId);
-            localStorage.setItem('revmoto_my_order_ids', JSON.stringify(myIds));
+            localStorage.setItem('hpf_my_order_ids', JSON.stringify(myIds));
           }
-          // Save customer profile for future 1-click checkout
-          localStorage.setItem('revmoto_user_profile', JSON.stringify({
+          localStorage.setItem('hpf_user_profile', JSON.stringify({
             name: fullName,
             phone: phone,
             email: email,
             address: address,
             updatedAt: new Date().toISOString()
           }));
-        } catch(e) {}
-      } catch(e) {}
+        } catch (e) {}
+      } catch (e) {}
 
       // Supabase sync
-      const sbUrl = localStorage.getItem('rm_supabase_url');
-      const sbKey = localStorage.getItem('rm_supabase_anon_key');
+      const sbUrl = localStorage.getItem('hpf_supabase_url') || localStorage.getItem('rm_supabase_url');
+      const sbKey = localStorage.getItem('hpf_supabase_anon_key') || localStorage.getItem('rm_supabase_anon_key');
       if (sbUrl && sbKey && window.supabase) {
         try {
           const sb = window.supabase.createClient(sbUrl, sbKey);
           sb.from('orders').insert([orderRecord]).then(res => {
             console.log('Order synced to Supabase:', res);
           });
-        } catch(e) {
+        } catch (e) {
           console.warn('Supabase sync notice:', e);
         }
       }
 
-      // Empty Cart
       saveCart([]);
       if (typeof updateCartBadge === 'function') updateCartBadge();
-
-      // Close Confirmation Modal
       closeOrderConfirmModal();
 
-      // Switch to Success Screen
       const checkoutGrid = document.getElementById('checkoutGrid');
       if (checkoutGrid) checkoutGrid.style.display = 'none';
-
-      const stepsBar = document.querySelector('.checkout-steps-bar');
-      if (stepsBar) stepsBar.style.display = 'none';
 
       const successScreen = document.getElementById('orderSuccessScreen');
       if (successScreen) {
         document.getElementById('successOrderId').textContent = orderId;
-        document.getElementById('successDeliveryTime').textContent = '3–5 Business Days';
-        document.getElementById('successTotalAmount').textContent = formatPKR(grandTotal);
+        document.getElementById('successDeliveryTime').textContent = '5–7 Business Days';
+        document.getElementById('successTotalAmount').textContent = formatPrice(grandTotal);
         successScreen.style.display = 'block';
       }
 
       window.scrollTo({ top: 80, behavior: 'smooth' });
       showToast(`Order ${orderId} confirmed successfully!`, 'success');
-
-      // User-side confirmation audio chime
       playUserOrderSuccessChime();
 
-      // User-side browser push notification
       try {
         if ('Notification' in window) {
           if (Notification.permission === 'granted') {
-            new Notification(`🎉 Order Confirmed: #${orderId}`, {
-              body: `Thank you for shopping with Rev Moto! Your order for ${formatPKR(grandTotal)} has been received and is being prepared.`,
+            new Notification(`Order Confirmed: #${orderId}`, {
+              body: `Thank you for shopping with Hussnain Premium Furniture! Your order for ${formatPrice(grandTotal)} has been received.`,
               icon: 'assets/images/logo.png',
               badge: 'assets/images/logo.png',
               tag: `user-order-${orderId}`
@@ -772,7 +704,7 @@
             Notification.requestPermission();
           }
         }
-      } catch(e) {}
+      } catch (e) {}
     }
 
     function playUserOrderSuccessChime() {
@@ -780,7 +712,7 @@
         const AudioContext = window.AudioContext || window.webkitAudioContext;
         if (!AudioContext) return;
         const ctx = new AudioContext();
-        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6 celebratory chime
+        const notes = [523.25, 659.25, 783.99, 1046.50];
         notes.forEach((freq, idx) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
@@ -794,7 +726,7 @@
           osc.start(ctx.currentTime + idx * 0.09);
           osc.stop(ctx.currentTime + idx * 0.09 + 0.43);
         });
-      } catch(e) {}
+      } catch (e) {}
     }
 
     document.addEventListener('click', function autoReqUserNotif() {
@@ -804,106 +736,59 @@
       document.removeEventListener('click', autoReqUserNotif);
     }, { once: true });
 
-
-
     function openWhatsAppOrder(order) {
-
       if (!order) return;
-
       const itemsList = (order.items || []).map(i => `• ${i.name} (${i.size || 'Standard'}) x${i.qty} - Rs. ${(i.price * i.qty).toLocaleString()}`).join('\n');
-
-      const msg = `*NEW REV MOTO ORDER: ${order.orderId}*\n\n` +
-
+      const msg = `*NEW HUSSNAIN. FURNITURE ORDER: ${order.orderId}*\n\n` +
         `*Customer:* ${order.customerName}\n` +
-
         `*Phone:* ${order.phone}\n` +
-
         (order.email ? `*Email:* ${order.email}\n` : '') +
-
         `*Delivery Address:* ${order.address}\n` +
-
         (order.notes ? `*Delivery Notes:* ${order.notes}\n` : '') +
-
         `\n*Order Items:*\n${itemsList}\n\n` +
-
         `*Delivery:* ${order.deliveryLabel} (Rs. ${order.deliveryCost})\n` +
-
-        `*Payment Method:* ${order.paymentMethod.toUpperCase()}` + (order.transactionId ? ` (Trx ID: ${order.transactionId})` : '') + `\n` +
-
+        `*Payment Method:* ${order.paymentMethod.toUpperCase()}\n` +
         `*Grand Total:* Rs. ${order.totalAmount.toLocaleString()}\n\n` +
-
         `Please confirm order dispatch!`;
 
-      
-
-      const url = `https://wa.me/923374249450?text=${encodeURIComponent(msg)}`;
-
-      window.open(url, '_blank');
-
+      const waNum = (typeof HPF_CONFIG !== 'undefined' && HPF_CONFIG.whatsapp && HPF_CONFIG.whatsapp.number)
+        ? HPF_CONFIG.whatsapp.number
+        : '923126641104';
+      window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, '_blank');
     }
-
-
 
     function dispatchOrderToWhatsApp() {
-
-      if (placedOrderPayload) {
-
-        openWhatsAppOrder(placedOrderPayload);
-
-      }
-
+      if (placedOrderPayload) openWhatsAppOrder(placedOrderPayload);
     }
-
-
 
     document.addEventListener('DOMContentLoaded', () => {
+      function autoFillCheckoutFromProfile(force = false) {
+        try {
+          const prof = JSON.parse(localStorage.getItem('hpf_user_profile') || localStorage.getItem('revmoto_user_profile') || '{}');
+          const googleUser = JSON.parse(localStorage.getItem('hpf_customer_user') || localStorage.getItem('revmoto_customer_user') || '{}');
 
-    // Auto-fill checkout fields from saved User Profile
-    function autoFillCheckoutFromProfile(force = false) {
-      try {
-        const prof = JSON.parse(localStorage.getItem('revmoto_user_profile') || '{}');
-        const googleUser = JSON.parse(localStorage.getItem('revmoto_customer_user') || '{}');
-        
-        const nameField = document.getElementById('coFullName');
-        if (nameField && (prof.name || googleUser.name)) {
-          if (force || !nameField.value.trim()) {
+          const nameField = document.getElementById('coFullName');
+          if (nameField && (prof.name || googleUser.name) && (force || !nameField.value.trim())) {
             nameField.value = prof.name || googleUser.name || '';
           }
-        }
-
-        const phoneField = document.getElementById('coPhone');
-        if (phoneField && prof.phone) {
-          if (force || !phoneField.value.trim()) {
+          const phoneField = document.getElementById('coPhone');
+          if (phoneField && prof.phone && (force || !phoneField.value.trim())) {
             phoneField.value = prof.phone;
           }
-        }
-
-        const emailField = document.getElementById('coEmail');
-        if (emailField && (prof.email || googleUser.email)) {
-          if (force || !emailField.value.trim()) {
+          const emailField = document.getElementById('coEmail');
+          if (emailField && (prof.email || googleUser.email) && (force || !emailField.value.trim())) {
             emailField.value = prof.email || googleUser.email || '';
           }
-        }
-
-        const addrField = document.getElementById('coAddress') || document.getElementById('coStreetAddress');
-        if (addrField && prof.address) {
-          if (force || !addrField.value.trim()) {
+          const addrField = document.getElementById('coAddress') || document.getElementById('coStreetAddress');
+          if (addrField && prof.address && (force || !addrField.value.trim())) {
             addrField.value = prof.address;
           }
-        }
-      } catch(e) {}
-    }
-    autoFillCheckoutFromProfile();
-    window.addEventListener('revmoto_profile_updated', () => autoFillCheckoutFromProfile(true));
-
-
+        } catch (e) {}
+      }
+      autoFillCheckoutFromProfile();
+      window.addEventListener('revmoto_profile_updated', () => autoFillCheckoutFromProfile(true));
       initCheckout();
-
     });
-
   </script>
-
 </body>
-
 </html>
-

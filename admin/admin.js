@@ -1,3 +1,48 @@
+function escapeHtml(str) {
+  if (str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+function escapeJsAttr(str) {
+  if (str === null || str === undefined) return '';
+  return escapeHtml(String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
+}
+
+const STORAGE_KEYS = {
+  orders: 'hpf_orders',
+  statusLocks: 'hpf_order_status_locks',
+  storeSettings: 'hpf_store_settings',
+  customProducts: 'hpf_custom_products',
+  supabaseUrl: 'hpf_supabase_url',
+  supabaseAnonKey: 'hpf_supabase_anon_key',
+  categories: 'hpf_catalog_categories',
+  reviews: 'hpf_reviews',
+  storeClosed: 'hpf_store_closed',
+  closedNotice: 'hpf_closed_notice',
+  ordersVersion: 'hpf_orders_version',
+  lastOrderEvent: 'hpf_last_order_status_event',
+  sessionUnlocked: 'hpf_admin_unlocked',
+  broadcastChannel: 'hpf_order_sync'
+};
+
+function getStorageWithFallback(primaryKey, legacyKey) {
+  const val = localStorage.getItem(primaryKey);
+  if (val !== null) return val;
+  if (legacyKey) {
+    const legacyVal = localStorage.getItem(legacyKey);
+    if (legacyVal !== null) {
+      try { localStorage.setItem(primaryKey, legacyVal); } catch (e) {}
+      return legacyVal;
+    }
+  }
+  return null;
+}
+
 function formatProductBadge(badge) {
   return '';
 }
@@ -25,7 +70,7 @@ const SVG_ICONS = {
 
 /**
  * ==========================================================================
- * REV MOTO — Modern Responsive Admin Engine (Supabase + Local Fallback)
+ * HUSSNAIN. Admin — Modern Responsive Admin Engine (Supabase + Local Fallback)
  * Includes: Period Time Filters (Daily / Monthly / Annual / All),
  *           Pagination, and 80mm Thermal Paper Receipt (POS)
  * ==========================================================================
@@ -58,170 +103,89 @@ const todayAt = (h, m) => {
   return d.toISOString();
 };
 
-// Real Baseline Orders for Rev Moto Store (Persistent Salik Orders)
+// Baseline Orders for Hussnain Premium Furniture
 const REAL_BASELINE_ORDERS = [
   {
     id: 'INV-21',
     customer_name: 'Salik',
     phone: '03095369472',
     email: 'salik@gmail.com',
-    address: 'wah cantt',
+    address: 'Wah Cantt, Punjab',
     city: 'Wah Cantt',
     notes: '',
     payment_method: 'Cash on Delivery (COD)',
-    delivery_label: 'Standard Tracked Delivery (3–5 Days)',
-    delivery_cost: 350,
+    delivery_label: 'White-Glove Furniture Delivery (5–7 Days)',
+    delivery_cost: 2500,
     items: [
-      { name: 'Magnetic Tank Bag (Modular)', size: 'Standard', qty: 1, price: 7150 },
-      { name: 'Titanium Palm Short Gloves', size: 'M', qty: 1, price: 4200 },
-      { name: 'Carbon Fiber Riding Gloves', size: 'M', qty: 1, price: 5200 }
+      { name: 'Miro 3-Seater Walnut Sofa', size: '3-Seater', qty: 1, price: 145000 },
+      { name: 'Carrara Marble Coffee Table', size: 'Standard', qty: 1, price: 48000 }
     ],
-    total_amount: 16550,
+    total_amount: 195500,
     status: 'pending',
     created_at: todayAt(19, 46)
   },
   {
     id: 'INV-20',
-    customer_name: 'Salik',
-    phone: '03095369472',
-    email: 'salik@gmail.com',
-    address: 'wah cantt',
-    city: 'Wah Cantt',
-    notes: 'Please verify order on call before dispatch.',
+    customer_name: 'Tariq Mehmood',
+    phone: '03126641104',
+    email: 'tariq.mehmood@gmail.com',
+    address: 'Sector F-7/2, Islamabad',
+    city: 'Islamabad',
+    notes: 'Please confirm delivery slot on call before dispatch.',
     payment_method: 'Cash on Delivery (COD)',
-    delivery_label: 'Standard Tracked Delivery (3–5 Days)',
-    delivery_cost: 350,
+    delivery_label: 'White-Glove Furniture Delivery (5–7 Days)',
+    delivery_cost: 2500,
     items: [
-      { name: 'Armored Mesh Riding Jacket', size: 'M', qty: 1, price: 14500 }
+      { name: 'Chiniot Sheesham Dining Set', size: '6-Seater', qty: 1, price: 185000 }
     ],
-    total_amount: 14850,
+    total_amount: 187500,
     status: 'pending',
     created_at: todayAt(19, 41)
   },
   {
     id: 'INV-19',
-    customer_name: 'Salik',
-    phone: '03095369472',
-    email: 'salik@gmail.com',
-    address: 'wah cantt',
-    city: 'Wah Cantt',
+    customer_name: 'Ayesha Siddiqui',
+    phone: '03215548890',
+    email: 'ayesha.s@gmail.com',
+    address: 'DHA Phase 5, Lahore',
+    city: 'Lahore',
     notes: '',
     payment_method: 'Cash on Delivery (COD)',
-    delivery_label: 'Standard Tracked Delivery (3–5 Days)',
-    delivery_cost: 350,
+    delivery_label: 'White-Glove Furniture Delivery (5–7 Days)',
+    delivery_cost: 2500,
     items: [
-      { name: 'Thermal Windproof Balaclava', size: 'U', qty: 2, price: 1850 },
-      { name: 'Titanium Palm Short Gloves', size: 'M', qty: 1, price: 4200 },
-      { name: 'Carbon Fiber Riding Gloves', size: 'M', qty: 1, price: 5200 }
+      { name: 'Royal Tufted King Bed', size: 'King', qty: 1, price: 165000 },
+      { name: 'Velvet Accent Lounge Chair', size: 'Standard', qty: 2, price: 38000 }
     ],
-    total_amount: 13450,
-    status: 'pending',
-    created_at: todayAt(19, 16)
-  },
-  {
-    id: 'INV-18',
-    customer_name: 'Salik',
-    phone: '03095369472',
-    email: 'salik@gmail.com',
-    address: 'wah cantt',
-    city: 'Wah Cantt',
-    notes: '',
-    payment_method: 'Cash on Delivery (COD)',
-    delivery_label: 'Standard Tracked Delivery (3–5 Days)',
-    delivery_cost: 350,
-    items: [
-      { name: 'Thermal Windproof Balaclava', size: 'U', qty: 1, price: 1850 },
-      { name: 'Titanium Palm Short Gloves', size: 'M', qty: 1, price: 4200 }
-    ],
-    total_amount: 6400,
+    total_amount: 243500,
     status: 'confirmed',
     created_at: todayAt(18, 32)
   },
   {
-    id: 'INV-17',
-    customer_name: 'Salik',
-    phone: '03095369472',
-    email: 'salik@gmail.com',
-    address: 'wah cantt',
-    city: 'Wah Cantt',
+    id: 'INV-18',
+    customer_name: 'Hamza Qureshi',
+    phone: '03335129087',
+    email: 'hamza.q@gmail.com',
+    address: 'Bahria Town Phase 4, Rawalpindi',
+    city: 'Rawalpindi',
     notes: '',
     payment_method: 'Cash on Delivery (COD)',
-    delivery_label: 'Standard Tracked Delivery (3–5 Days)',
-    delivery_cost: 350,
+    delivery_label: 'White-Glove Furniture Delivery (5–7 Days)',
+    delivery_cost: 2500,
     items: [
-      { name: 'Armored Mesh Riding Jacket', size: 'L (41–43")', qty: 1, price: 15200 }
+      { name: 'Oakwood Media Console', size: '72-Inch', qty: 1, price: 72000 }
     ],
-    total_amount: 15550,
-    status: 'pending',
-    created_at: todayAt(18, 31)
-  },
-  {
-    id: 'INV-16',
-    customer_name: 'Salik',
-    phone: '03095369472',
-    email: 'salik@gmail.com',
-    address: 'wah cantt',
-    city: 'Wah Cantt',
-    notes: '',
-    payment_method: 'Cash on Delivery (COD)',
-    delivery_label: 'Standard Tracked Delivery (3–5 Days)',
-    delivery_cost: 350,
-    items: [
-      { name: 'Carbon Fiber Riding Gloves', size: 'M', qty: 1, price: 5200 },
-      { name: 'Armored Mesh Riding Jacket', size: 'M', qty: 1, price: 14500 }
-    ],
-    total_amount: 20050,
-    status: 'pending',
-    created_at: todayAt(18, 31)
-  },
-  {
-    id: 'INV-15',
-    customer_name: 'Salik',
-    phone: '03095369472',
-    email: 'salik@gmail.com',
-    address: 'wah cantt',
-    city: 'Wah Cantt',
-    notes: 'Order cancelled by customer test.',
-    payment_method: 'Cash on Delivery (COD)',
-    delivery_label: 'Standard Tracked Delivery (3–5 Days)',
-    delivery_cost: 350,
-    items: [
-      { name: 'Titanium Palm Short Gloves', size: 'M', qty: 1, price: 4200 }
-    ],
-    total_amount: 4550,
-    status: 'cancelled',
-    created_at: todayAt(18, 20)
+    total_amount: 74500,
+    status: 'dispatched',
+    created_at: todayAt(16, 15)
   }
 ];
 
 const DEFAULT_SAMPLE_ORDERS = REAL_BASELINE_ORDERS;
 
-// Purge any residual demo dummy orders from past sample batches (Hamza Khan, Danyal Baig, etc.)
-const DUMMY_CUSTOMER_NAMES = new Set([
-  'hamza khan', 'danyal baig', 'kamran akmal', 'shahid afridi',
-  'bilal haider', 'usman tariq', 'ahmed raza', 'farhan ali',
-  'zain ul abideen', 'omer farooq', 'waleed malik', 'saad rafique',
-  'hassan sheikh'
-]);
-
 function purgeDummyOrders(orders) {
   if (!Array.isArray(orders)) return [];
-  return orders.filter(o => {
-    if (!o) return false;
-    const name = String(o.customer_name || o.customerName || '').trim().toLowerCase();
-    const id = String(o.id || o.orderId || '');
-    if (DUMMY_CUSTOMER_NAMES.has(name) && !id.match(/^INV-(1[5-9]|2\d+)/i)) {
-      return false;
-    }
-    const match = id.match(/^INV-(\d+)$/i);
-    if (match) {
-      const num = parseInt(match[1], 10);
-      if (num <= 14 && name !== 'salik') {
-        return false;
-      }
-    }
-    return true;
-  });
+  return orders.filter(Boolean);
 }
 
 function formatPKR(val) {
@@ -372,12 +336,12 @@ function requestNotificationPermission() {
 
 // ── SUPABASE CONNECTION & SYNC ──────────────────────────────
 function initSupabase() {
-  const url = localStorage.getItem('rm_supabase_url');
-  const key = localStorage.getItem('rm_supabase_anon_key');
+  const url = (getStorageWithFallback(STORAGE_KEYS.supabaseUrl, 'rm_supabase_url') || '').trim();
+  const key = (getStorageWithFallback(STORAGE_KEYS.supabaseAnonKey, 'rm_supabase_anon_key') || '').trim();
 
-  if (url && key && window.supabase) {
+  if (url && url.startsWith('https://') && key && window.supabase) {
     try {
-      supabaseClient = window.supabase.createClient(url.trim(), key.trim());
+      supabaseClient = window.supabase.createClient(url, key);
       setupRealtimeSubscription();
       return true;
     } catch (err) {
@@ -407,11 +371,11 @@ function setupRealtimeSubscription() {
 // ═══════════════════════════════════════════════════════════════
 // PERMANENT ORDER STATUS LOCK REGISTRY (Locks status permanently)
 // ═══════════════════════════════════════════════════════════════
-const STORAGE_STATUS_LOCKS = 'rm_order_status_locks';
+const STORAGE_STATUS_LOCKS = STORAGE_KEYS.statusLocks;
 
 function getLockedOrderStatuses() {
   try {
-    const raw = localStorage.getItem(STORAGE_STATUS_LOCKS);
+    const raw = getStorageWithFallback(STORAGE_STATUS_LOCKS, 'rm_order_status_locks');
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object') return parsed;
@@ -479,8 +443,8 @@ function lockOrderStatus(orderOrId, newStatus) {
 
   // Persist updated orders list immediately
   try {
-    localStorage.setItem('rm_orders', JSON.stringify(ordersList));
-    localStorage.setItem('revmoto_orders_version', Date.now().toString() + '_' + Math.random().toString(36).slice(2));
+    localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(ordersList));
+    localStorage.setItem(STORAGE_KEYS.ordersVersion, Date.now().toString() + '_' + Math.random().toString(36).slice(2));
   } catch (e) {}
 
   // Broadcast instant real-time sync notification to all admin tabs and customer view
@@ -497,7 +461,7 @@ let adminCrossTabSyncChannel = null;
 function getAdminBroadcastChannel() {
   if (!adminCrossTabSyncChannel && typeof BroadcastChannel !== 'undefined') {
     try {
-      adminCrossTabSyncChannel = new BroadcastChannel('revmoto_order_sync');
+      adminCrossTabSyncChannel = new BroadcastChannel(STORAGE_KEYS.broadcastChannel);
       adminCrossTabSyncChannel.onmessage = (event) => {
         if (event && event.data) {
           syncAdminFromStorageOrEvent(event.data);
@@ -531,8 +495,8 @@ function notifyCustomerOrderStatusChanged(orderId, newStatus, legacyId) {
 
   // 2. LocalStorage trigger for cross-tab storage event listeners
   try {
-    localStorage.setItem('revmoto_last_order_status_event', JSON.stringify(syncPayload));
-    localStorage.setItem('revmoto_orders_version', Date.now().toString() + '_' + Math.random().toString(36).slice(2));
+    localStorage.setItem(STORAGE_KEYS.lastOrderEvent, JSON.stringify(syncPayload));
+    localStorage.setItem(STORAGE_KEYS.ordersVersion, Date.now().toString() + '_' + Math.random().toString(36).slice(2));
   } catch (e) {}
 }
 
@@ -549,7 +513,7 @@ function syncAdminFromStorageOrEvent(eventData) {
 
   // 2. Otherwise re-read storage
   if (!updatedOrders) {
-    const stored = localStorage.getItem('rm_orders');
+    const stored = getStorageWithFallback(STORAGE_KEYS.orders, 'rm_orders');
     if (stored) {
       try {
         const parsed = JSON.parse(stored);
@@ -623,7 +587,7 @@ function syncAdminFromStorageOrEvent(eventData) {
 
   // 6. Ensure localStorage is in sync
   try {
-    localStorage.setItem('rm_orders', JSON.stringify(ordersList));
+    localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(ordersList));
   } catch (e) {}
 
   // 7. Check for any fresh incoming orders
@@ -645,6 +609,10 @@ try {
 // Window Storage Event Listener (Instant multi-tab local storage sync)
 window.addEventListener('storage', (e) => {
   if (
+    e.key === STORAGE_KEYS.orders ||
+    e.key === STORAGE_KEYS.statusLocks ||
+    e.key === STORAGE_KEYS.lastOrderEvent ||
+    e.key === STORAGE_KEYS.ordersVersion ||
     e.key === 'rm_orders' ||
     e.key === 'rm_order_status_locks' ||
     e.key === 'revmoto_last_order_status_event' ||
@@ -652,7 +620,7 @@ window.addEventListener('storage', (e) => {
     e.key === 'revmoto_orders_updated_ts'
   ) {
     let evData = null;
-    if (e.key === 'revmoto_last_order_status_event' && e.newValue) {
+    if ((e.key === STORAGE_KEYS.lastOrderEvent || e.key === 'revmoto_last_order_status_event') && e.newValue) {
       try { evData = JSON.parse(e.newValue); } catch (err) {}
     }
     syncAdminFromStorageOrEvent(evData);
@@ -773,7 +741,7 @@ function normalizeInvoiceNumbers(orders) {
   });
 
   try {
-    localStorage.setItem('rm_orders', JSON.stringify(orders));
+    localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orders));
   } catch (e) {}
 
   return orders;
@@ -800,7 +768,7 @@ async function fetchOrders() {
     }
   }
 
-  const stored = localStorage.getItem('rm_orders');
+  const stored = getStorageWithFallback(STORAGE_KEYS.orders, 'rm_orders');
   if (stored) {
     try {
       const parsed = JSON.parse(stored);
@@ -817,7 +785,7 @@ async function fetchOrders() {
         saveLocalOrders(ordersList);
       }
     } catch (e) {
-      console.error('Failed to parse rm_orders from localStorage:', e);
+      console.error('Failed to parse hpf_orders from localStorage:', e);
       ordersList = REAL_BASELINE_ORDERS.slice();
       saveLocalOrders(ordersList);
     }
@@ -850,8 +818,8 @@ function checkNewIncomingOrders() {
 function saveLocalOrders(orders) {
   applyLockedStatuses(orders);
   try {
-    localStorage.setItem('rm_orders', JSON.stringify(orders));
-    localStorage.setItem('revmoto_orders_version', Date.now().toString() + '_' + Math.random().toString(36).slice(2));
+    localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orders));
+    localStorage.setItem(STORAGE_KEYS.ordersVersion, Date.now().toString() + '_' + Math.random().toString(36).slice(2));
   } catch (e) {
     console.error('Failed to save orders to localStorage:', e);
   }
@@ -1494,14 +1462,14 @@ function renderDesktopTable() {
       <tr>
         <td>
           <div style="display: flex; align-items: center; gap: 6px;">
-            <a class="order-id-link" onclick="openOrderModal('${order.id}')">${escapeHtml(order.id)}</a>
+            <a class="order-id-link" onclick="openOrderModal('${escapeJsAttr(order.id)}')">${escapeHtml(order.id)}</a>
             ${order._isCarryover ? `<span class="order-carryover-tag" title="Undelivered order from previous period"><i class="fas fa-clock-rotate-left"></i> Carryover</span>` : ''}
           </div>
           <div class="order-table-date">${formatOrderDateTime(order.created_at)}</div>
         </td>
         <td>
           <div class="customer-meta-row">
-            <span class="customer-name">${escapeHtml(order.customer_name || 'Guest Rider')}</span>
+            <span class="customer-name">${escapeHtml(order.customer_name || 'Guest Customer')}</span>
             <span class="customer-phone">${escapeHtml(order.phone || 'No phone')}</span>
           </div>
         </td>
@@ -1510,7 +1478,7 @@ function renderDesktopTable() {
             ${(order.items && order.items.length > 0) ? order.items.map(it => `
               <div style="font-size: 0.82rem; color: #0f172a; font-weight: 600; line-height: 1.35;">
                 <span>${escapeHtml(it.name)}</span>
-                <span style="color: #2563eb; font-weight: 700; font-size: 0.78rem;">(x${it.qty || 1})</span>
+                <span style="color: var(--accent-blue); font-weight: 700; font-size: 0.78rem;">(x${Number(it.qty) || 1})</span>
                 ${it.size ? `<span style="font-size: 0.72rem; color: #64748b; font-weight: 500;">· ${escapeHtml(it.size)}</span>` : ''}
               </div>
             `).join('') : `
@@ -1529,14 +1497,14 @@ function renderDesktopTable() {
           <span class="order-price-val">${formatPKR(order.total_amount)}</span>
         </td>
         <td>
-          <button type="button" class="status-badge ${order.status || 'pending'} status-badge-btn" onclick="openQuickStatusModal('${order.id}')" title="Click to change status">
-            ${order.status || 'pending'}
+          <button type="button" class="status-badge ${escapeHtml(order.status || 'pending')} status-badge-btn" onclick="openQuickStatusModal('${escapeJsAttr(order.id)}')" title="Click to change status">
+            ${escapeHtml(order.status || 'pending')}
             <i class="fas fa-chevron-down" style="font-size: 0.58rem; margin-left: 3px; opacity: 0.65;"></i>
           </button>
         </td>
         <td>
           <div style="display: flex; align-items: center; justify-content: flex-end; gap: 6px;">
-            <button class="btn-action-icon btn-action-receipt" onclick="openReceiptModal('${order.id}')" title="80mm Thermal Receipt">
+            <button class="btn-action-icon btn-action-receipt" onclick="openReceiptModal('${escapeJsAttr(order.id)}')" title="80mm Thermal Receipt">
               ${SVG_ICONS.receipt}
             </button>
             <a href="${waUrl}" target="_blank" rel="noopener" class="btn-action-icon btn-action-wa" title="Chat on WhatsApp">
@@ -1591,24 +1559,24 @@ function renderMobileCards() {
         <div class="m-order-header">
           <div>
             <div style="display: flex; align-items: center; gap: 4px;">
-              <span class="m-order-id" onclick="openOrderModal('${order.id}')">${escapeHtml(order.id)}</span>
+              <span class="m-order-id" onclick="openOrderModal('${escapeJsAttr(order.id)}')">${escapeHtml(order.id)}</span>
               ${order._isCarryover ? `<span class="order-carryover-tag" style="font-size: 0.58rem; padding: 1px 4px;"><i class="fas fa-clock-rotate-left"></i> Earlier</span>` : ''}
             </div>
             <span class="m-order-time">${formatOrderDateTime(order.created_at)}</span>
           </div>
-          <button type="button" class="status-badge ${order.status || 'pending'} status-badge-btn" onclick="openQuickStatusModal('${order.id}')" title="Click to change status">
-            ${order.status || 'pending'}
+          <button type="button" class="status-badge ${escapeHtml(order.status || 'pending')} status-badge-btn" onclick="openQuickStatusModal('${escapeJsAttr(order.id)}')" title="Click to change status">
+            ${escapeHtml(order.status || 'pending')}
             <i class="fas fa-chevron-down" style="font-size: 0.58rem; margin-left: 3px; opacity: 0.65;"></i>
           </button>
         </div>
 
         <div class="m-customer-row">
-          <span class="m-customer-name">${escapeHtml(order.customer_name || 'Guest Rider')}</span>
+          <span class="m-customer-name">${escapeHtml(order.customer_name || 'Guest Customer')}</span>
           <span class="m-order-amount">${formatPKR(order.total_amount)}</span>
         </div>
 
         <div class="m-order-items">
-          <i class="fas fa-vest" style="color: var(--accent-cyan); font-size: 0.75rem; margin-right: 4px;"></i>
+          <i class="fas fa-couch" style="color: var(--accent-cyan); font-size: 0.75rem; margin-right: 4px;"></i>
           ${escapeHtml(itemsSummary || 'Standard Order')}
         </div>
 
@@ -1620,7 +1588,7 @@ function renderMobileCards() {
         </div>
 
         <div class="m-actions-row">
-          <button class="btn-action-icon btn-action-receipt" onclick="openReceiptModal('${order.id}')" title="80mm Receipt">
+          <button class="btn-action-icon btn-action-receipt" onclick="openReceiptModal('${escapeJsAttr(order.id)}')" title="80mm Receipt">
             ${SVG_ICONS.receipt} <span>Slip</span>
           </button>
           <a href="${waUrl}" target="_blank" rel="noopener" class="btn-action-icon btn-action-wa" title="Chat on WhatsApp">
@@ -1640,7 +1608,7 @@ function getWhatsAppLink(order) {
   if (phone.startsWith('0')) {
     phone = '92' + phone.substring(1);
   }
-  const msg = `Salam ${order.customer_name || 'Rider'}! This is Rev Moto regarding your COD order #${order.id} for ${formatPKR(order.total_amount)}. Could you please confirm your delivery address?`;
+  const msg = `Salam ${order.customer_name || 'Customer'}! This is Hussnain Premium Furniture regarding your COD order #${order.id} for ${formatPKR(order.total_amount)}. Could you please confirm your delivery address?`;
   return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
 }
 
@@ -1652,7 +1620,7 @@ function openOrderModal(orderId) {
   currentSelectedOrder = order;
 
   document.getElementById('modalOrderId').textContent = order.id;
-  document.getElementById('modalCustomerName').textContent = order.customer_name || 'Guest Rider';
+  document.getElementById('modalCustomerName').textContent = order.customer_name || 'Guest Customer';
   document.getElementById('modalPhone').textContent = order.phone || 'No phone';
   document.getElementById('modalEmail').textContent = order.email || 'No email';
   document.getElementById('modalAddress').textContent = order.address || 'No address';
@@ -1766,8 +1734,8 @@ async function deleteOrder() {
     if (ch) ch.postMessage(delPayload);
   } catch (e) {}
   try {
-    localStorage.setItem('revmoto_last_order_status_event', JSON.stringify(delPayload));
-    localStorage.setItem('revmoto_orders_version', Date.now().toString() + '_' + Math.random().toString(36).slice(2));
+    localStorage.setItem(STORAGE_KEYS.lastOrderEvent, JSON.stringify(delPayload));
+    localStorage.setItem(STORAGE_KEYS.ordersVersion, Date.now().toString() + '_' + Math.random().toString(36).slice(2));
   } catch (e) {}
 
   showToast(`Order #${targetId} deleted.`, 'info');
@@ -1792,7 +1760,7 @@ function openReceiptModal(orderId) {
   if (!receiptEl) return;
 
   const subtotal = (order.items || []).reduce((acc, it) => acc + (Number(it.price || 0) * Number(it.qty || 1)), 0);
-  const deliveryCost = Number(order.delivery_cost || 350);
+  const deliveryCost = Number(order.delivery_cost !== undefined ? order.delivery_cost : 2500);
   const totalAmount = Number(order.total_amount) || (subtotal + deliveryCost);
 
     const itemsRowsHtml = (order.items || []).map((it, idx) => `
@@ -1812,11 +1780,11 @@ function openReceiptModal(orderId) {
     <div style="font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #fff; color: #000;">
       <!-- Store Header -->
       <div style="text-align: center;">
-        <h2 style="font-size: 16px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; margin: 0; color: #000; line-height: 1.2;">REV MOTO</h2>
-        <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: #000; margin-top: 3px;">PREMIUM MOTORCYCLE GEAR &amp; PROTECTION</div>
+        <h2 style="font-size: 16px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; margin: 0; color: #000; line-height: 1.2;">HUSSNAIN.</h2>
+        <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: #000; margin-top: 3px;">HUSSNAIN PREMIUM FURNITURE</div>
         <div style="font-size: 10.5px; font-weight: 600; color: #000; margin-top: 3px; line-height: 1.35;">
-          Sialkot Manufacturing District, Punjab, Pakistan<br>
-          Phone: 0337-4249450
+          Wah Cantt, Punjab, Pakistan<br>
+          Phone: 0312-6641104
         </div>
         <div style="margin-top: 7px;">
           <span style="display: inline-block; border: 1.2px solid #000; padding: 2px 10px; font-weight: 800; font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: #000;">
@@ -1844,7 +1812,7 @@ function openReceiptModal(orderId) {
         </div>
         <div style="display: flex; justify-content: space-between; align-items: baseline;">
           <span style="font-weight: 700;">Phone:</span>
-          <span style="font-weight: 700;">${escapeHtml(order.phone || '0337-4249450')}</span>
+          <span style="font-weight: 700;">${escapeHtml(order.phone || '0312-6641104')}</span>
         </div>
         <div style="margin-top: 2px;">
           <span style="font-weight: 700; display: block;">Delivery Address:</span>
@@ -1938,21 +1906,21 @@ function drawRevMotoReceiptCanvas(order, scale = 2) {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'alphabetic';
 
-  // REV MOTO
+  // HUSSNAIN.
   ctx.font = `800 32px ${fontSans}`;
-  ctx.fillText('REV MOTO', width / 2, curY);
+  ctx.fillText('HUSSNAIN.', width / 2, curY);
   curY += 28;
 
   // Subtitle
   ctx.font = `800 20px ${fontSans}`;
-  ctx.fillText('PREMIUM MOTORCYCLE GEAR & PROTECTION', width / 2, curY);
+  ctx.fillText('HUSSNAIN PREMIUM FURNITURE', width / 2, curY);
   curY += 26;
 
   // Address & Phone
   ctx.font = `600 18px ${fontSans}`;
-  ctx.fillText('Sialkot Manufacturing District, Punjab, Pakistan', width / 2, curY);
+  ctx.fillText('Wah Cantt, Punjab, Pakistan', width / 2, curY);
   curY += 24;
-  ctx.fillText('Phone: 0337-4249450', width / 2, curY);
+  ctx.fillText('Phone: 0312-6641104', width / 2, curY);
   curY += 26;
 
   // Boxed Payment Badge
@@ -2027,7 +1995,7 @@ function drawRevMotoReceiptCanvas(order, scale = 2) {
   if (!dateStr) dateStr = 'Nov 4, 2026, 5:32 PM';
 
   const custName = order.customer_name || order.customerName || 'Customer';
-  const custPhone = order.phone || '0337-4249450';
+  const custPhone = order.phone || '0312-6641104';
   const custAddr = order.address || (order.city ? `${order.city}, Pakistan` : 'Standard Delivery');
 
   drawMetaLine('Order ID:', cleanOrderId);
@@ -2229,7 +2197,7 @@ function downloadReceiptImage() {
     showToast('Generating 80mm receipt image...', 'info');
     const dataUrl = drawRevMotoReceiptCanvas(currentReceiptOrder);
     const a = document.createElement('a');
-    a.download = `RevMoto-Receipt-${currentReceiptOrder.id}.png`;
+    a.download = `HUSSNAIN-Receipt-${currentReceiptOrder.id}.png`;
     a.href = dataUrl;
     a.click();
     showToast(`Receipt #${currentReceiptOrder.id} downloaded!`, 'success');
@@ -2249,17 +2217,17 @@ function shareReceiptWhatsApp() {
   }
 
   const subtotal = (o.items || []).reduce((acc, it) => acc + (Number(it.price || 0) * Number(it.qty || 1)), 0);
-  const delivery = Number(o.delivery_cost || 350);
+  const delivery = Number(o.delivery_cost !== undefined ? o.delivery_cost : 2500);
   const total = Number(o.total_amount) || (subtotal + delivery);
 
   const itemsList = (o.items || []).map((it, idx) => 
     `${idx + 1}. *${it.name}*${it.size ? ' (' + it.size + ')' : ''} x${it.qty} = Rs. ${((Number(it.price) || 0) * Number(it.qty || 1)).toLocaleString('en-PK')}`
   ).join('\n');
 
-  const text = `🧾 *REV MOTO — ORDER RECEIPT*
+  const text = `🧾 *HUSSNAIN. — ORDER RECEIPT*
 Order ID: *#${o.id}*
 Date: ${formatReceiptDate(o.created_at)}
-Customer: *${o.customer_name || 'Rider'}*
+Customer: *${o.customer_name || 'Customer'}*
 Phone: ${o.phone || ''}
 Delivery Address: ${o.address || ''}${o.city ? ', ' + o.city : ''}
 Payment: *${o.payment_method || 'Cash on Delivery (COD)'}*
@@ -2271,7 +2239,7 @@ Subtotal: Rs. ${subtotal.toLocaleString('en-PK')}
 Delivery Charges: Rs. ${delivery.toLocaleString('en-PK')}
 *TOTAL AMOUNT (COD): Rs. ${total.toLocaleString('en-PK')}*
 ------------------------------
-_Thank you for ordering with Rev Moto! Ride Safe._ 🏍️💨`;
+_Thank you for choosing Hussnain Premium Furniture!_`;
 
   const waUrl = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(text)}` : `https://wa.me/?text=${encodeURIComponent(text)}`;
   window.open(waUrl, '_blank');
@@ -2293,7 +2261,7 @@ function printThermalReceipt() {
     <html>
     <head>
       <meta charset="UTF-8">
-      <title>Receipt #${o.id} — REV MOTO</title>
+      <title>Receipt #${escapeHtml(o.id)} — HUSSNAIN. Admin</title>
       <style>
         @page {
           size: 80mm auto;
@@ -2332,8 +2300,8 @@ function printThermalReceipt() {
 
 // ── SUPABASE CONFIG MODAL ──────────────────────────────────
 function openSupabaseModal() {
-  document.getElementById('cfgSupabaseUrl').value = localStorage.getItem('rm_supabase_url') || '';
-  document.getElementById('cfgSupabaseAnon').value = localStorage.getItem('rm_supabase_anon_key') || '';
+  document.getElementById('cfgSupabaseUrl').value = getStorageWithFallback(STORAGE_KEYS.supabaseUrl, 'rm_supabase_url') || '';
+  document.getElementById('cfgSupabaseAnon').value = getStorageWithFallback(STORAGE_KEYS.supabaseAnonKey, 'rm_supabase_anon_key') || '';
   document.getElementById('supabaseConfigModal').classList.add('open');
 }
 
@@ -2342,21 +2310,26 @@ function closeSupabaseModal() {
 }
 
 function saveSupabaseConfig() {
-  const url = document.getElementById('cfgSupabaseUrl').value.trim();
-  const key = document.getElementById('cfgSupabaseAnon').value.trim();
+  const url = (document.getElementById('cfgSupabaseUrl')?.value || '').trim();
+  const key = (document.getElementById('cfgSupabaseAnon')?.value || '').trim();
 
-  localStorage.setItem('rm_supabase_url', url);
-  localStorage.setItem('rm_supabase_anon_key', key);
+  if (url && !url.startsWith('https://')) {
+    showToast('Supabase Project URL must start with https://', 'error');
+    return;
+  }
+
+  localStorage.setItem(STORAGE_KEYS.supabaseUrl, url);
+  localStorage.setItem(STORAGE_KEYS.supabaseAnonKey, key);
 
   closeSupabaseModal();
-  showToast('Connecting to Supabase...', 'info');
+  showToast(url && key ? 'Connecting to Supabase...' : 'Supabase configuration cleared', 'info');
 
   initSupabase();
   fetchOrders();
 }
 
 function copySqlSchema() {
-  const sql = `-- Rev Moto Orders Table Setup for Supabase SQL Editor
+  const sql = `-- Hussnain Premium Furniture Orders Table Setup for Supabase SQL Editor
 create table if not exists public.orders (
   id text primary key,
   customer_name text not null,
@@ -2366,8 +2339,8 @@ create table if not exists public.orders (
   city text,
   notes text,
   payment_method text default 'Cash on Delivery (COD)',
-  delivery_label text default 'Standard Tracked Delivery',
-  delivery_cost numeric default 350,
+  delivery_label text default 'White-Glove Furniture Delivery',
+  delivery_cost numeric default 2500,
   items jsonb not null,
   total_amount numeric not null,
   status text default 'pending',
@@ -2407,12 +2380,12 @@ function simulateTestOrder() {
     city: randomCity,
     notes: 'Test order from Admin simulation.',
     payment_method: 'Cash on Delivery (COD)',
-    delivery_label: 'Standard Tracked Delivery (3–5 Days)',
-    delivery_cost: 350,
+    delivery_label: 'White-Glove Furniture Delivery (5–7 Days)',
+    delivery_cost: 2500,
     items: [
-      { name: 'Armored Mesh Riding Jacket', size: 'L (41–43")', qty: 1, price: 14500 }
+      { name: 'Miro 3-Seater Walnut Sofa', size: '3-Seater', qty: 1, price: 145000 }
     ],
-    total_amount: 14850,
+    total_amount: 147500,
     status: 'pending',
     created_at: new Date().toISOString()
   };
@@ -2523,7 +2496,7 @@ function openQuickStatusModal(orderId) {
   if (orderIdEl) orderIdEl.textContent = order.id;
 
   const nameEl = document.getElementById('qsModalCustomerName');
-  if (nameEl) nameEl.textContent = order.customer_name || 'Guest Rider';
+  if (nameEl) nameEl.textContent = order.customer_name || 'Guest Customer';
 
   const amtEl = document.getElementById('qsModalAmount');
   if (amtEl) amtEl.textContent = formatPKR(order.total_amount);
@@ -2531,8 +2504,8 @@ function openQuickStatusModal(orderId) {
   const currentBadgeEl = document.getElementById('qsModalCurrentBadge');
   if (currentBadgeEl) {
     currentBadgeEl.innerHTML = `
-      <span class="status-badge ${currentStatus}">
-        ${currentStatus}
+      <span class="status-badge ${escapeHtml(currentStatus)}">
+        ${escapeHtml(currentStatus)}
       </span>
     `;
   }
@@ -2603,7 +2576,7 @@ function selectQuickStatusOption(statusId) {
       confirmPanel.style.display = 'block';
       const msg = document.getElementById('qsConfirmMessage');
       if (msg) {
-        msg.innerHTML = `Change <strong>#${qsTargetOrder.id}</strong> to <span class="status-badge ${statusId}" style="font-size: 0.70rem; vertical-align: middle; padding: 2px 7px;">${statusId.toUpperCase()}</span>?`;
+        msg.innerHTML = `Change <strong>#${escapeHtml(qsTargetOrder.id)}</strong> to <span class="status-badge ${escapeHtml(statusId)}" style="font-size: 0.70rem; vertical-align: middle; padding: 2px 7px;">${escapeHtml(statusId.toUpperCase())}</span>?`;
       }
       const actionBtn = document.getElementById('qsConfirmActionBtn');
       if (actionBtn) {
@@ -2674,19 +2647,9 @@ async function executeQuickStatusChange() {
   renderDashboard();
 }
 
-function escapeHtml(str) {
-  if (!str) return '';
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
-}
-
 // ── INITIALIZATION ─────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
-  initAdminPinModule();
+  initAdminAuthModule();
   renderPeriodNavigator();
   initSupabase();
   fetchOrders();
@@ -2744,7 +2707,7 @@ function switchAdminView(viewName) {
   if (activeTabBtn) activeTabBtn.classList.add('active');
 
   // Show/Hide view panels
-  const views = ['orders', 'sales', 'products', 'customers', 'reviews', 'settings'];
+  const views = ['orders', 'sales', 'products', 'upload', 'customers', 'reviews', 'settings'];
   views.forEach(v => {
     const el = document.getElementById(v + 'View');
     if (el) {
@@ -2758,6 +2721,9 @@ function switchAdminView(viewName) {
     renderSalesView();
   } else if (viewName === 'products') {
     renderProductsView();
+  } else if (viewName === 'upload') {
+    populateUploadCategorySelect();
+    renderUploadedImagePreviews();
   } else if (viewName === 'customers') {
     renderCustomersView();
   } else if (viewName === 'reviews') {
@@ -2859,7 +2825,7 @@ function renderCustomersView() {
     } else {
       tbody.innerHTML = filtered.map(c => {
         const phoneDigits = c.cleanPhone.startsWith('0') ? '92' + c.cleanPhone.substring(1) : c.cleanPhone;
-        const waLink = c.cleanPhone ? `https://wa.me/${phoneDigits}?text=Hello%20${encodeURIComponent(c.name)}%2C%20Rev%20Moto%20Customer%20Care` : '#';
+        const waLink = c.cleanPhone ? `https://wa.me/${phoneDigits}?text=Hello%20${encodeURIComponent(c.name)}%2C%20Hussnain%20Premium%20Furniture%20Customer%20Care` : '#';
         const callLink = c.cleanPhone ? `tel:${c.cleanPhone}` : '#';
 
         return `
@@ -2899,7 +2865,7 @@ function renderCustomersView() {
               <span style="font-size: 0.76rem; color: var(--text-secondary);">${formatOrderDateTime(c.lastOrderDate)}</span>
             </td>
             <td style="text-align: right;">
-              <button class="btn-admin btn-admin-subtle" style="padding: 6px 10px; font-size: 0.76rem;" onclick="viewCustomerOrders('${escapeHtml(c.name)}')" title="Filter orders for this rider">
+              <button class="btn-admin btn-admin-subtle" style="padding: 6px 10px; font-size: 0.76rem;" onclick="viewCustomerOrders('${escapeJsAttr(c.name)}')" title="Filter orders for this customer">
                 <i class="fas fa-list text-cyan"></i> Orders
               </button>
             </td>
@@ -2932,7 +2898,7 @@ function renderCustomersView() {
               <span style="font-size: 0.72rem; color: var(--text-muted); display: block;">Total Spend:</span>
               <strong style="color: var(--accent-blue); font-size: 0.95rem;">${formatPKR(c.totalSpent)}</strong>
             </div>
-            <button class="btn-admin btn-admin-primary" style="padding: 6px 12px; font-size: 0.78rem;" onclick="viewCustomerOrders('${escapeHtml(c.name)}')">
+            <button class="btn-admin btn-admin-primary" style="padding: 6px 12px; font-size: 0.78rem;" onclick="viewCustomerOrders('${escapeJsAttr(c.name)}')">
               View Orders
             </button>
           </div>
@@ -2967,7 +2933,7 @@ let activeReviewFilter = 'all';
 
 function getAdminReviews() {
   try {
-    const raw = localStorage.getItem('revmoto_reviews');
+    const raw = getStorageWithFallback(STORAGE_KEYS.reviews, 'revmoto_reviews');
     if (raw) {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed) && parsed.length > 0) return parsed;
@@ -2977,47 +2943,39 @@ function getAdminReviews() {
   const defaults = [
     {
       id: 'rev-1',
-      orderId: 'INV-14',
-      customerName: 'Shahid Afridi',
+      orderId: 'INV-21',
+      customerName: 'Tariq Mehmood',
       rating: 5,
-      comment: 'The Armored Mesh Riding Jacket is top tier! Ventilation is amazing on highway rides in Islamabad heat, and CE armor fits snugly.',
+      comment: 'The Miro 3-Seater Walnut Sofa is centerpiece quality! Solid walnut frame and plush upholstery arrived in pristine condition.',
       date: 'Nov 4, 2026, 2:37 PM'
     },
     {
       id: 'rev-2',
-      orderId: 'INV-13',
-      customerName: 'Kamran Akmal',
+      orderId: 'INV-20',
+      customerName: 'Ayesha Siddiqui',
       rating: 5,
-      comment: 'Carbon knuckle gloves fit like a glove! Fast 3-day delivery to Islamabad and clean COD packaging.',
+      comment: 'Chiniot Sheesham Dining Set craftsmanship is unmatched. Smooth white-glove delivery to Lahore.',
       date: 'Nov 4, 2026, 1:15 PM'
     },
     {
       id: 'rev-3',
-      orderId: 'INV-12',
+      orderId: 'INV-19',
       customerName: 'Bilal Haider',
       rating: 5,
-      comment: 'Touring pants kept me completely dry during heavy rain. Material and stitching quality is 10/10.',
+      comment: 'Royal Tufted King Bed transformed our master bedroom. Wood joinery and finish are 10/10.',
       date: 'Nov 4, 2026, 11:40 AM'
     },
     {
       id: 'rev-4',
-      orderId: 'INV-11',
+      orderId: 'INV-18',
       customerName: 'Usman Tariq',
       rating: 4,
-      comment: 'Magnetic tank bag has very strong grip even at 120 km/h. Clear mobile touch window works perfectly.',
+      comment: 'Carrara Marble Coffee Table has a gorgeous natural veining pattern. Very sturdy brass base.',
       date: 'Nov 3, 2026, 6:20 PM'
-    },
-    {
-      id: 'rev-5',
-      orderId: 'INV-10',
-      customerName: 'Zain Ali',
-      rating: 5,
-      comment: 'Thermal windproof balaclava cuts cold wind completely on morning commutes. Great customer service.',
-      date: 'Nov 3, 2026, 2:10 PM'
     }
   ];
 
-  localStorage.setItem('revmoto_reviews', JSON.stringify(defaults));
+  localStorage.setItem(STORAGE_KEYS.reviews, JSON.stringify(defaults));
   return defaults;
 }
 
@@ -3073,14 +3031,14 @@ function renderReviewsView() {
       tbody.innerHTML = filtered.map(r => `
         <tr>
           <td>
-            <strong style="color: var(--text-pure); font-size: 0.88rem;">${escapeHtml(r.customerName || 'Verified Rider')}</strong>
+            <strong style="color: var(--text-pure); font-size: 0.88rem;">${escapeHtml(r.customerName || 'Verified Customer')}</strong>
             <div style="font-size: 0.74rem; color: var(--text-muted);">${escapeHtml(r.date || 'Recent')}</div>
           </td>
           <td>
             <div style="color: #f59e0b; font-size: 0.82rem;">
               ${Array(Number(r.rating) || 5).fill('<i class="fas fa-star"></i>').join('')}
             </div>
-            <span style="font-size: 0.72rem; font-weight: 700; color: var(--text-secondary);">${r.rating} Out of 5</span>
+            <span style="font-size: 0.72rem; font-weight: 700; color: var(--text-secondary);">${Number(r.rating) || 5} Out of 5</span>
           </td>
           <td>
             <div style="font-size: 0.82rem; color: var(--text-pure); line-height: 1.45;">
@@ -3088,10 +3046,10 @@ function renderReviewsView() {
             </div>
           </td>
           <td>
-            ${r.orderId ? `<span class="order-id-badge" onclick="viewCustomerOrders('${escapeHtml(r.customerName)}')" style="cursor: pointer;">#${escapeHtml(r.orderId)}</span>` : '<span style="color: var(--text-muted); font-size: 0.76rem;">General Store</span>'}
+            ${r.orderId ? `<span class="order-id-badge" onclick="viewCustomerOrders('${escapeJsAttr(r.customerName)}')" style="cursor: pointer;">#${escapeHtml(r.orderId)}</span>` : '<span style="color: var(--text-muted); font-size: 0.76rem;">General Store</span>'}
           </td>
           <td style="text-align: right;">
-            <button class="btn-admin btn-admin-subtle" style="padding: 6px 10px; color: #ef4444;" onclick="deleteAdminReview('${escapeHtml(r.id)}')" title="Delete Review">
+            <button class="btn-admin btn-admin-subtle" style="padding: 6px 10px; color: #ef4444;" onclick="deleteAdminReview('${escapeJsAttr(r.id)}')" title="Delete Review">
               <i class="fas fa-trash"></i>
             </button>
           </td>
@@ -3110,7 +3068,7 @@ function renderReviewsView() {
         <div class="mobile-order-card">
           <div class="m-order-header">
             <div>
-              <strong style="color: var(--text-pure); font-size: 0.9rem;">${escapeHtml(r.customerName || 'Rider')}</strong>
+              <strong style="color: var(--text-pure); font-size: 0.9rem;">${escapeHtml(r.customerName || 'Customer')}</strong>
               <span style="font-size: 0.72rem; color: var(--text-muted); margin-left: 6px;">${escapeHtml(r.date || 'Recent')}</span>
             </div>
             <div style="color: #f59e0b; font-size: 0.8rem;">
@@ -3121,8 +3079,8 @@ function renderReviewsView() {
             ${escapeHtml(r.comment || '')}
           </p>
           <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--border-subtle); padding-top: 6px;">
-            <span style="font-size: 0.72rem; color: var(--text-muted);">${r.orderId ? 'Order #' + r.orderId : 'Store Review'}</span>
-            <button class="btn-admin btn-admin-subtle" style="padding: 4px 8px; color: #ef4444; font-size: 0.75rem;" onclick="deleteAdminReview('${escapeHtml(r.id)}')">
+            <span style="font-size: 0.72rem; color: var(--text-muted);">${r.orderId ? 'Order #' + escapeHtml(r.orderId) : 'Store Review'}</span>
+            <button class="btn-admin btn-admin-subtle" style="padding: 4px 8px; color: #ef4444; font-size: 0.75rem;" onclick="deleteAdminReview('${escapeJsAttr(r.id)}')">
               <i class="fas fa-trash"></i> Delete
             </button>
           </div>
@@ -3142,31 +3100,31 @@ function filterReviewsByRating(rating, btn) {
 function deleteAdminReview(reviewId) {
   if (!confirm('Are you sure you want to delete this customer review?')) return;
   const reviews = getAdminReviews().filter(r => String(r.id) !== String(reviewId));
-  localStorage.setItem('revmoto_reviews', JSON.stringify(reviews));
+  localStorage.setItem(STORAGE_KEYS.reviews, JSON.stringify(reviews));
   showToast('Customer review deleted.', 'info');
   renderReviewsView();
 }
 
 function simulateTestReview() {
-  const riders = ['Haris Rauf', 'Shaheen Afridi', 'Naseem Shah', 'Fakhar Zaman', 'Babar Azam'];
+  const customers = ['Saad Rafique', 'Omer Farooq', 'Zainab Tariq', 'Waleed Malik', 'Hamza Qureshi'];
   const comments = [
-    'Amazing armor fit! Saved my elbow during a track slide. Incredibly durable Kevlar lining.',
-    'Fast delivery to Lahore in 2 days. The carbon knuckle gloves look and feel high end.',
-    'Rain suit kept me completely warm on the northern bypass ride. Worth every rupee.',
-    'Super breathable summer riding jacket. Great airflow and solid back protector.'
+    'Stunning walnut sofa craftsmanship! Fits our living room aesthetics perfectly.',
+    'Fast white-glove delivery to Islamabad in 4 days. The Sheesham dining table is rock solid.',
+    'Oakwood media console finish is spotless. Worth every rupee.',
+    'Super comfortable tufted king bed with zero creaks and immaculate upholstery.'
   ];
-  const name = riders[Math.floor(Math.random() * riders.length)];
+  const name = customers[Math.floor(Math.random() * customers.length)];
   const comment = comments[Math.floor(Math.random() * comments.length)];
   const reviews = getAdminReviews();
   reviews.unshift({
     id: 'rev-' + Date.now(),
-    orderId: 'RM-' + Math.floor(85000 + Math.random() * 1000),
+    orderId: 'HPF-' + Math.floor(85000 + Math.random() * 1000),
     customerName: name,
     rating: 5,
     comment: comment,
     date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ', ' + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
   });
-  localStorage.setItem('revmoto_reviews', JSON.stringify(reviews));
+  localStorage.setItem(STORAGE_KEYS.reviews, JSON.stringify(reviews));
   showToast(`Added test review from ${name}`, 'love');
   renderReviewsView();
 }
@@ -3176,31 +3134,31 @@ function simulateTestReview() {
 // ═══════════════════════════════════════════════════════════════
 function loadStoreSettings() {
   try {
-    const raw = localStorage.getItem('revmoto_store_settings');
+    const raw = getStorageWithFallback(STORAGE_KEYS.storeSettings, 'revmoto_store_settings');
     const settings = raw ? JSON.parse(raw) : {};
 
     const feeEl = document.getElementById('settingDeliveryFee');
-    if (feeEl) feeEl.value = (settings.deliveryFee !== undefined) ? settings.deliveryFee : 350;
+    if (feeEl) feeEl.value = (settings.deliveryFee !== undefined) ? settings.deliveryFee : 2500;
 
     const freeThreshEl = document.getElementById('settingFreeDeliveryThreshold');
     if (freeThreshEl) freeThreshEl.value = settings.freeDeliveryThreshold || 0;
 
     const timelineEl = document.getElementById('settingDeliveryTimeline');
-    if (timelineEl) timelineEl.value = settings.deliveryLabel || 'Standard Tracked Delivery (3–5 Days)';
+    if (timelineEl) timelineEl.value = settings.deliveryLabel || 'White-Glove Furniture Delivery (5–7 Days)';
 
     const phoneEl = document.getElementById('settingPhone');
-    if (phoneEl) phoneEl.value = settings.phone || '0337-4249450';
+    if (phoneEl) phoneEl.value = settings.phone || '0312-6641104';
 
     const waEl = document.getElementById('settingWhatsApp');
-    if (waEl) waEl.value = settings.whatsapp || '923374249450';
+    if (waEl) waEl.value = settings.whatsapp || '923126641104';
 
     const emailEl = document.getElementById('settingEmail');
-    if (emailEl) emailEl.value = settings.email || 'revmoto.pk@gmail.com';
+    if (emailEl) emailEl.value = settings.email || 'info@hussnainpremiumfurniture.store';
 
     const addrEl = document.getElementById('settingAddress');
-    if (addrEl) addrEl.value = settings.address || 'Sialkot Manufacturing District, Punjab, Pakistan';
+    if (addrEl) addrEl.value = settings.address || 'Wah Cantt, Punjab, Pakistan';
 
-    const isClosed = settings.isStoreClosed === true || localStorage.getItem('revmoto_store_closed') === 'true';
+    const isClosed = settings.isStoreClosed === true || getStorageWithFallback(STORAGE_KEYS.storeClosed, 'revmoto_store_closed') === 'true';
     const openRadio = document.getElementById('storeStatusOpen');
     const closedRadio = document.getElementById('storeStatusClosed');
     if (openRadio && closedRadio) {
@@ -3215,7 +3173,7 @@ function loadStoreSettings() {
 
     const noticeEl = document.getElementById('settingClosedNotice');
     if (noticeEl) {
-      noticeEl.value = settings.closedNotice || localStorage.getItem('revmoto_closed_notice') || 'We are currently pausing new orders for inventory restocking. Resuming shortly!';
+      noticeEl.value = settings.closedNotice || getStorageWithFallback(STORAGE_KEYS.closedNotice, 'revmoto_closed_notice') || 'We are currently pausing new orders for showroom restocking. Resuming shortly!';
     }
   } catch (e) {
     console.error('Error loading store settings:', e);
@@ -3223,21 +3181,21 @@ function loadStoreSettings() {
 }
 
 function saveStoreSettings() {
-  const deliveryFee = Number(document.getElementById('settingDeliveryFee')?.value || 350);
+  const deliveryFee = Number(document.getElementById('settingDeliveryFee')?.value ?? 2500);
   const freeThreshold = Number(document.getElementById('settingFreeDeliveryThreshold')?.value || 0);
-  const deliveryLabel = document.getElementById('settingDeliveryTimeline')?.value || 'Standard Tracked Delivery (3–5 Days)';
+  const deliveryLabel = document.getElementById('settingDeliveryTimeline')?.value || 'White-Glove Furniture Delivery (5–7 Days)';
   let existingSettings = {};
   try {
-    const raw = localStorage.getItem('revmoto_store_settings');
+    const raw = getStorageWithFallback(STORAGE_KEYS.storeSettings, 'revmoto_store_settings');
     if (raw) existingSettings = JSON.parse(raw);
   } catch (e) {}
 
-  const phone = document.getElementById('settingPhone')?.value || existingSettings.phone || '0337-4249450';
-  const whatsapp = document.getElementById('settingWhatsApp')?.value || existingSettings.whatsapp || '923374249450';
-  const email = document.getElementById('settingEmail')?.value || existingSettings.email || 'revmoto.pk@gmail.com';
-  const address = document.getElementById('settingAddress')?.value || existingSettings.address || 'Sialkot Manufacturing District, Punjab, Pakistan';
+  const phone = document.getElementById('settingPhone')?.value || existingSettings.phone || '0312-6641104';
+  const whatsapp = document.getElementById('settingWhatsApp')?.value || existingSettings.whatsapp || '923126641104';
+  const email = document.getElementById('settingEmail')?.value || existingSettings.email || 'info@hussnainpremiumfurniture.store';
+  const address = document.getElementById('settingAddress')?.value || existingSettings.address || 'Wah Cantt, Punjab, Pakistan';
   const isStoreClosed = document.getElementById('storeStatusClosed')?.checked === true;
-  const closedNotice = document.getElementById('settingClosedNotice')?.value || 'We are currently pausing new orders for inventory restocking. Resuming shortly!';
+  const closedNotice = document.getElementById('settingClosedNotice')?.value || 'We are currently pausing new orders for showroom restocking. Resuming shortly!';
 
   const settingsObj = {
     deliveryFee,
@@ -3252,9 +3210,9 @@ function saveStoreSettings() {
     updatedAt: new Date().toISOString()
   };
 
-  localStorage.setItem('revmoto_store_settings', JSON.stringify(settingsObj));
-  localStorage.setItem('revmoto_store_closed', isStoreClosed ? 'true' : 'false');
-  localStorage.setItem('revmoto_closed_notice', closedNotice);
+  localStorage.setItem(STORAGE_KEYS.storeSettings, JSON.stringify(settingsObj));
+  localStorage.setItem(STORAGE_KEYS.storeClosed, isStoreClosed ? 'true' : 'false');
+  localStorage.setItem(STORAGE_KEYS.closedNotice, closedNotice);
 
   if (isStoreClosed) {
     showToast('Store status set to CLOSED: Checkout will reject new orders.', 'warning');
@@ -3526,7 +3484,7 @@ function aggregateItemSales(scopedOrders) {
   scopedOrders.forEach(o => {
     const items = o.items || [];
     items.forEach(it => {
-      const name = (it.name || 'Motorcycle Gear').trim();
+      const name = (it.name || 'Furniture Piece').trim();
       const qty = Number(it.qty) || 1;
       const price = Number(it.price) || 0;
       const size = it.size || 'Standard';
@@ -3541,16 +3499,18 @@ function aggregateItemSales(scopedOrders) {
 
         let img = catalogProd ? catalogProd.img : '';
         if (!img) {
-          if (lowerName.includes('jacket')) img = 'assets/images/jacket_cyber.jpg';
-          else if (lowerName.includes('glove')) img = 'assets/images/gloves_carbon.jpg';
-          else if (lowerName.includes('pant')) img = 'assets/images/jacket.jpeg';
-          else if (lowerName.includes('bag') || lowerName.includes('pack')) img = 'assets/images/tankbag.jpeg';
-          else if (lowerName.includes('mask') || lowerName.includes('balaclava')) img = 'assets/images/halfmask.jpeg';
-          else if (lowerName.includes('tee') || lowerName.includes('shirt')) img = 'assets/images/tshirt.jpeg';
-          else img = 'assets/images/jacket_cyber.jpg';
+          if (lowerName.includes('sofa') || lowerName.includes('couch')) img = 'assets/images/prod-sofa-walnut.png';
+          else if (lowerName.includes('dining')) img = 'assets/images/prod-dining-sheesham.png';
+          else if (lowerName.includes('table')) img = 'assets/images/prod-table-marble.png';
+          else if (lowerName.includes('stool')) img = 'assets/images/prod-stool-teak.png';
+          else if (lowerName.includes('chair') || lowerName.includes('lounge')) img = 'assets/images/prod-chair-cane.png';
+          else if (lowerName.includes('bed')) img = 'assets/images/prod-bed-chiniot.png';
+          else if (lowerName.includes('lamp') || lowerName.includes('light')) img = 'assets/images/prod-lamp-brass.png';
+          else if (lowerName.includes('sideboard') || lowerName.includes('credenza')) img = 'assets/images/prod-sideboard-oak.png';
+          else img = 'assets/images/prod-sofa-walnut.png';
         }
 
-        const category = catalogProd ? catalogProd.categoryLabel || catalogProd.category : 'Motorcycle Gear';
+        const category = catalogProd ? catalogProd.categoryLabel || catalogProd.category : 'Solid Wood Furniture';
 
         map[name] = {
           name,
@@ -3625,7 +3585,7 @@ function renderSalesView() {
   const tbody = document.getElementById('salesTableBody');
   if (tbody) {
     if (list.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 36px; color: var(--text-muted);">No gear sales recorded in this period.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 36px; color: var(--text-muted);">No furniture sales recorded in this period.</td></tr>`;
     } else {
       tbody.innerHTML = list.map((item, idx) => {
         const sharePct = totalRevenue > 0 ? Math.round((item.totalRevenue / totalRevenue) * 100) : 0;
@@ -3702,7 +3662,7 @@ function renderSalesView() {
               <span style="font-size: 0.72rem; color: var(--text-muted); display: block;">Item Revenue:</span>
               <strong style="color: var(--accent-blue); font-size: 0.95rem;">${formatPKR(item.totalRevenue)}</strong>
             </div>
-            <span style="font-size: 0.74rem; color: var(--text-muted);">${item.category}</span>
+            <span style="font-size: 0.74rem; color: var(--text-muted);">${escapeHtml(item.category)}</span>
           </div>
         </div>
       `).join('');
@@ -3725,28 +3685,28 @@ function handleSalesSortChange() {
 // CATEGORY MANAGEMENT DATA LAYER & ACTIONS
 // ═══════════════════════════════════════════════════════════════
 const DEFAULT_CATEGORIES = [
-  { id: 'jackets', label: 'Riding Jackets', shortName: 'Jackets' },
-  { id: 'gloves', label: 'Motorcycle Gloves', shortName: 'Gloves' },
-  { id: 'packs', label: 'Bags & Packs', shortName: 'Bags' },
-  { id: 'masks', label: 'Face Masks & Balaclavas', shortName: 'Masks' },
-  { id: 'apparel', label: 'Apparel & Accessories', shortName: 'Apparel' }
+  { id: 'sofas', label: 'Sofas & Lounges', shortName: 'Sofas' },
+  { id: 'dining', label: 'Dining Sets', shortName: 'Dining' },
+  { id: 'beds', label: 'Bedroom Suites', shortName: 'Beds' },
+  { id: 'tables', label: 'Coffee & Side Tables', shortName: 'Tables' },
+  { id: 'storage', label: 'Consoles & Storage', shortName: 'Storage' }
 ];
 
 function getAdminCategories() {
   try {
-    const raw = localStorage.getItem('revmoto_catalog_categories');
+    const raw = getStorageWithFallback(STORAGE_KEYS.categories, 'revmoto_catalog_categories');
     if (raw) {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed) && parsed.length > 0) return parsed;
     }
   } catch (e) {}
 
-  localStorage.setItem('revmoto_catalog_categories', JSON.stringify(DEFAULT_CATEGORIES));
+  localStorage.setItem(STORAGE_KEYS.categories, JSON.stringify(DEFAULT_CATEGORIES));
   return DEFAULT_CATEGORIES;
 }
 
 function saveAdminCategories(cats) {
-  localStorage.setItem('revmoto_catalog_categories', JSON.stringify(cats));
+  localStorage.setItem(STORAGE_KEYS.categories, JSON.stringify(cats));
   renderCategoryPills();
   populateProductCategorySelect();
   renderProductsView();
@@ -3762,7 +3722,7 @@ function renderCategoryPills() {
   let html = `<button class="filter-tab ${isAll ? 'active' : ''}" onclick="filterProductsByCategory('all', this)">All</button>`;
   cats.forEach(c => {
     const isActive = activeProductCategoryFilter === c.id;
-    html += `<button class="filter-tab ${isActive ? 'active' : ''}" onclick="filterProductsByCategory('${escapeHtml(c.id)}', this)">${escapeHtml(c.shortName || c.label)}</button>`;
+    html += `<button class="filter-tab ${isActive ? 'active' : ''}" onclick="filterProductsByCategory('${escapeJsAttr(c.id)}', this)">${escapeHtml(c.shortName || c.label)}</button>`;
   });
 
   container.innerHTML = html;
@@ -3882,10 +3842,10 @@ function renderCategoryManagerList() {
           </div>
         </div>
         <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
-          <button type="button" class="btn-table-edit" style="padding: 4px 8px; font-size: 0.72rem;" onclick="editCategoryName('${escapeHtml(c.id)}')" title="Rename Category">
+          <button type="button" class="btn-table-edit" style="padding: 4px 8px; font-size: 0.72rem;" onclick="editCategoryName('${escapeJsAttr(c.id)}')" title="Rename Category">
             <i class="fas fa-pen"></i> Edit
           </button>
-          <button type="button" class="btn-table-delete" style="padding: 4px 8px; font-size: 0.72rem;" onclick="deleteCategory('${escapeHtml(c.id)}')" title="Delete Category">
+          <button type="button" class="btn-table-delete" style="padding: 4px 8px; font-size: 0.72rem;" onclick="deleteCategory('${escapeJsAttr(c.id)}')" title="Delete Category">
             <i class="fas fa-trash"></i>
           </button>
         </div>
@@ -3967,145 +3927,120 @@ Deleting will move them to "${fallbackCat.label}". Are you sure?`;
 // ═══════════════════════════════════════════════════════════════
 const DEFAULT_CATALOG_PRODUCTS = [
   {
-    id: 'rm-cyber-jacket-01',
-    name: 'Armored Mesh Riding Jacket',
-    category: 'jackets',
-    categoryLabel: 'Riding Jackets',
-    price: 14500,
-    oldPrice: 18000,
+    id: 'hpf-miro-sofa-01',
+    name: 'Miro 3-Seater Walnut Sofa',
+    category: 'sofas',
+    categoryLabel: 'Sofas & Lounges',
+    price: 145000,
+    oldPrice: 172000,
     rating: 5.0,
     reviews: 48,
     inStock: true,
     isVariable: true,
-    sizes: 'M (38-40"), L (41-43"), XL (44-46"), XXL (47-49")',
+    sizes: '2-Seater, 3-Seater, L-Shape Corner',
     variants: [
-      { size: 'M (38-40")', price: 14500, oldPrice: 18000 },
-      { size: 'L (41-43")', price: 15200, oldPrice: 18800 },
-      { size: 'XL (44-46")', price: 15800, oldPrice: 19500 },
-      { size: 'XXL (47-49")', price: 16500, oldPrice: 20500 },
+      { size: '2-Seater', price: 118000, oldPrice: 140000 },
+      { size: '3-Seater', price: 145000, oldPrice: 172000 },
+      { size: 'L-Shape Corner', price: 215000, oldPrice: 248000 }
     ],
-    img: 'assets/images/jacket_cyber.jpg',
-    tagline: 'Molded Carbon Armor Plates · High-Flow Airflow Mesh · 360° Reflective',
-    desc: 'The pinnacle of motorcycle street armor. Features genuine vacuum-infused carbon fiber shoulder impact shields, ultra-durable 1000D ballistic mesh chassis for maximum hot-climate airflow.'
+    img: 'assets/images/logo.png',
+    tagline: 'Kiln-Dried Solid Walnut · Bouclé Upholstery · Handcrafted Finish',
+    desc: 'Architectural low-profile sofa handcrafted in kiln-dried walnut with high-resilience foam and stain-resistant bouclé upholstery.'
   },
   {
-    id: 'rm-carbon-gloves-01',
-    name: 'Carbon Fiber Riding Gloves',
-    category: 'gloves',
-    categoryLabel: 'Motorcycle Gloves',
-    price: 5200,
-    oldPrice: 6500,
+    id: 'hpf-chiniot-dining-01',
+    name: 'Chiniot Sheesham Dining Set',
+    category: 'dining',
+    categoryLabel: 'Dining Sets',
+    price: 185000,
+    oldPrice: 215000,
     rating: 4.9,
-    reviews: 64,
+    reviews: 34,
     inStock: true,
     isVariable: true,
-    sizes: 'M (Palm 8.0-8.5"), L (Palm 8.5-9.0"), XL (Palm 9.0-9.5")',
+    sizes: '4-Seater, 6-Seater, 8-Seater',
     variants: [
-      { size: 'M (Palm 8.0-8.5")', price: 5200, oldPrice: 6500 },
-      { size: 'L (Palm 8.5-9.0")', price: 5500, oldPrice: 6900 },
-      { size: 'XL (Palm 9.0-9.5")', price: 5900, oldPrice: 7400 },
+      { size: '4-Seater', price: 142000, oldPrice: 165000 },
+      { size: '6-Seater', price: 185000, oldPrice: 215000 },
+      { size: '8-Seater', price: 235000, oldPrice: 270000 }
     ],
-    img: 'assets/images/gloves_carbon.jpg',
-    tagline: 'Carbon Knuckle Shield · Palm Slider · Touchscreen Controls',
-    desc: 'Crafted for instant throttle sensitivity and high-level protection. Molded carbon-fiber knuckles with shock-absorbing silicone gel underlay deflect impacts.'
+    img: 'assets/images/logo.png',
+    tagline: 'Seasoned Chiniot Sheesham · Brass Inlay · Velvet Dining Chairs',
+    desc: 'Heirloom-grade solid Sheesham wood dining table paired with ergonomic upholstered chairs finished in matte natural lacquer.'
   },
   {
-    id: 'rm-nomad-tankbag-01',
-    name: 'Magnetic Tank Bag (Modular)',
-    category: 'packs',
-    categoryLabel: 'Bags & Packs',
-    price: 8200,
-    oldPrice: 9900,
-    rating: 4.8,
-    reviews: 31,
-    inStock: true,
-    isVariable: true,
-    sizes: '14L Streamline Urban, 18L Expandable Modular, 24L Long-Haul Touring',
-    variants: [
-      { size: '14L Streamline Urban', price: 8200, oldPrice: 9900 },
-      { size: '18L Expandable Modular', price: 8900, oldPrice: 10500 },
-      { size: '24L Long-Haul Touring', price: 9800, oldPrice: 11900 },
-    ],
-    img: 'assets/images/tankbag.jpeg',
-    tagline: 'High-Strength Rare-Earth Magnets · Waterproof Cockpit Shell',
-    desc: 'Four multi-directional high-flux rare-earth neodymium magnetic flaps clamp securely onto any steel fuel tank.'
-  },
-  {
-    id: 'rm-touring-pants-01',
-    name: 'Waterproof Touring Pants',
-    category: 'jackets',
-    categoryLabel: 'Riding Pants',
-    price: 11500,
-    oldPrice: 14000,
+    id: 'hpf-royal-bed-01',
+    name: 'Royal Tufted King Bed',
+    category: 'beds',
+    categoryLabel: 'Bedroom Suites',
+    price: 165000,
+    oldPrice: 195000,
     rating: 4.9,
     reviews: 52,
     inStock: true,
-    isVariable: false,
-    sizes: '30, 32, 34, 36, 38',
-    variants: [],
-    img: 'assets/images/jacket.jpeg',
-    tagline: 'HydraShield 10K Membrane · Adjustable CE Armor Pockets',
-    desc: 'Engineered for cross-country highway endurance in torrential weather with reinforced knee abrasion pads.'
+    isVariable: true,
+    sizes: 'Queen, King',
+    variants: [
+      { size: 'Queen', price: 145000, oldPrice: 170000 },
+      { size: 'King', price: 165000, oldPrice: 195000 }
+    ],
+    img: 'assets/images/logo.png',
+    tagline: 'Channel-Tufted Headboard · Solid Hardwood Frame · Hydraulic Storage Option',
+    desc: 'Statement master bedroom frame featuring plush velvet channel tufting, reinforced slat support, and precision mortise joinery.'
   },
   {
-    id: 'rm-balaclava-01',
-    name: 'Thermal Windproof Balaclava',
-    category: 'masks',
-    categoryLabel: 'Face Masks',
-    price: 1850,
-    oldPrice: 2400,
+    id: 'hpf-carrara-table-01',
+    name: 'Carrara Marble Coffee Table',
+    category: 'tables',
+    categoryLabel: 'Coffee & Side Tables',
+    price: 48000,
+    oldPrice: 58000,
     rating: 4.8,
     reviews: 29,
     inStock: true,
-    isVariable: true,
-    sizes: 'Standard (Single PM0.1 Filter), Twin-Pack (3x Carbon Filters), Winter Pro (Thermal + 5x Filters)',
-    variants: [
-      { size: 'Standard (Single PM0.1 Filter)', price: 1850, oldPrice: 2400 },
-      { size: 'Twin-Pack (3x Carbon Filters)', price: 2600, oldPrice: 3200 },
-      { size: 'Winter Pro (Thermal + 5x Filters)', price: 3400, oldPrice: 4200 },
-    ],
-    img: 'assets/images/halfmask.jpeg',
-    tagline: 'Laser Micro-Vents · Ergonomic Thermal Throat Gaiter',
-    desc: 'Stops biting highway crosswinds while channeling exhalation away from helmet visors to eliminate fogging.'
+    isVariable: false,
+    sizes: 'Standard (48" x 26")',
+    variants: [],
+    img: 'assets/images/logo.png',
+    tagline: 'Honed Natural Marble Top · Brushed Brass Plinth',
+    desc: 'Minimalist centerpiece coffee table with sealed natural marble slab and hand-brushed steel base.'
   },
   {
-    id: 'rm-street-gloves-02',
-    name: 'Titanium Palm Short Gloves',
-    category: 'gloves',
-    categoryLabel: 'Motorcycle Gloves',
-    price: 4200,
-    oldPrice: 5500,
+    id: 'hpf-oak-console-01',
+    name: 'Oakwood Media Console',
+    category: 'storage',
+    categoryLabel: 'Consoles & Storage',
+    price: 72000,
+    oldPrice: 86000,
+    rating: 4.9,
+    reviews: 41,
+    inStock: true,
+    isVariable: true,
+    sizes: '60-Inch, 72-Inch',
+    variants: [
+      { size: '60-Inch', price: 64000, oldPrice: 76000 },
+      { size: '72-Inch', price: 72000, oldPrice: 86000 }
+    ],
+    img: 'assets/images/logo.png',
+    tagline: 'Fluted Oak Doors · Soft-Close Hinges · Concealed Cable Routing',
+    desc: 'Clean-lined media sideboard crafted from white oak veneer over solid hardwood with soft-close fluted cabinetry.'
+  },
+  {
+    id: 'hpf-velvet-chair-01',
+    name: 'Velvet Accent Lounge Chair',
+    category: 'sofas',
+    categoryLabel: 'Sofas & Lounges',
+    price: 38000,
+    oldPrice: 45000,
     rating: 4.9,
     reviews: 36,
     inStock: true,
     isVariable: false,
-    sizes: 'M, L, XL',
+    sizes: 'Standard',
     variants: [],
-    img: 'assets/images/glove.jpeg',
-    tagline: 'Titanium Slider Pucks · Perforated Airflow Leather',
-    desc: 'Short aggressive urban cuff for everyday warm weather city riding.'
-  },
-  {
-    id: 'rm-performance-tee-01',
-    name: 'Rev Moto Performance Rider Tee',
-    category: 'apparel',
-    categoryLabel: 'Apparel',
-    price: 3200,
-    oldPrice: 3900,
-    rating: 4.9,
-    reviews: 42,
-    inStock: true,
-    isVariable: true,
-    sizes: 'S (Drop Shoulder), M (Drop Shoulder), L (Drop Shoulder), XL (Drop Shoulder)',
-    variants: [
-      { size: 'S (Drop Shoulder)', price: 3200, oldPrice: 3900 },
-      { size: 'M (Drop Shoulder)', price: 3200, oldPrice: 3900 },
-      { size: 'L (Drop Shoulder)', price: 3450, oldPrice: 4200 },
-      { size: 'XL (Drop Shoulder)', price: 3650, oldPrice: 4400 },
-    ],
-    img: 'assets/images/tshirt.jpeg',
-    tagline: 'Moisture-Wicking Technical Poly · Antimicrobial Silver Fibers',
-    desc: 'High-breathability base layer designed to be worn comfortably underneath armored jackets.'
+    img: 'assets/images/logo.png',
+    tagline: 'Curved Backrest · Solid Ash Legs · High-Density Foam',
+    desc: 'Sculptural accent armchair upholstered in performance velvet for living rooms, studies, and reading corners.'
   }
 ];
 
@@ -4114,11 +4049,10 @@ let productSearchQuery = '';
 
 function getAdminProducts() {
   try {
-    const raw = localStorage.getItem('revmoto_custom_products');
+    const raw = getStorageWithFallback(STORAGE_KEYS.customProducts, 'revmoto_custom_products');
     if (raw) {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed) && parsed.length > 0) {
-        // Migration / enrichment: ensure default catalog products inherit variants if previously missing
         return parsed.map(p => {
           const defaultMatch = DEFAULT_CATALOG_PRODUCTS.find(d => d.id === p.id);
           return {
@@ -4134,13 +4068,13 @@ function getAdminProducts() {
     }
   } catch (e) {}
 
-  localStorage.setItem('revmoto_custom_products', JSON.stringify(DEFAULT_CATALOG_PRODUCTS));
+  localStorage.setItem(STORAGE_KEYS.customProducts, JSON.stringify(DEFAULT_CATALOG_PRODUCTS));
   return DEFAULT_CATALOG_PRODUCTS;
 }
 
 function saveAdminProducts(products) {
-  localStorage.setItem('revmoto_custom_products', JSON.stringify(products));
-  window.dispatchEvent(new CustomEvent('revmoto_products_updated', { detail: products }));
+  localStorage.setItem(STORAGE_KEYS.customProducts, JSON.stringify(products));
+  window.dispatchEvent(new CustomEvent('hpf_products_updated', { detail: products }));
 }
 
 function renderProductsView() {
@@ -4219,17 +4153,17 @@ function renderProductsView() {
               </span>
             </td>
             <td>
-              <button type="button" class="stock-pill-btn ${inStock ? 'in-stock' : 'out-of-stock'}" onclick="toggleProductStock('${escapeHtml(p.id)}')" title="Click to toggle stock status">
+              <button type="button" class="stock-pill-btn ${inStock ? 'in-stock' : 'out-of-stock'}" onclick="toggleProductStock('${escapeJsAttr(p.id)}')" title="Click to toggle stock status">
                 <i class="fas ${inStock ? 'fa-check-circle' : 'fa-times-circle'}"></i>
                 <span>${stockLabel}</span>
               </button>
             </td>
             <td style="text-align: right;">
               <div style="display: flex; gap: 6px; justify-content: flex-end;">
-                <button class="btn-table-edit" onclick="openProductModal('${escapeHtml(p.id)}')" title="Edit Product">
+                <button class="btn-table-edit" onclick="openProductModal('${escapeJsAttr(p.id)}')" title="Edit Product">
                   <i class="fas fa-edit"></i> Edit
                 </button>
-                <button class="btn-table-delete" onclick="deleteProduct('${escapeHtml(p.id)}')" title="Delete Product">
+                <button class="btn-table-delete" onclick="deleteProduct('${escapeJsAttr(p.id)}')" title="Delete Product">
                   <i class="fas fa-trash"></i>
                 </button>
               </div>
@@ -4266,15 +4200,15 @@ function renderProductsView() {
               </div>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px; border-top: 1px dashed var(--border-subtle); padding-top: 8px;">
-              <button type="button" class="stock-pill-btn ${inStock ? 'in-stock' : 'out-of-stock'}" onclick="toggleProductStock('${escapeHtml(p.id)}')">
+              <button type="button" class="stock-pill-btn ${inStock ? 'in-stock' : 'out-of-stock'}" onclick="toggleProductStock('${escapeJsAttr(p.id)}')">
                 <i class="fas ${inStock ? 'fa-check-circle' : 'fa-times-circle'}"></i>
                 <span>${inStock ? 'In Stock' : 'Out of Stock'}</span>
               </button>
               <div style="display: flex; gap: 6px;">
-                <button class="btn-admin btn-admin-subtle" style="padding: 5px 10px; font-size: 0.75rem;" onclick="openProductModal('${escapeHtml(p.id)}')">
+                <button class="btn-admin btn-admin-subtle" style="padding: 5px 10px; font-size: 0.75rem;" onclick="openProductModal('${escapeJsAttr(p.id)}')">
                   <i class="fas fa-edit"></i> Edit
                 </button>
-                <button class="btn-admin btn-admin-subtle" style="padding: 5px 10px; font-size: 0.75rem; color: #ef4444;" onclick="deleteProduct('${escapeHtml(p.id)}')">
+                <button class="btn-admin btn-admin-subtle" style="padding: 5px 10px; font-size: 0.75rem; color: #ef4444;" onclick="deleteProduct('${escapeJsAttr(p.id)}')">
                   <i class="fas fa-trash"></i>
                 </button>
               </div>
@@ -4513,6 +4447,133 @@ function loadVariantPreset(type) {
   renderVariantRows(presets);
 }
 
+// ── SIMPLE UPLOAD PRODUCT VIEW ──────────────────────────────────────
+let uploadedProductImages = [];
+
+function compressImageToDataUrl(file, maxDim = 1000) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', 0.85));
+      };
+      img.onerror = () => resolve(ev.target.result);
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handleSimpleImageUpload(e) {
+  const files = Array.from(e.target?.files || []);
+  if (!files.length) return;
+  for (const f of files) {
+    if (!f.type.startsWith('image/')) continue;
+    const dataUrl = await compressImageToDataUrl(f);
+    uploadedProductImages.push(dataUrl);
+  }
+  renderUploadedImagePreviews();
+  e.target.value = '';
+}
+
+function removeUploadedImage(idx) {
+  uploadedProductImages.splice(idx, 1);
+  renderUploadedImagePreviews();
+}
+
+function renderUploadedImagePreviews() {
+  const box = document.getElementById('upProdImgPreviews');
+  if (!box) return;
+  if (!uploadedProductImages.length) {
+    box.innerHTML = '';
+    return;
+  }
+  box.innerHTML = uploadedProductImages.map((src, idx) => `
+    <div style="position: relative; width: 78px; height: 78px; border-radius: 8px; overflow: hidden; border: 1px solid #e2e8f0; background: #f6f6f6;">
+      <img src="${escapeHtml(src)}" alt="Preview ${idx + 1}" style="width: 100%; height: 100%; object-fit: cover;">
+      <button type="button" onclick="removeUploadedImage(${idx})" title="Remove image" style="position: absolute; top: 4px; right: 4px; width: 20px; height: 20px; border-radius: 50%; border: none; background: rgba(17,17,17,0.85); color: #ffffff; font-size: 0.65rem; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+  `).join('');
+}
+
+function resetSimpleUploadForm() {
+  const form = document.getElementById('simpleUploadForm');
+  if (form) form.reset();
+  uploadedProductImages = [];
+  renderUploadedImagePreviews();
+}
+
+function populateUploadCategorySelect() {
+  const sel = document.getElementById('upProdCategory');
+  if (!sel) return;
+  const cats = getAdminCategories();
+  sel.innerHTML = cats.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.label)}</option>`).join('');
+}
+
+function handleSimpleProductUpload(e) {
+  e.preventDefault();
+  const name = document.getElementById('upProdName')?.value.trim();
+  const category = document.getElementById('upProdCategory')?.value || 'sofas';
+  const size = document.getElementById('upProdSize')?.value.trim();
+  const price = Number(document.getElementById('upProdPrice')?.value || 0);
+  const desc = document.getElementById('upProdDesc')?.value.trim();
+
+  if (!uploadedProductImages.length) {
+    showToast('Please select at least 1 product image', 'warning');
+    return;
+  }
+  if (!name || !size || !price || price <= 0 || !desc) {
+    showToast('Please fill out name, size, price, and description', 'warning');
+    return;
+  }
+
+  const cats = getAdminCategories();
+  const matchedCat = cats.find(c => c.id === category);
+  const categoryLabel = matchedCat ? matchedCat.label : 'Furniture';
+
+  const catalog = getAdminProducts();
+  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'furniture-item';
+  const newProd = {
+    id: 'hpf-' + slug + '-' + Date.now().toString().slice(-4),
+    name,
+    slug,
+    category,
+    categoryLabel,
+    badge: '',
+    price,
+    oldPrice: null,
+    sizes: [size],
+    pricingMode: 'simple',
+    variants: [],
+    img: uploadedProductImages[0],
+    gallery: [...uploadedProductImages],
+    tagline: '',
+    desc,
+    inStock: true,
+    rating: 5.0,
+    reviewsCount: 0,
+    updatedAt: new Date().toISOString()
+  };
+
+  catalog.unshift(newProd);
+  saveAdminProducts(catalog);
+  renderProductsView();
+  resetSimpleUploadForm();
+  showToast(`"${name}" published to catalog!`, 'success');
+  switchAdminView('products');
+}
+
 // ── PRODUCT MODAL CONTROLLER ──
 function openProductModal(productId = null) {
   populateProductCategorySelect();
@@ -4574,13 +4635,13 @@ function openProductModal(productId = null) {
     if (badgeInput) badgeInput.value = 'New Arrival';
     if (priceInput) priceInput.value = '';
     if (oldPriceInput) oldPriceInput.value = '';
-    if (sizesInput) sizesInput.value = 'M, L, XL, XXL';
-    if (imgUrlInput) imgUrlInput.value = 'assets/images/jacket_cyber.jpg';
+    if (sizesInput) sizesInput.value = 'Natural Sheesham, Dark Walnut';
+    if (imgUrlInput) imgUrlInput.value = 'assets/images/prod-sofa-walnut.png';
     if (taglineInput) taglineInput.value = '';
     if (descInput) descInput.value = '';
 
     if (previewBox) {
-      previewBox.innerHTML = `<img src="assets/images/jacket_cyber.jpg" alt="Preview" style="width: 100%; height: 100%; object-fit: cover;">`;
+      previewBox.innerHTML = `<img src="assets/images/prod-sofa-walnut.png" alt="Preview" style="width: 100%; height: 100%; object-fit: cover;">`;
     }
 
     setProductPricingMode('simple');
@@ -4613,7 +4674,7 @@ function updateProductImagePreview(url) {
   const previewBox = document.getElementById('productModalImgPreview');
   if (!previewBox) return;
   if (url && url.trim()) {
-    previewBox.innerHTML = `<img src="${url.trim()}" alt="Preview" onerror="this.onerror=null; this.src='assets/images/jacket_cyber.jpg'" style="width: 100%; height: 100%; object-fit: cover;">`;
+    previewBox.innerHTML = `<img src="${escapeHtml(url.trim())}" alt="Preview" onerror="this.onerror=null; this.src='assets/images/prod-sofa-walnut.png'" style="width: 100%; height: 100%; object-fit: cover;">`;
   } else {
     previewBox.innerHTML = `<i class="fas fa-image" style="color: var(--text-muted); font-size: 1.5rem;"></i>`;
   }
@@ -4624,9 +4685,9 @@ function handleProductFormSubmit(e) {
 
   const id = document.getElementById('editingProductId')?.value;
   const name = document.getElementById('prodNameInput')?.value.trim();
-  const category = document.getElementById('prodCategorySelect')?.value || 'jackets';
+  const category = document.getElementById('prodCategorySelect')?.value || 'sofas';
     const mode = currentProductPricingMode;
-  const img = document.getElementById('prodImageUrlInput')?.value.trim() || 'assets/images/jacket_cyber.jpg';
+  const img = document.getElementById('prodImageUrlInput')?.value.trim() || 'assets/images/prod-sofa-walnut.png';
   const tagline = document.getElementById('prodTaglineInput')?.value.trim();
   const desc = document.getElementById('prodDescInput')?.value.trim();
 
@@ -4692,7 +4753,7 @@ function handleProductFormSubmit(e) {
     }
   } else {
     // Create new product
-    const newId = 'rm-custom-' + Date.now();
+    const newId = 'hpf-custom-' + Date.now();
     const newProd = {
       id: newId,
       name,
@@ -4709,8 +4770,8 @@ function handleProductFormSubmit(e) {
       variants,
       img,
       images: [img],
-      tagline: tagline || 'High-Performance Motorcycle Gear',
-      desc: desc || `${name} engineered for superior protection and rider comfort.`,
+      tagline: tagline || 'Handcrafted Solid Wood · Hussnain Premium Furniture',
+      desc: desc || `${name} crafted with kiln-dried hardwood and premium finishes.`,
       rating: 5.0,
       reviews: 24,
       featured: true
@@ -4733,334 +4794,165 @@ setInterval(() => {
 
 
 // ═══════════════════════════════════════════════════════════════
-// ADMIN 4-DIGIT PIN SECURITY & INACTIVITY AUTO-LOCK MODULE
+// ADMIN SINGLE-PASSWORD LOGIN GATE (SHA-256 + BRUTE-FORCE LOCKOUT)
 // ═══════════════════════════════════════════════════════════════
+const ADMIN_PASSWORD_SHA256 = '32b91818eecbf4c9700bcb75a49594c3285d2842170502db4a590d1e577fec26';
+const MAX_LOGIN_ATTEMPTS = 5;
+const LOCKOUT_DURATION_SECONDS = 30;
 
-const DEFAULT_PIN = '1234';
-const DEFAULT_TIMEOUT_MINUTES = 15;
-let enteredPin = '';
-let pinConfig = {
-  enabled: true,
-  pin: DEFAULT_PIN,
-  timeoutMinutes: DEFAULT_TIMEOUT_MINUTES
-};
-let isKeypadLocked = false;
-let lastActivityTimestamp = Date.now();
-let autoLockTimerInterval = null;
+let failedLoginAttempts = 0;
+let loginLockoutUntil = 0;
+let loginLockoutInterval = null;
 
-function getPinConfig() {
-  try {
-    const raw = localStorage.getItem('revmoto_pin_config');
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      return {
-        enabled: parsed.enabled !== false,
-        pin: (parsed.pin && /^\d{4}$/.test(parsed.pin)) ? String(parsed.pin) : DEFAULT_PIN,
-        timeoutMinutes: (parsed.timeoutMinutes !== undefined) ? Number(parsed.timeoutMinutes) : DEFAULT_TIMEOUT_MINUTES
-      };
-    }
-  } catch(e) {
-    console.warn('Failed to parse PIN config', e);
+async function sha256Hex(text) {
+  if (!window.crypto || !window.crypto.subtle) {
+    throw new Error('Web Crypto API is unavailable in this browser context.');
   }
-  return {
-    enabled: true,
-    pin: DEFAULT_PIN,
-    timeoutMinutes: DEFAULT_TIMEOUT_MINUTES
+  const encoded = new TextEncoder().encode(text);
+  const digest = await window.crypto.subtle.digest('SHA-256', encoded);
+  return Array.from(new Uint8Array(digest))
+    .map(b => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+function setLoginStatusMessage(text, type = '') {
+  const statusEl = document.getElementById('adminLoginStatusMsg');
+  if (!statusEl) return;
+  statusEl.className = 'admin-login-status' + (type ? ' ' + type : '');
+  statusEl.textContent = text;
+}
+
+function setLoginControlsDisabled(disabled) {
+  const input = document.getElementById('adminPasswordInput');
+  const btn = document.getElementById('adminLoginSubmitBtn');
+  if (input) input.disabled = disabled;
+  if (btn) btn.disabled = disabled;
+}
+
+function startLoginLockoutCountdown() {
+  if (loginLockoutInterval) clearInterval(loginLockoutInterval);
+  setLoginControlsDisabled(true);
+
+  const tick = () => {
+    const remainingSec = Math.ceil((loginLockoutUntil - Date.now()) / 1000);
+    if (remainingSec <= 0) {
+      clearInterval(loginLockoutInterval);
+      loginLockoutInterval = null;
+      loginLockoutUntil = 0;
+      failedLoginAttempts = 0;
+      setLoginControlsDisabled(false);
+      setLoginStatusMessage('');
+      const input = document.getElementById('adminPasswordInput');
+      if (input) input.focus();
+      return;
+    }
+    setLoginStatusMessage(`Too many failed attempts. Locked for ${remainingSec}s.`, 'error');
   };
-}
 
-function savePinConfig(cfg) {
-  pinConfig = cfg;
-  localStorage.setItem('revmoto_pin_config', JSON.stringify(cfg));
-  updatePinSettingsUI();
-}
-
-function updatePinSettingsUI() {
-  const chk = document.getElementById('settingPinEnabled');
-  if (chk) chk.checked = pinConfig.enabled;
-
-  const timeoutSelect = document.getElementById('settingAutoLockTimeout');
-  if (timeoutSelect) timeoutSelect.value = String(pinConfig.timeoutMinutes);
-
-  const badge = document.getElementById('pinLockStatusBadge');
-  if (badge) {
-    if (pinConfig.enabled) {
-      badge.style.background = '#ecfdf5';
-      badge.style.color = '#047857';
-      badge.style.borderColor = '#a7f3d0';
-      badge.innerHTML = '<i class="fas fa-lock"></i> PIN Lock Active';
-    } else {
-      badge.style.background = '#fef2f2';
-      badge.style.color = '#b91c1c';
-      badge.style.borderColor = '#fecaca';
-      badge.innerHTML = '<i class="fas fa-lock-open"></i> PIN Lock Disabled';
-    }
-  }
-
-  const quickLockBtn = document.getElementById('quickLockBtn');
-  if (quickLockBtn) {
-    quickLockBtn.style.display = pinConfig.enabled ? 'inline-flex' : 'none';
-  }
-}
-
-function renderPinDots() {
-  for (let i = 0; i < 4; i++) {
-    const dot = document.getElementById('pinDot' + i);
-    if (!dot) continue;
-    dot.className = 'pin-dot' + (i < enteredPin.length ? ' filled' : '');
-  }
+  tick();
+  loginLockoutInterval = setInterval(tick, 1000);
 }
 
 function lockAdminPanel(manual = false) {
-  if (!pinConfig.enabled) return;
+  sessionStorage.setItem(STORAGE_KEYS.sessionUnlocked, 'false');
 
-  isKeypadLocked = true;
-  sessionStorage.setItem('revmoto_admin_unlocked', 'false');
-  enteredPin = '';
-  renderPinDots();
-
-  const overlay = document.getElementById('adminPinLockOverlay');
+  const overlay = document.getElementById('adminLoginOverlay');
   if (overlay) {
     overlay.classList.remove('hidden');
     overlay.style.display = 'flex';
   }
 
-  const statusMsg = document.getElementById('pinStatusMsg');
-  if (statusMsg) {
-    statusMsg.className = 'pin-status-msg';
-    statusMsg.textContent = manual ? 'Panel locked manually' : 'Enter 4-digit security PIN';
+  const input = document.getElementById('adminPasswordInput');
+  if (input) {
+    input.value = '';
+    if (Date.now() >= loginLockoutUntil) {
+      input.disabled = false;
+      setTimeout(() => input.focus(), 50);
+    }
   }
 
-  const prompt = document.getElementById('pinPromptText');
-  if (prompt) prompt.textContent = 'Enter 4-Digit Security PIN';
-
-  if (manual) {
-    if (navigator.vibrate) navigator.vibrate(30);
+  if (Date.now() < loginLockoutUntil) {
+    startLoginLockoutCountdown();
+  } else {
+    setLoginControlsDisabled(false);
+    setLoginStatusMessage(manual ? 'Signed out. Enter password to continue.' : '');
   }
 }
 
 function unlockAdminPanel() {
-  isKeypadLocked = false;
-  sessionStorage.setItem('revmoto_admin_unlocked', 'true');
-  lastActivityTimestamp = Date.now();
-  enteredPin = '';
+  failedLoginAttempts = 0;
+  loginLockoutUntil = 0;
+  if (loginLockoutInterval) {
+    clearInterval(loginLockoutInterval);
+    loginLockoutInterval = null;
+  }
 
-  const dots = document.getElementById('pinDots');
-  if (dots) dots.classList.remove('shake');
+  sessionStorage.setItem(STORAGE_KEYS.sessionUnlocked, 'true');
 
-  const overlay = document.getElementById('adminPinLockOverlay');
+  const input = document.getElementById('adminPasswordInput');
+  if (input) input.value = '';
+  setLoginControlsDisabled(false);
+  setLoginStatusMessage('');
+
+  const overlay = document.getElementById('adminLoginOverlay');
   if (overlay) {
     overlay.classList.add('hidden');
     setTimeout(() => {
       overlay.style.display = 'none';
-      renderPinDots();
-    }, 280);
+    }, 240);
   }
 
-  if (navigator.vibrate) navigator.vibrate(35);
-  showToast('Admin panel unlocked', 'success');
+  showToast('Signed in to HUSSNAIN. Admin', 'success');
 }
 
-function pinKeypadPress(digit) {
-  if (!isKeypadLocked) return;
-  if (enteredPin.length >= 4) return;
+async function handleAdminLogin(event) {
+  if (event) event.preventDefault();
 
-  enteredPin += String(digit);
-  renderPinDots();
-
-  if (navigator.vibrate) navigator.vibrate(20);
-
-  if (enteredPin.length === 4) {
-    setTimeout(verifyEnteredPin, 120);
+  if (Date.now() < loginLockoutUntil) {
+    startLoginLockoutCountdown();
+    return;
   }
-}
 
-function pinKeypadBackspace() {
-  if (!isKeypadLocked) return;
-  if (enteredPin.length > 0) {
-    enteredPin = enteredPin.slice(0, -1);
-    renderPinDots();
-    if (navigator.vibrate) navigator.vibrate(15);
+  const input = document.getElementById('adminPasswordInput');
+  const password = input ? input.value : '';
+  if (!password) {
+    setLoginStatusMessage('Please enter your admin password.', 'error');
+    return;
   }
-}
 
-function pinKeypadClear() {
-  if (!isKeypadLocked) return;
-  enteredPin = '';
-  renderPinDots();
-  const statusMsg = document.getElementById('pinStatusMsg');
-  if (statusMsg) {
-    statusMsg.className = 'pin-status-msg';
-    statusMsg.textContent = '';
-  }
-}
-
-function verifyEnteredPin() {
-  const currentPin = pinConfig.pin || DEFAULT_PIN;
-  const statusMsg = document.getElementById('pinStatusMsg');
-  const dots = document.getElementById('pinDots');
-
-  if (enteredPin === currentPin) {
-    // SUCCESS
-    for (let i = 0; i < 4; i++) {
-      const dot = document.getElementById('pinDot' + i);
-      if (dot) dot.className = 'pin-dot success';
+  try {
+    const hashHex = await sha256Hex(password);
+    if (hashHex === ADMIN_PASSWORD_SHA256) {
+      setLoginStatusMessage('Verified. Signing in...', 'success');
+      setTimeout(() => {
+        unlockAdminPanel();
+      }, 150);
+      return;
     }
-    if (statusMsg) {
-      statusMsg.className = 'pin-status-msg success';
-      statusMsg.textContent = '✓ PIN verified! Unlocking...';
-    }
-    setTimeout(() => {
-      unlockAdminPanel();
-    }, 260);
+  } catch (err) {
+    console.error('Password verification error:', err);
+    setLoginStatusMessage('Secure crypto unavailable in this context.', 'error');
+    return;
+  }
+
+  failedLoginAttempts += 1;
+  if (input) {
+    input.value = '';
+    input.focus();
+  }
+
+  if (failedLoginAttempts >= MAX_LOGIN_ATTEMPTS) {
+    loginLockoutUntil = Date.now() + (LOCKOUT_DURATION_SECONDS * 1000);
+    startLoginLockoutCountdown();
   } else {
-    // ERROR
-    for (let i = 0; i < 4; i++) {
-      const dot = document.getElementById('pinDot' + i);
-      if (dot) dot.className = 'pin-dot error';
-    }
-    if (dots) dots.classList.add('shake');
-    if (statusMsg) {
-      statusMsg.className = 'pin-status-msg error';
-      statusMsg.textContent = '⚠️ Incorrect PIN. Try again.';
-    }
-    if (navigator.vibrate) navigator.vibrate([80, 50, 80]);
-
-    setTimeout(() => {
-      enteredPin = '';
-      if (dots) dots.classList.remove('shake');
-      renderPinDots();
-      if (statusMsg) statusMsg.textContent = '';
-    }, 650);
+    const left = MAX_LOGIN_ATTEMPTS - failedLoginAttempts;
+    setLoginStatusMessage(`Incorrect password. ${left} attempt${left === 1 ? '' : 's'} remaining.`, 'error');
   }
 }
 
-function promptForgotPin() {
-  if (pinConfig.pin === DEFAULT_PIN) {
-    alert('Security Notice:\nThe default Admin PIN is 1234.\n\nUse 1234 to unlock, then change it in the Settings tab.');
-    return;
+function initAdminAuthModule() {
+  const sessionUnlocked = sessionStorage.getItem(STORAGE_KEYS.sessionUnlocked) === 'true';
+  if (!sessionUnlocked) {
+    lockAdminPanel(false);
   }
-
-  const ans = prompt('PIN Reset / Recovery:\nEnter the store recovery code "REVMOTO" to reset PIN back to default 1234:');
-  if (ans && ans.trim().toUpperCase() === 'REVMOTO') {
-    pinConfig.pin = DEFAULT_PIN;
-    savePinConfig(pinConfig);
-    alert('Success! Your PIN has been reset to default: 1234\nPlease enter 1234 to unlock.');
-    pinKeypadClear();
-  } else if (ans !== null) {
-    alert('Invalid recovery code. Please try again or enter the correct PIN.');
-  }
-}
-
-function handlePinToggleChange(enabled) {
-  pinConfig.enabled = enabled;
-  savePinConfig(pinConfig);
-  showToast(enabled ? 'PIN protection enabled' : 'PIN protection disabled', 'info');
-}
-
-function handleTimeoutChange(val) {
-  pinConfig.timeoutMinutes = Number(val);
-  savePinConfig(pinConfig);
-  showToast(`Auto-lock timeout set to ${val === '0' ? 'Never' : val + ' minutes'}`, 'info');
-}
-
-function updateAdminPin() {
-  const oldPin = document.getElementById('settingOldPin')?.value.trim();
-  const newPin = document.getElementById('settingNewPin')?.value.trim();
-  const confirmPin = document.getElementById('settingConfirmPin')?.value.trim();
-
-  if (!oldPin || !newPin || !confirmPin) {
-    showToast('Please fill out all 3 PIN fields', 'warning');
-    return;
-  }
-
-  if (oldPin !== pinConfig.pin) {
-    showToast('Current PIN is incorrect', 'error');
-    return;
-  }
-
-  if (!/^\d{4}$/.test(newPin)) {
-    showToast('New PIN must be exactly 4 digits (0-9)', 'warning');
-    return;
-  }
-
-  if (newPin !== confirmPin) {
-    showToast('New PIN and Confirm PIN do not match', 'warning');
-    return;
-  }
-
-  pinConfig.pin = newPin;
-  savePinConfig(pinConfig);
-
-  // Clear inputs
-  const oEl = document.getElementById('settingOldPin');
-  const nEl = document.getElementById('settingNewPin');
-  const cEl = document.getElementById('settingConfirmPin');
-  if (oEl) oEl.value = '';
-  if (nEl) nEl.value = '';
-  if (cEl) cEl.value = '';
-
-  showToast('Admin Security PIN updated successfully!', 'success');
-}
-
-function initAdminPinModule() {
-  pinConfig = getPinConfig();
-  updatePinSettingsUI();
-
-  // Track user activity for auto-lock
-  const activityEvents = ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll', 'click'];
-  let throttleTimer = null;
-  const onActivity = () => {
-    if (!throttleTimer) {
-      lastActivityTimestamp = Date.now();
-      throttleTimer = setTimeout(() => { throttleTimer = null; }, 2000);
-    }
-  };
-
-  activityEvents.forEach(evt => {
-    window.addEventListener(evt, onActivity, { passive: true });
-  });
-
-  // Physical keyboard listener for PIN entry
-  window.addEventListener('keydown', (e) => {
-    if (!isKeypadLocked) return;
-
-    if (e.key >= '0' && e.key <= '9') {
-      e.preventDefault();
-      pinKeypadPress(e.key);
-    } else if (e.key === 'Backspace') {
-      e.preventDefault();
-      pinKeypadBackspace();
-    } else if (e.key === 'Escape') {
-      e.preventDefault();
-      pinKeypadClear();
-    }
-  });
-
-  // Check initial locked state:
-  // If PIN enabled AND session is not unlocked yet, lock immediately
-  const sessionUnlocked = sessionStorage.getItem('revmoto_admin_unlocked') === 'true';
-  if (pinConfig.enabled) {
-    if (!sessionUnlocked) {
-      lockAdminPanel(false);
-    }
-  }
-
-  // Interval to check inactivity auto-lock every 10 seconds
-  if (autoLockTimerInterval) clearInterval(autoLockTimerInterval);
-  autoLockTimerInterval = setInterval(() => {
-    if (!pinConfig.enabled || isKeypadLocked) return;
-    if (pinConfig.timeoutMinutes <= 0) return; // 0 = never
-
-    const elapsedMs = Date.now() - lastActivityTimestamp;
-    const timeoutMs = pinConfig.timeoutMinutes * 60 * 1000;
-
-    if (elapsedMs >= timeoutMs) {
-      lockAdminPanel(false);
-      const statusMsg = document.getElementById('pinStatusMsg');
-      if (statusMsg) {
-        statusMsg.textContent = `Auto-locked after ${pinConfig.timeoutMinutes} min of inactivity`;
-      }
-    }
-  }, 10000);
 }
