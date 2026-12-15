@@ -10,14 +10,18 @@
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="assets/css/main.css?v=5.9">
-  <link rel="stylesheet" href="assets/css/pages.css?v=8.1">
+  <link rel="stylesheet" href="assets/css/pages.css?v=8.2">
 </head>
 <body>
 
   <!-- ═══ SHOP SIDEBAR + CATALOG LAYOUT ════════════════════════════ -->
   <section class="shop-catalog-section">
-    <h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">All Furniture</h1>
     <div class="site-container">
+      <div class="shop-page-head">
+        <h1 class="shop-page-title">Shop Furniture</h1>
+        <p class="shop-page-sub">Solid wood sofas, dining tables, beds, and chairs handmade in Wah Cantt.</p>
+      </div>
+
       <div class="shop-layout-grid">
         <!-- Left Categories Sidebar -->
         <aside class="shop-sidebar" aria-label="Furniture Categories">
@@ -25,6 +29,9 @@
             <h2 class="shop-sidebar-heading">Categories</h2>
             <div class="shop-sidebar-list" id="categoryPills">
               <!-- Populated dynamically from getStoreCategories() -->
+            </div>
+            <div class="shop-cat-slider-track" id="shopCatSliderTrack" aria-hidden="true">
+              <span class="shop-cat-slider-thumb" id="shopCatSliderThumb"></span>
             </div>
           </div>
 
@@ -376,21 +383,51 @@
       }
     }
 
+    function updateShopCategorySlider() {
+      const list = document.getElementById('categoryPills');
+      const track = document.getElementById('shopCatSliderTrack');
+      const thumb = document.getElementById('shopCatSliderThumb');
+      if (!list || !track || !thumb) return;
+      const maxScroll = list.scrollWidth - list.clientWidth;
+      if (maxScroll <= 4) {
+        track.style.display = 'none';
+        return;
+      }
+      track.style.display = '';
+      const thumbPct = Math.max(24, Math.min(82, (list.clientWidth / list.scrollWidth) * 100));
+      const progress = Math.max(0, Math.min(1, list.scrollLeft / maxScroll));
+      const travelPct = ((100 - thumbPct) / thumbPct) * 100;
+      thumb.style.width = `${thumbPct}%`;
+      thumb.style.transform = `translate3d(${progress * travelPct}%, 0, 0)`;
+    }
+
+    function bindShopCategorySlider() {
+      const list = document.getElementById('categoryPills');
+      if (!list || list.dataset.sliderBound) return;
+      list.dataset.sliderBound = '1';
+      list.addEventListener('scroll', updateShopCategorySlider, { passive: true });
+      window.addEventListener('resize', updateShopCategorySlider, { passive: true });
+      requestAnimationFrame(updateShopCategorySlider);
+    }
+
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initCatalog);
+      document.addEventListener('DOMContentLoaded', () => { initCatalog(); bindShopCategorySlider(); });
     } else {
       initCatalog();
+      bindShopCategorySlider();
     }
-    window.addEventListener('hpf:products-reloaded', () => { renderShopCategoryPills(); renderCatalog(); });
-    window.addEventListener('rev:products-loaded', () => { renderShopCategoryPills(); renderCatalog(); });
-    window.addEventListener('rev:products-reloaded', () => { renderShopCategoryPills(); renderCatalog(); });
+    window.addEventListener('hpf:products-reloaded', () => { renderShopCategoryPills(); renderCatalog(); requestAnimationFrame(updateShopCategorySlider); });
+    window.addEventListener('rev:products-loaded', () => { renderShopCategoryPills(); renderCatalog(); requestAnimationFrame(updateShopCategorySlider); });
+    window.addEventListener('rev:products-reloaded', () => { renderShopCategoryPills(); renderCatalog(); requestAnimationFrame(updateShopCategorySlider); });
     window.addEventListener('hpf:wishlist-updated', () => {
       renderShopCategoryPills();
       if (activeCategory === 'wishlist') renderCatalog();
+      requestAnimationFrame(updateShopCategorySlider);
     });
     window.addEventListener('rev:wishlist-updated', () => {
       renderShopCategoryPills();
       if (activeCategory === 'wishlist') renderCatalog();
+      requestAnimationFrame(updateShopCategorySlider);
     });
   </script>
 </body>
