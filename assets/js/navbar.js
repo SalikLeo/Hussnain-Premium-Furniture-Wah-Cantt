@@ -247,27 +247,39 @@
   `;
 
   // Clean 4-Column Auros-Inspired Footer
+  const footerCategories = (typeof getStoreCategories === 'function' ? getStoreCategories() : (cfg.categories || [])).slice(0, 6);
+  const footerCatLinksHtml = footerCategories.length > 0
+    ? footerCategories.map(c => `<li><a href="shop.html?cat=${encodeURIComponent(c.id)}">${safeEsc(c.label)}</a></li>`).join('')
+    : `
+        <li><a href="shop.html?cat=sofas">Sofas &amp; Loungers</a></li>
+        <li><a href="shop.html?cat=dining">Dining Tables &amp; Consoles</a></li>
+        <li><a href="shop.html?cat=chairs">Chairs &amp; Stools</a></li>
+        <li><a href="shop.html?cat=beds">Bedroom &amp; Storage</a></li>
+        <li><a href="shop.html?cat=lighting">Lighting &amp; Accents</a></li>
+      `;
+
   const footerHtml = `
     <footer class="site-footer">
       <div class="site-container">
         <div class="footer-grid">
           <!-- Column 1: Brand & Contact -->
           <div class="footer-col-brand">
-            <div class="pill-brand" style="margin-bottom: 14px;">
-              <div class="brand-logotype">HUSSNAIN<span>.</span></div>
-            </div>
-            <p class="footer-brand-desc" style="margin-bottom: 14px;">
-              Simple, sturdy solid-wood furniture made in Pakistan for modern homes.
+            <a href="index.html" class="footer-brand-lockup">
+              <span class="footer-brand-mark">H.</span>
+              <span class="brand-logotype">HUSSNAIN<span>.</span></span>
+            </a>
+            <p class="footer-brand-desc">
+              Strong solid-wood furniture made by hand in Chiniot and delivered all over Pakistan.
             </p>
-            <div class="footer-info-item" style="margin-bottom: 6px;">
+            <div class="footer-info-item">
               <div class="footer-info-icon"><i class="fas fa-location-dot"></i></div>
               <span>${safeEsc(cfg.brand.address)}</span>
             </div>
-            <div class="footer-info-item" style="margin-bottom: 6px;">
+            <div class="footer-info-item">
               <div class="footer-info-icon"><i class="fas fa-phone"></i></div>
               <a href="tel:${safeEsc(cfg.brand.phone)}">${safeEsc(cfg.brand.displayPhone)}</a>
             </div>
-            <div class="footer-info-item" style="margin-bottom: 14px;">
+            <div class="footer-info-item">
               <div class="footer-info-icon"><i class="fas fa-envelope"></i></div>
               <a href="mailto:${safeEsc(cfg.brand.email)}">${safeEsc(cfg.brand.email)}</a>
             </div>
@@ -282,11 +294,7 @@
           <div>
             <h4 class="footer-heading">Our Furniture</h4>
             <ul class="footer-nav-list">
-              <li><a href="shop.html?cat=sofas">Sofas &amp; Loungers</a></li>
-              <li><a href="shop.html?cat=dining">Dining Tables &amp; Consoles</a></li>
-              <li><a href="shop.html?cat=chairs">Chairs &amp; Stools</a></li>
-              <li><a href="shop.html?cat=beds">Bedroom &amp; Storage</a></li>
-              <li><a href="shop.html?cat=lighting">Lighting &amp; Decor</a></li>
+              ${footerCatLinksHtml}
             </ul>
           </div>
 
@@ -301,15 +309,28 @@
               <li><a href="shop.html">Browse Full Catalog</a></li>
             </ul>
           </div>
+
+          <!-- Column 4: Showroom & Direct Order Card -->
+          <div class="footer-cta-card">
+            <h4 class="footer-heading">Visit or Order Direct</h4>
+            <p class="footer-cta-text">
+              Open Mon – Sat, 10:00 AM – 9:00 PM at our Wah Cantt showroom. Cash on Delivery across Pakistan in 5–7 days.
+            </p>
+            <a href="https://wa.me/${safeEsc(cfg.whatsapp.number)}?text=${encodeURIComponent("Hello Hussnain Premium Furniture! I would like to place an order or ask about custom sizes.")}"
+               target="_blank" rel="noopener noreferrer" class="footer-wa-cta">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i>
+              <span>Order on WhatsApp</span>
+            </a>
+          </div>
         </div>
 
-        <div class="footer-bottom" style="color: #111111; font-weight: 600; font-size: 0.88rem;">
-          <div>&copy; 2026 Hussnain Premium Furniture. Made in Pakistan. <span style="opacity: 0.45; margin: 0 6px;">&bull;</span> <strong style="color: #111111;">Designed by PrimeSoft: 0309-5369472</strong></div>
-          <div style="display: flex; gap: 18px; flex-wrap: wrap;">
+        <div class="footer-bottom">
+          <div>&copy; 2026 Hussnain Premium Furniture. Made in Pakistan. <span class="footer-sep">&bull;</span> <strong class="footer-credit">Designed by PrimeSoft: 0309-5369472</strong></div>
+          <div class="footer-bottom-links">
             <a href="terms.html">Terms &amp; Conditions</a>
-            <span style="opacity: 0.35;">&bull;</span>
+            <span class="footer-sep">&bull;</span>
             <a href="privacy.html">Privacy</a>
-            <span style="opacity: 0.35;">&bull;</span>
+            <span class="footer-sep">&bull;</span>
             <a href="contact.html">Support</a>
           </div>
         </div>
