@@ -3164,6 +3164,35 @@ a.blog-page-card {
   z-index: 0;
 }
 
+/* Subtle Full-Hero Product Photo Backdrop (13% visibility) */
+.ms-bg-photo-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ms-bg-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transform: scale(1.06);
+  filter: blur(2px) saturate(0.92);
+  mix-blend-mode: multiply;
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.ms-bg-photo.is-active {
+  opacity: 0.13;
+  transform: scale(1.02);
+}
+
 .ms-bg-wipe {
   opacity: 0;
   will-change: clip-path;

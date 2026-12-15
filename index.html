@@ -10,7 +10,7 @@
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="assets/css/main.css?v=6.7">
-  <link rel="stylesheet" href="assets/css/pages.css?v=8.6">
+  <link rel="stylesheet" href="assets/css/pages.css?v=8.7">
 </head>
 <body>
 
@@ -19,6 +19,12 @@
     <!-- Animated Pastel Curtain Wipe Backdrop -->
     <div class="ms-bg-layer ms-bg-base" id="msBgBase" aria-hidden="true"></div>
     <div class="ms-bg-layer ms-bg-wipe" id="msBgWipe" aria-hidden="true"></div>
+
+    <!-- Subtle Full-Hero Ambient Product Photo Backdrop (13% visibility) -->
+    <div class="ms-bg-photo-wrap" aria-hidden="true">
+      <img id="msBgPhotoA" class="ms-bg-photo is-active" src="assets/images/hero-chair.png" alt="">
+      <img id="msBgPhotoB" class="ms-bg-photo" src="assets/images/hero-chair.png" alt="">
+    </div>
 
     <!-- Subtle Ambient Light Orbs -->
     <div class="rb-aurora-bg" aria-hidden="true">
@@ -503,6 +509,8 @@
       const counterEl = document.getElementById('msSlideCounter');
       const prevBtn = document.getElementById('msHeroPrev');
       const nextBtn = document.getElementById('msHeroNext');
+      const bgPhotoA = document.getElementById('msBgPhotoA');
+      const bgPhotoB = document.getElementById('msBgPhotoB');
 
       if (heroEl && circleEl && imgA && imgB) {
         const catalog = typeof getCatalogProducts === 'function' ? getCatalogProducts() : [];
@@ -590,6 +598,9 @@
         };
 
         if (bgBase) bgBase.style.background = slides[0].bg;
+        if (bgPhotoA && slides[0].product && slides[0].product.img) {
+          bgPhotoA.src = slides[0].product.img;
+        }
         applySlideMeta(0);
         window.addEventListener('resize', () => positionIndicator(currentIdx), { passive: true });
         setTimeout(() => positionIndicator(currentIdx), 120);
@@ -650,7 +661,7 @@
               }
             }
 
-            // 3. Crossfade + parallax product image inside the morphing hero frame
+            // 3. Crossfade + parallax product image inside the morphing hero frame & full-hero ambient backdrop
             const incoming = activeSlot === 'A' ? imgB : imgA;
             const outgoing = activeSlot === 'A' ? imgA : imgB;
             incoming.src = nextSlide.product.img;
@@ -659,6 +670,13 @@
             outgoing.setAttribute('aria-hidden', 'true');
             incoming.classList.add('is-active');
             outgoing.classList.remove('is-active');
+            if (bgPhotoA && bgPhotoB) {
+              const incomingBg = activeSlot === 'A' ? bgPhotoB : bgPhotoA;
+              const outgoingBg = activeSlot === 'A' ? bgPhotoA : bgPhotoB;
+              incomingBg.src = nextSlide.product.img;
+              incomingBg.classList.add('is-active');
+              outgoingBg.classList.remove('is-active');
+            }
             activeSlot = activeSlot === 'A' ? 'B' : 'A';
             applyRandomHeroShape();
 
