@@ -10,7 +10,7 @@
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="assets/css/main.css?v=6.4">
-  <link rel="stylesheet" href="assets/css/pages.css?v=8.4">
+  <link rel="stylesheet" href="assets/css/pages.css?v=8.5">
 </head>
 <body>
 
@@ -96,35 +96,11 @@
     </div>
   </section>
 
-  <!-- ═══ 2. 2-COLUMN CATEGORY SHOWCASE ════════════════════════════ -->
+  <!-- ═══ 2. ALL CATEGORIES SHOWCASE (Sorted High to Low) ══════════ -->
   <section class="auros-cat-section">
     <div class="site-container">
-      <div class="auros-cat-grid">
-        <a href="shop.html?cat=chairs" class="auros-cat-card">
-          <div class="auros-cat-media">
-            <img src="assets/images/prod-chair-cane.png" alt="Chairs &amp; Stools" loading="lazy" decoding="async">
-          </div>
-          <div class="auros-cat-meta">
-            <div>
-              <h2 class="auros-cat-title">Chairs &amp; Stools</h2>
-              <span class="auros-cat-count" id="catCountChairs">Solid Teak &amp; Woven Cane</span>
-            </div>
-            <span class="auros-cat-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
-          </div>
-        </a>
-
-        <a href="shop.html?cat=sofas" class="auros-cat-card">
-          <div class="auros-cat-media">
-            <img src="assets/images/prod-sofa-walnut.png" alt="Sofas" loading="lazy" decoding="async">
-          </div>
-          <div class="auros-cat-meta">
-            <div>
-              <h2 class="auros-cat-title">Sofas</h2>
-              <span class="auros-cat-count" id="catCountSofas">Solid Walnut &amp; Bouclé</span>
-            </div>
-            <span class="auros-cat-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
-          </div>
-        </a>
+      <div class="auros-cat-grid" id="homeCategoryGrid">
+        <!-- Rendered dynamically from getStoreCategories() sorted by item count high to low -->
       </div>
     </div>
   </section>
@@ -408,24 +384,38 @@
     }
 
     function updateCategoryCounts() {
-      const products = getCatalogProducts();
-      const storeCats = typeof getStoreCategories === 'function' ? getStoreCategories() : [];
-      const chairsCat = storeCats.find(c => c.id === 'chairs');
-      const sofasCat = storeCats.find(c => c.id === 'sofas');
-      const chairsCount = products.filter(p => p.category === 'chairs').length;
-      const sofasCount = products.filter(p => p.category === 'sofas').length;
-      const chairsEl = document.getElementById('catCountChairs');
-      const sofasEl = document.getElementById('catCountSofas');
-      if (chairsEl) {
-        if (chairsCount) chairsEl.textContent = `${chairsCount} Items`;
-        const h2 = chairsEl.previousElementSibling;
-        if (h2 && chairsCat && chairsCat.label) h2.textContent = chairsCat.label;
-      }
-      if (sofasEl) {
-        if (sofasCount) sofasEl.textContent = `${sofasCount} Items`;
-        const h2 = sofasEl.previousElementSibling;
-        if (h2 && sofasCat && sofasCat.label) h2.textContent = sofasCat.label;
-      }
+      const grid = document.getElementById('homeCategoryGrid');
+      if (!grid || typeof getStoreCategories !== 'function' || typeof getCatalogProducts !== 'function') return;
+
+      const products = getCatalogProducts().filter(Boolean);
+      const storeCats = getStoreCategories().filter(c => c && c.id && c.id !== 'all' && c.id !== 'wishlist');
+      const esc = (v) => (typeof escapeHtml === 'function' ? escapeHtml(v) : String(v || ''));
+
+      const ranked = storeCats.map(cat => {
+        const matches = products.filter(p => p.category === cat.id || p.subcategory === cat.id);
+        const firstImg = (matches.find(p => p.img)?.img) || cat.image || 'assets/images/prod-sofa-walnut.png';
+        return {
+          id: cat.id,
+          label: cat.label || cat.name || cat.id,
+          count: matches.length,
+          img: firstImg
+        };
+      }).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+
+      grid.innerHTML = ranked.map(cat => `
+        <a href="shop.html?cat=${encodeURIComponent(cat.id)}" class="auros-cat-card" data-cat-id="${esc(cat.id)}">
+          <div class="auros-cat-media">
+            <img src="${esc(cat.img)}" alt="${esc(cat.label)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/prod-sofa-walnut.png'">
+          </div>
+          <div class="auros-cat-meta">
+            <div>
+              <h2 class="auros-cat-title">${esc(cat.label)}</h2>
+              <span class="auros-cat-count">${cat.count} ${cat.count === 1 ? 'Item' : 'Items'}</span>
+            </div>
+            <span class="auros-cat-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+          </div>
+        </a>
+      `).join('');
     }
 
     function handleHomeAdd(productId, btnEl) {
@@ -874,26 +864,25 @@
         }, 4600);
       }
 
-      // 2. Live image swaps on the 2-Column Category Showcase cards (staggered)
-      const catCards = document.querySelectorAll('.auros-cat-card');
-      catCards.forEach((card, cardIdx) => {
+      // 2. Live image swaps on the All-Categories Showcase cards (staggered)
+      let catSwapIdx = 0;
+      setInterval(() => {
+        if (document.hidden) return;
+        const catCards = Array.from(document.querySelectorAll('#homeCategoryGrid .auros-cat-card'));
+        if (!catCards.length) return;
+        const card = catCards[catSwapIdx % catCards.length];
+        catSwapIdx++;
         const img = card.querySelector('.auros-cat-media img');
-        const href = card.getAttribute('href') || '';
-        const catMatch = href.match(/cat=([^&]+)/);
-        const catId = catMatch ? decodeURIComponent(catMatch[1]) : '';
+        const catId = card.getAttribute('data-cat-id') || '';
         if (!img || !catId) return;
-
-        setInterval(() => {
-          if (document.hidden) return;
-          const all = getCatalogProducts().filter(p => p && p.img);
-          const catPool = all.filter(p => p.category === catId || p.subcategory === catId);
-          const curSrc = img.getAttribute('src') || '';
-          const candidates = (catPool.length > 1 ? catPool : all).filter(p => p.img !== curSrc);
-          if (!candidates.length) return;
-          const pick = candidates[Math.floor(Math.random() * candidates.length)];
-          swapImgSmooth(img, pick.img, pick.name);
-        }, 5400 + (cardIdx * 1100));
-      });
+        const all = getCatalogProducts().filter(p => p && p.img);
+        const catPool = all.filter(p => p.category === catId || p.subcategory === catId);
+        const curSrc = img.getAttribute('src') || '';
+        const candidates = catPool.filter(p => p.img !== curSrc);
+        if (!candidates.length) return;
+        const pick = candidates[Math.floor(Math.random() * candidates.length)];
+        swapImgSmooth(img, pick.img, pick.name);
+      }, 4200);
 
       // 3. Subtle gallery-angle swaps on product cards in Trending & New Design grids
       const grids = [
