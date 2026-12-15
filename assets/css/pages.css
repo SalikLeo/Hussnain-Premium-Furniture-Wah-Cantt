@@ -3316,3 +3316,28 @@ a.blog-page-card {
     white-space: nowrap;
   }
 }
+
+/* ── Polished Blog Card Link & Rounded Styling ── */
+.blog-page-card {
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(17, 17, 17, 0.04);
+}
+
+.blog-read-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1f4d46;
+  transition: gap 0.22s ease, color 0.2s ease;
+}
+
+.blog-page-card:hover .blog-read-link {
+  gap: 12px;
+  color: #111111;
+}
