@@ -3057,8 +3057,8 @@ a.blog-page-card {
     font-size: 0.9rem;
   }
   .ms-hero .ms-giant-word {
-    font-size: clamp(4.8rem, 5.4vw, 6.2rem);
-    margin-top: 10px;
+    font-size: clamp(5.8rem, 6.6vw, 7.8rem);
+    margin-top: 12px;
   }
   .ms-hero .auros-hero-stage {
     width: min(580px, 94%);
@@ -3118,10 +3118,10 @@ a.blog-page-card {
 /* Translucent Parallax Backdrop Word — left-aligned with Shop button */
 .ms-giant-word {
   position: relative;
-  margin-top: 8px;
+  margin-top: 10px;
   transform: translate3d(0, 0, 0);
   font-family: var(--font-display);
-  font-size: clamp(2.8rem, 5.6vw, 5.2rem);
+  font-size: clamp(3.6rem, 6.8vw, 6.4rem);
   font-weight: 800;
   letter-spacing: 0.08em;
   line-height: 0.92;
