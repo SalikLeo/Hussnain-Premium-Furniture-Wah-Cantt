@@ -3138,19 +3138,34 @@ a.blog-page-card {
   transform: scale(1.06);
 }
 
+.ms-mobile-word {
+  display: none;
+}
+
 @media (max-width: 991px) {
   .ms-hero {
     padding: 40px 0 30px;
   }
   .ms-hero .auros-hero-media {
-    margin-top: 56px;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
   }
   .ms-giant-word {
-    top: 250px;
-    transform: translate3d(-50%, 0, 0);
-    font-size: clamp(2.8rem, 11.5vw, 5.2rem);
-    letter-spacing: 0.08em;
-    color: rgba(255, 255, 255, 0.52);
+    display: none;
+  }
+  .ms-mobile-word {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 11.5vw, 4.2rem);
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.72);
+    text-align: center;
+    user-select: none;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
   }
   .ms-piece-pill {
     left: 50%;
@@ -3171,12 +3186,7 @@ a.blog-page-card {
 
 @media (max-width: 640px) {
   .ms-hero .auros-hero-media {
-    margin-top: 52px;
-  }
-  .ms-giant-word {
-    top: 238px;
-    font-size: clamp(2.2rem, 11vw, 3.2rem);
-    letter-spacing: 0.08em;
+    margin-top: 8px;
   }
   .ms-hero .rb-circular-badge {
     top: 4px;

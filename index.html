@@ -10,7 +10,7 @@
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="assets/css/main.css?v=5.8">
-  <link rel="stylesheet" href="assets/css/pages.css?v=6.2">
+  <link rel="stylesheet" href="assets/css/pages.css?v=6.3">
 </head>
 <body>
 
@@ -54,6 +54,7 @@
       </div>
 
       <div class="auros-hero-media">
+        <div class="ms-mobile-word" id="msMobileWord" aria-hidden="true">LOUNGE</div>
         <div class="auros-hero-stage" id="msHeroStage">
           <a href="product.html?id=hpf-chiato-chair-01" class="auros-hero-circle" id="heroCircleStage" aria-label="View Chiato Boucle Lounge Chair" title="View Chiato Boucle Lounge Chair">
             <img id="heroImgA" class="hero-swap-img is-active" src="assets/images/hero-chair.png" alt="Chiato Boucle Lounge Chair" fetchpriority="high">
@@ -474,6 +475,7 @@
       const bgBase = document.getElementById('msBgBase');
       const bgWipe = document.getElementById('msBgWipe');
       const giantWord = document.getElementById('msGiantWord');
+      const mobileWord = document.getElementById('msMobileWord');
       const circleEl = document.getElementById('heroCircleStage');
       const imgA = document.getElementById('heroImgA');
       const imgB = document.getElementById('heroImgB');
@@ -605,7 +607,7 @@
               bgBase.style.background = nextSlide.bg;
             }
 
-            // 2. Parallax backdrop word swap
+            // 2. Parallax backdrop word swap (desktop + mobile above-image word)
             if (giantWord) {
               if (!reducedMotion) {
                 giantWord.classList.add(direction >= 0 ? 'word-exit-left' : 'word-exit-right');
@@ -618,6 +620,17 @@
                 }, 240);
               } else {
                 giantWord.textContent = nextSlide.word;
+              }
+            }
+            if (mobileWord) {
+              if (!reducedMotion) {
+                mobileWord.style.opacity = '0';
+                setTimeout(() => {
+                  mobileWord.textContent = nextSlide.word;
+                  mobileWord.style.opacity = '1';
+                }, 200);
+              } else {
+                mobileWord.textContent = nextSlide.word;
               }
             }
 
