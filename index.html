@@ -817,11 +817,116 @@
       }
     }
 
+    function initLiveSectionSwaps() {
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion || typeof getCatalogProducts !== 'function') return;
+
+      const swapImgSmooth = (imgEl, nextSrc, nextAlt) => {
+        if (!imgEl || !nextSrc || imgEl.getAttribute('src') === nextSrc) return;
+        const pre = new Image();
+        pre.onload = () => {
+          imgEl.style.transition = 'opacity 0.4s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1)';
+          imgEl.style.opacity = '0.18';
+          setTimeout(() => {
+            imgEl.src = nextSrc;
+            if (nextAlt) imgEl.alt = nextAlt;
+            imgEl.style.opacity = '1';
+          }, 260);
+        };
+        pre.src = nextSrc;
+      };
+
+      // 1. Live image swap on the New Design large featured card (matches active category)
+      const featCard = document.getElementById('newDesignFeatured');
+      const featImg = document.getElementById('newDesignFeaturedImg');
+      if (featCard && featImg) {
+        let featPaused = false;
+        featCard.addEventListener('mouseenter', () => { featPaused = true; });
+        featCard.addEventListener('mouseleave', () => { featPaused = false; });
+
+        setInterval(() => {
+          if (featPaused || document.hidden) return;
+          const all = getCatalogProducts().filter(p => p && p.img);
+          const pool = activeNewDesignCat === 'all'
+            ? all
+            : all.filter(p => p.category === activeNewDesignCat || p.subcategory === activeNewDesignCat);
+          const curSrc = featImg.getAttribute('src') || '';
+          const candidates = (pool.length > 1 ? pool : all).filter(p => p.img !== curSrc);
+          if (!candidates.length) return;
+          const pick = candidates[Math.floor(Math.random() * candidates.length)];
+          swapImgSmooth(featImg, pick.img, pick.name);
+        }, 4600);
+      }
+
+      // 2. Live image swaps on the 2-Column Category Showcase cards (staggered)
+      const catCards = document.querySelectorAll('.auros-cat-card');
+      catCards.forEach((card, cardIdx) => {
+        const img = card.querySelector('.auros-cat-media img');
+        const href = card.getAttribute('href') || '';
+        const catMatch = href.match(/cat=([^&]+)/);
+        const catId = catMatch ? decodeURIComponent(catMatch[1]) : '';
+        if (!img || !catId) return;
+
+        let paused = false;
+        card.addEventListener('mouseenter', () => { paused = true; });
+        card.addEventListener('mouseleave', () => { paused = false; });
+
+        setInterval(() => {
+          if (paused || document.hidden) return;
+          const all = getCatalogProducts().filter(p => p && p.img);
+          const catPool = all.filter(p => p.category === catId || p.subcategory === catId);
+          const curSrc = img.getAttribute('src') || '';
+          const candidates = (catPool.length > 1 ? catPool : all).filter(p => p.img !== curSrc);
+          if (!candidates.length) return;
+          const pick = candidates[Math.floor(Math.random() * candidates.length)];
+          swapImgSmooth(img, pick.img, pick.name);
+        }, 5400 + (cardIdx * 1100));
+      });
+
+      // 3. Subtle gallery-angle swaps on product cards in Trending & New Design grids
+      const grids = [
+        document.getElementById('trendingProductGrid'),
+        document.getElementById('newDesignSubgrid')
+      ].filter(Boolean);
+
+      if (grids.length) {
+        let gridPaused = false;
+        grids.forEach(g => {
+          g.addEventListener('mouseenter', () => { gridPaused = true; });
+          g.addEventListener('mouseleave', () => { gridPaused = false; });
+        });
+
+        setInterval(() => {
+          if (gridPaused || document.hidden) return;
+          const allProducts = getCatalogProducts();
+          const allCards = Array.from(document.querySelectorAll('#trendingProductGrid .auros-product-card, #newDesignSubgrid .auros-product-card'));
+          const swappable = allCards.map(card => {
+            const pid = card.getAttribute('data-product-id');
+            const prod = allProducts.find(p => String(p.id) === String(pid));
+            const imgs = (prod && Array.isArray(prod.images) && prod.images.length > 1)
+              ? prod.images
+              : ((prod && Array.isArray(prod.gallery) && prod.gallery.length > 1) ? prod.gallery : []);
+            const imgEl = card.querySelector('.auros-product-media img');
+            return (imgEl && imgs.length > 1) ? { imgEl, imgs } : null;
+          }).filter(Boolean);
+
+          if (!swappable.length) return;
+          const chosen = swappable[Math.floor(Math.random() * swappable.length)];
+          const curSrc = chosen.imgEl.getAttribute('src') || '';
+          const others = chosen.imgs.filter(s => s && s !== curSrc);
+          if (others.length) {
+            swapImgSmooth(chosen.imgEl, others[Math.floor(Math.random() * others.length)]);
+          }
+        }, 3800);
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       window.renderHomeProducts = renderHomeProducts;
       renderHomeProducts();
       initHeroReactBits();
       initReviewCarousel();
+      initLiveSectionSwaps();
       window.addEventListener('hpf:products-reloaded', renderHomeProducts);
       window.addEventListener('rev:products-loaded', renderHomeProducts);
       window.addEventListener('rev:products-reloaded', renderHomeProducts);
