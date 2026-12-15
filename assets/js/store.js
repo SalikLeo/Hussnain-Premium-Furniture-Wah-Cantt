@@ -1111,66 +1111,79 @@ function formatPKR(val) {
 function animateFlyToCart(triggerEl, imgSrc) {
   try {
     const cartBtn = document.getElementById('navCartBtn') || document.getElementById('floatingCartDock');
-    if (!cartBtn || !triggerEl) return;
+    if (!cartBtn) return;
 
-    const card = triggerEl.closest('.product-card, .auros-product-card, .pdp-gallery-main, .qv-modal-card');
-    const sourceImg = card ? card.querySelector('img') : null;
-    const startRect = (sourceImg || triggerEl).getBoundingClientRect();
     const endRect = cartBtn.getBoundingClientRect();
-    if (!startRect.width || !endRect.width) return;
+    if (!endRect.width && !endRect.height) return;
 
-    const flyer = document.createElement('img');
-    flyer.src = imgSrc || (sourceImg ? sourceImg.src : 'assets/images/prod-sofa-walnut.png');
-    flyer.alt = '';
-    const startX = startRect.left + startRect.width / 2 - 26;
-    const startY = startRect.top + startRect.height / 2 - 26;
-    const endX = endRect.left + endRect.width / 2 - 14;
-    const endY = endRect.top + endRect.height / 2 - 14;
+    const el = (triggerEl && typeof triggerEl.closest === 'function') ? triggerEl : null;
+    const card = el ? el.closest('.product-card, .auros-product-card, .pdp-gallery-main, .pdp-section, .qv-modal, .qv-modal-card') : null;
+    const sourceImg = card ? card.querySelector('img') : null;
+    const rawRect = (el && el.getBoundingClientRect().width)
+      ? el.getBoundingClientRect()
+      : (sourceImg && sourceImg.getBoundingClientRect().width ? sourceImg.getBoundingClientRect() : null);
 
+    const startX = rawRect
+      ? (rawRect.left + rawRect.width / 2 - 28)
+      : (window.innerWidth / 2 - 28);
+    const startY = rawRect
+      ? (rawRect.top + rawRect.height / 2 - 28)
+      : (window.innerHeight * 0.55 - 28);
+    const endX = endRect.left + endRect.width / 2 - 28;
+    const endY = endRect.top + endRect.height / 2 - 28;
+
+    const flyer = document.createElement('div');
     Object.assign(flyer.style, {
       position: 'fixed',
       left: `${startX}px`,
       top: `${startY}px`,
-      width: '52px',
-      height: '52px',
-      objectFit: 'cover',
+      width: '56px',
+      height: '56px',
       borderRadius: '50%',
-      boxShadow: '0 10px 25px rgba(0, 0, 0, 0.22)',
-      border: '2px solid #ffffff',
+      overflow: 'hidden',
+      background: '#ffffff',
+      boxShadow: '0 12px 28px rgba(17, 17, 17, 0.28)',
+      border: '2.5px solid #ffffff',
       zIndex: '9999999',
       pointerEvents: 'none',
-      transition: 'transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease',
+      willChange: 'transform, opacity',
       transform: 'translate3d(0, 0, 0) scale(1)',
-      opacity: '1'
+      opacity: '1',
+      transition: 'transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.62s ease'
     });
+
+    const img = document.createElement('img');
+    img.src = imgSrc || (sourceImg ? sourceImg.src : 'assets/images/prod-sofa-walnut.png');
+    img.alt = '';
+    Object.assign(img.style, {
+      width: '100%',
+      height: '100%',
+      objectFit: 'cover',
+      display: 'block'
+    });
+    flyer.appendChild(img);
     document.body.appendChild(flyer);
 
+    // Force layout reflow so mobile Chrome/Safari always animates the transition
+    void flyer.offsetWidth;
+
     requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        const dx = endX - startX;
-        const dy = endY - startY;
-        flyer.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(0.32)`;
-        flyer.style.opacity = '0.25';
-      });
+      const dx = endX - startX;
+      const dy = endY - startY;
+      flyer.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(0.3)`;
+      flyer.style.opacity = '0.2';
     });
 
     setTimeout(() => {
       flyer.remove();
-      cartBtn.style.transition = 'transform 0.18s ease';
-      cartBtn.style.transform = 'scale(1.18)';
-      setTimeout(() => { cartBtn.style.transform = 'scale(1)'; }, 180);
-    }, 430);
+      cartBtn.style.transition = 'transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1)';
+      cartBtn.style.transform = 'scale(1.22)';
+      setTimeout(() => { cartBtn.style.transform = 'scale(1)'; }, 210);
+    }, 640);
   } catch (e) {}
 }
 
 function addToCart(productOrId, optionsOrQty = {}, variantArg = null) {
-  try {
-    const evtTarget = (typeof window !== 'undefined' && window.event && window.event.target) ? window.event.target : null;
-    const prodObj = (typeof productOrId === 'string' || typeof productOrId === 'number') ? getProductById(productOrId) : productOrId;
-    if (evtTarget && prodObj && prodObj.inStock !== false) {
-      animateFlyToCart(evtTarget, prodObj.img);
-    }
-  } catch (e) {}
   const product = (typeof productOrId === 'string' || typeof productOrId === 'number')
     ? getProductById(productOrId)
     : productOrId;
@@ -1193,6 +1206,11 @@ function addToCart(productOrId, optionsOrQty = {}, variantArg = null) {
   } else if (optionsOrQty && typeof optionsOrQty === 'object') {
     options = optionsOrQty;
   }
+
+  try {
+    const evtTarget = options.sourceEl || ((typeof window !== 'undefined' && window.event && window.event.target) ? window.event.target : null);
+    animateFlyToCart(evtTarget, product.img);
+  } catch (e) {}
 
   const cart = getCart();
   const selectedSize = options.size || (product.sizes ? product.sizes[0] : 'Standard');
