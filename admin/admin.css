@@ -3492,3 +3492,264 @@ body, button, input, select, textarea, table, th, td {
   border-bottom: 1px solid var(--border-subtle);
   border-right: 1px solid var(--border-subtle);
 }
+
+/* ==========================================================================
+   CLEAN MINIMAL EDITORIAL ADMIN REFINEMENT (Calm, Clutter-Free, Brand-Matched)
+   ========================================================================== */
+:root {
+  --bg-body: #F8F7F3;
+  --bg-surface: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --border-subtle: #E6E4DC;
+  --border-medium: #D5D2C8;
+  --shadow-card: 0 1px 2px rgba(17, 17, 17, 0.04);
+  --shadow-card-hover: 0 6px 18px rgba(17, 17, 17, 0.06);
+}
+
+body {
+  background: var(--bg-body) !important;
+  color: #111111;
+}
+
+/* 1. Calm, Crisp Top Navbar */
+.admin-navbar {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-bottom: 1px solid #E6E4DC !important;
+  box-shadow: 0 1px 4px rgba(17, 17, 17, 0.03) !important;
+}
+
+.admin-header-tabs {
+  background: #F3F2EC !important;
+  border: 1px solid #E6E4DC !important;
+  padding: 4px !important;
+  border-radius: 12px !important;
+}
+
+.admin-top-tab {
+  border-radius: 9px !important;
+  color: #525252 !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+.admin-top-tab:hover {
+  color: #111111 !important;
+  background: rgba(255, 255, 255, 0.6) !important;
+}
+
+.admin-top-tab.active {
+  background: #FFFFFF !important;
+  color: #111111 !important;
+  box-shadow: 0 1px 4px rgba(17, 17, 17, 0.08) !important;
+}
+
+.admin-signout-btn,
+.admin-icon-btn {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E0D8 !important;
+  border-radius: 10px !important;
+  color: #262626 !important;
+  box-shadow: none !important;
+}
+
+.admin-signout-btn:hover,
+.admin-icon-btn:hover {
+  background: #F4F3ED !important;
+  border-color: #CFCBC0 !important;
+}
+
+/* 2. Minimal Metric Cards (Remove rainbow neon borders & gradient tints) */
+.metric-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E6E4DC !important;
+  border-top: 1px solid #E6E4DC !important;
+  border-radius: 14px !important;
+  box-shadow: 0 1px 3px rgba(17, 17, 17, 0.03) !important;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.metric-card::before,
+.metric-card::after {
+  display: none !important;
+}
+
+.metric-card:hover {
+  border-color: #CFCBC0 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 20px rgba(17, 17, 17, 0.05) !important;
+}
+
+.metric-label span {
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  color: #6B6B6B !important;
+}
+
+.metric-value {
+  color: #111111 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-icon-wrap,
+.metric-icon-wrap.rev,
+.metric-icon-wrap.orders,
+.metric-icon-wrap.pending,
+.metric-icon-wrap.dispatched {
+  background: #EEF5F4 !important;
+  color: #1F4D46 !important;
+  border: 1px solid rgba(31, 77, 70, 0.1) !important;
+  border-radius: 10px !important;
+}
+
+/* 3. Quiet, Unified Toolbar & Filter Strip */
+.period-controls-bar,
+.filter-tabs-bar,
+.orders-toolbar,
+.table-toolbar,
+.pagination-bar,
+.orders-pagination-bar {
+  background: #FFFFFF !important;
+  border: 1px solid #E6E4DC !important;
+  border-radius: 14px !important;
+  box-shadow: 0 1px 3px rgba(17, 17, 17, 0.03) !important;
+}
+
+.period-segment-group {
+  background: #F4F3ED !important;
+  border: 1px solid #E6E4DC !important;
+  border-radius: 10px !important;
+  padding: 3px !important;
+}
+
+.period-seg-btn.active {
+  background: #111111 !important;
+  color: #FFFFFF !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+/* Calm Neutral Status Filter Tabs (no rainbow borders) */
+.filter-tab {
+  background: #F8F7F3 !important;
+  border: 1px solid #E4E2DA !important;
+  color: #404040 !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease !important;
+}
+
+.filter-tab:hover {
+  background: #EFECE3 !important;
+  border-color: #CFCBC0 !important;
+  color: #111111 !important;
+}
+
+.filter-tab.active {
+  background: #111111 !important;
+  border-color: #111111 !important;
+  color: #FFFFFF !important;
+}
+
+.filter-tab .tab-count,
+.filter-tab .filter-count {
+  background: rgba(17, 17, 17, 0.08) !important;
+  color: #262626 !important;
+}
+
+.filter-tab.active .tab-count,
+.filter-tab.active .filter-count {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: #FFFFFF !important;
+}
+
+/* 4. Clean Borderless-Column Data Tables */
+.table-container,
+.orders-table-wrap,
+.admin-card,
+.admin-table-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E6E4DC !important;
+  border-radius: 14px !important;
+  box-shadow: 0 1px 3px rgba(17, 17, 17, 0.03) !important;
+  overflow: hidden;
+}
+
+.orders-table thead th,
+.admin-table thead th,
+table thead th {
+  background: #F8F7F2 !important;
+  color: #6B6B6B !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  border-bottom: 1px solid #E6E4DC !important;
+  border-left: none !important;
+  border-right: none !important;
+}
+
+.orders-table tbody td,
+.admin-table tbody td,
+table tbody td {
+  border-bottom: 1px solid #F0EFE9 !important;
+  border-left: none !important;
+  border-right: none !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.orders-table tbody tr:hover td,
+.admin-table tbody tr:hover td {
+  background: #FAF9F5 !important;
+}
+
+/* 5. Clean Inputs & Primary Buttons */
+.admin-search-input,
+.search-input,
+.page-size-select {
+  background: #FAF9F5 !important;
+  border: 1px solid #E2E0D8 !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+.admin-search-input:focus,
+.search-input:focus,
+.page-size-select:focus {
+  background: #FFFFFF !important;
+  border-color: #111111 !important;
+  box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.08) !important;
+  outline: none !important;
+}
+
+.btn-admin-primary {
+  background: #111111 !important;
+  border-color: #111111 !important;
+  color: #FFFFFF !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+.btn-admin-primary:hover {
+  background: #1F4D46 !important;
+  border-color: #1F4D46 !important;
+}
+
+.btn-admin-subtle {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E0D8 !important;
+  color: #262626 !important;
+  border-radius: 10px !important;
+}
+
+.btn-admin-subtle:hover {
+  background: #F4F3ED !important;
+  border-color: #CFCBC0 !important;
+}
+
+/* 6. Clean Modals */
+.admin-modal-content {
+  border-radius: 16px !important;
+  border: 1px solid #E6E4DC !important;
+  box-shadow: 0 24px 60px rgba(17, 17, 17, 0.16) !important;
+}
