@@ -2273,3 +2273,175 @@ body.modal-open .floating-whatsapp-btn {
     font-size: 1.55rem;
   }
 }
+
+/* ==========================================================================
+   APP-WIDE LIGHTWEIGHT ANIMATIONS (React Bits-inspired) & MOBILE OPTIMIZATION
+   ========================================================================== */
+
+/* 1. Top Scroll Progress Hairline */
+.rb-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  background: linear-gradient(90deg, #1f4d46 0%, #111111 100%);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 9999;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* 2. FadeContent Staggered Card Reveal */
+.rb-fade-item {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.52s cubic-bezier(0.16, 1, 0.3, 1) var(--rb-stagger, 0ms),
+              transform 0.52s cubic-bezier(0.16, 1, 0.3, 1) var(--rb-stagger, 0ms);
+  will-change: opacity, transform;
+}
+
+.rb-fade-item.rb-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* 3. SpotlightCard Radial Cursor Sheen (Desktop Only) */
+@media (pointer: fine) {
+  .rb-spotlight {
+    position: relative;
+    overflow: hidden;
+  }
+  .rb-spotlight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      260px circle at var(--rb-mx, 50%) var(--rb-my, 50%),
+      rgba(255, 255, 255, 0.36),
+      transparent 72%
+    );
+    transition: opacity 0.28s ease;
+    z-index: 2;
+  }
+  .rb-spotlight:hover::after {
+    opacity: 1;
+  }
+}
+
+/* 4. ClickSpark Micro-Burst on Add-to-Bag & Wishlist */
+.rb-spark-burst {
+  position: fixed;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 10000;
+}
+
+.rb-spark-burst i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 8px;
+  border-radius: 2px;
+  background: #1f4d46;
+  transform-origin: 50% 100%;
+  transform: rotate(var(--rb-angle, 0deg)) translateY(-6px) scaleY(1);
+  animation: rbSparkFly 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.rb-spark-burst.rb-spark-warm i {
+  background: #c2410c;
+}
+
+@keyframes rbSparkFly {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--rb-angle, 0deg)) translateY(-4px) scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--rb-angle, 0deg)) translateY(-22px) scaleY(0.35);
+  }
+}
+
+/* 5. Cart Badge Pop */
+.rb-badge-pop {
+  animation: rbBadgePop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes rbBadgePop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.32); }
+  100% { transform: scale(1); }
+}
+
+/* 6. Mobile Device Optimizations (Performance, Ergonomics, Safe Areas) */
+html, body {
+  overflow-x: clip;
+  -webkit-tap-highlight-color: rgba(31, 77, 70, 0.12);
+}
+
+/* Tactile press feedback on touch screens */
+@media (hover: none) {
+  .btn:active,
+  .auros-hero-btn:active,
+  .btn-auros-outline:active,
+  .auros-add-bar:active,
+  .product-card-action-btn:active,
+  .cat-pill-btn:active,
+  .auros-filter-tab:active,
+  .floating-whatsapp-btn:active {
+    transform: scale(0.96);
+  }
+}
+
+@media (max-width: 768px) {
+  /* Prevent iOS Safari auto-zoom when focusing inputs */
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="search"],
+  input[type="password"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Snappier, lighter scroll reveals on phones */
+  .rb-fade-item {
+    transform: translate3d(0, 12px, 0);
+    transition: opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1) var(--rb-stagger, 0ms),
+                transform 0.38s cubic-bezier(0.16, 1, 0.3, 1) var(--rb-stagger, 0ms);
+  }
+
+  /* Safe-area bottom breathing room for footer & drawers */
+  .site-footer {
+    padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .mobile-nav-drawer {
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .floating-whatsapp-btn {
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rb-fade-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .rb-scroll-progress,
+  .rb-spark-burst {
+    display: none !important;
+  }
+}

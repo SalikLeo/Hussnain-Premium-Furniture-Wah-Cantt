@@ -393,9 +393,11 @@
     }, { passive: true });
 
     initScrollReveal();
+    initAppAnimations();
     setTimeout(initScrollReveal, 300);
-    window.addEventListener('hpf:products-reloaded', () => setTimeout(initScrollReveal, 100));
-    window.addEventListener('rev:products-loaded', () => setTimeout(initScrollReveal, 100));
+    setTimeout(initAppAnimations, 320);
+    window.addEventListener('hpf:products-reloaded', () => setTimeout(() => { initScrollReveal(); initAppAnimations(); }, 100));
+    window.addEventListener('rev:products-loaded', () => setTimeout(() => { initScrollReveal(); initAppAnimations(); }, 100));
 
     // Smooth Anchor Navigation
     document.addEventListener('click', (e) => {
@@ -434,7 +436,131 @@
     document.addEventListener('DOMContentLoaded', injectComponents);
   }
 
+  // Lightweight App-Wide Animations (React Bits-inspired: FadeContent, SpotlightCard, ClickSpark, Magnet, Scroll Progress)
+  function initAppAnimations() {
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+
+    // 1. Subtle 2px top scroll progress bar
+    if (!document.getElementById('rbScrollProgress')) {
+      const bar = document.createElement('div');
+      bar.id = 'rbScrollProgress';
+      bar.className = 'rb-scroll-progress';
+      bar.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(bar);
+
+      let ticking = false;
+      const updateProgress = () => {
+        ticking = false;
+        const doc = document.documentElement;
+        const maxScroll = doc.scrollHeight - window.innerHeight;
+        const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+        bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      };
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateProgress);
+        }
+      }, { passive: true });
+      updateProgress();
+    }
+
+    // 2. React Bits FadeContent staggered reveal for cards & sections
+    const animTargets = document.querySelectorAll(
+      '.auros-cat-card, .auros-product-card, .product-card, .auros-blog-card, .auros-promo-banner, .feature-card, .contact-info-card, .auros-testimonial-box'
+    );
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      animTargets.forEach(el => el.classList.add('rb-visible'));
+    } else {
+      if (!window.__rbFadeObserver) {
+        window.__rbFadeObserver = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('rb-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.06, rootMargin: '40px 0px -20px 0px' });
+      }
+      let batchIdx = 0;
+      animTargets.forEach((el) => {
+        if (el.dataset.rbObserved) return;
+        el.dataset.rbObserved = '1';
+        el.classList.add('rb-fade-item');
+        el.style.setProperty('--rb-stagger', `${(batchIdx % 4) * 55}ms`);
+        batchIdx++;
+        window.__rbFadeObserver.observe(el);
+      });
+    }
+
+    // 3. React Bits SpotlightCard subtle radial light on desktop cards
+    if (!reducedMotion && isFinePointer) {
+      document.querySelectorAll('.auros-cat-card, .auros-blog-card, .feature-card, .contact-info-card').forEach((card) => {
+        if (card.dataset.rbSpotBound) return;
+        card.dataset.rbSpotBound = '1';
+        card.classList.add('rb-spotlight');
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--rb-mx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--rb-my', `${e.clientY - rect.top}px`);
+        }, { passive: true });
+      });
+
+      // Gentle Magnet on floating WhatsApp button
+      const waBtn = document.querySelector('.floating-whatsapp-btn');
+      if (waBtn && !waBtn.dataset.rbMagBound) {
+        waBtn.dataset.rbMagBound = '1';
+        waBtn.addEventListener('mousemove', (e) => {
+          const rect = waBtn.getBoundingClientRect();
+          const dx = Math.max(-7, Math.min(7, (e.clientX - (rect.left + rect.width / 2)) * 0.25));
+          const dy = Math.max(-7, Math.min(7, (e.clientY - (rect.top + rect.height / 2)) * 0.25));
+          waBtn.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dy - 2).toFixed(1)}px, 0) scale(1.04)`;
+        });
+        waBtn.addEventListener('mouseleave', () => {
+          waBtn.style.transform = '';
+        });
+      }
+    }
+
+    // 4. React Bits ClickSpark micro-burst on Add-to-Bag / Wishlist clicks
+    if (!reducedMotion && !window.__rbSparkBound) {
+      window.__rbSparkBound = true;
+      document.addEventListener('click', (e) => {
+        const trigger = e.target.closest(
+          '.auros-add-bar, .product-card-action-btn, .auros-wish-btn, .product-card-wish, #pdpAddToCartBtn, .pdp-sticky-add-btn'
+        );
+        if (!trigger) return;
+        const x = e.clientX || (trigger.getBoundingClientRect().left + trigger.offsetWidth / 2);
+        const y = e.clientY || (trigger.getBoundingClientRect().top + trigger.offsetHeight / 2);
+        const container = document.createElement('span');
+        container.className = 'rb-spark-burst';
+        container.style.left = `${x}px`;
+        container.style.top = `${y}px`;
+        const isWish = trigger.classList.contains('auros-wish-btn') || trigger.classList.contains('product-card-wish');
+        if (isWish) container.classList.add('rb-spark-warm');
+        for (let i = 0; i < 6; i++) {
+          const ray = document.createElement('i');
+          ray.style.setProperty('--rb-angle', `${i * 60}deg`);
+          container.appendChild(ray);
+        }
+        document.body.appendChild(container);
+        setTimeout(() => container.remove(), 460);
+
+        // Pop cart badge on add-to-cart
+        if (!isWish) {
+          document.querySelectorAll('#navCartBadge, .cart-badge, .pill-badge').forEach((badge) => {
+            badge.classList.remove('rb-badge-pop');
+            void badge.offsetWidth;
+            badge.classList.add('rb-badge-pop');
+          });
+        }
+      }, { passive: true });
+    }
+  }
+
   window.initScrollReveal = initScrollReveal;
+  window.initAppAnimations = initAppAnimations;
 
   window.openMobileDrawer = function () {
     const drawer = document.getElementById('mobileDrawer');

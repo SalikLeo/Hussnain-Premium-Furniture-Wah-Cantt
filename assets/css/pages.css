@@ -1806,3 +1806,91 @@
     transform: none !important;
   }
 }
+
+/* ── Mobile Performance & Layout Polish (<= 768px / <= 640px) ── */
+@media (max-width: 768px) {
+  /* Disable heavy blurred aurora orbs & continuous float on phones for 60fps & battery */
+  .rb-aurora-bg {
+    display: none;
+  }
+  .auros-hero-circle {
+    animation: none;
+  }
+  .auros-hero-ring {
+    animation-duration: 70s;
+  }
+
+  /* Swipeable horizontal category filter bars on mobile */
+  .auros-filter-tabs,
+  .shop-category-pills {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    gap: 8px;
+    padding-bottom: 4px;
+    justify-content: flex-start;
+  }
+  .auros-filter-tabs::-webkit-scrollbar,
+  .shop-category-pills::-webkit-scrollbar {
+    display: none;
+  }
+  .auros-filter-tab,
+  .cat-pill-btn {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .auros-hero {
+    padding: 32px 0 42px;
+  }
+  .auros-hero-title {
+    font-size: clamp(1.9rem, 8.6vw, 2.5rem);
+  }
+  .auros-hero-sub {
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+  .auros-hero-actions {
+    width: 100%;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .auros-hero-actions .auros-hero-btn {
+    width: 100%;
+  }
+  .auros-hero-trust {
+    gap: 8px 14px;
+    font-size: 0.78rem;
+  }
+  .auros-hero-stage {
+    width: min(300px, 84%);
+  }
+  .rb-circular-badge {
+    width: 76px;
+    height: 76px;
+    left: -2px;
+    bottom: 6px;
+  }
+  .rb-circular-svg {
+    width: 68px;
+    height: 68px;
+  }
+  .rb-circular-center {
+    font-size: 0.88rem;
+  }
+
+  /* Tighter 2-column product grids on small phones */
+  .auros-product-grid,
+  .shop-grid {
+    gap: 12px;
+  }
+  .auros-cat-grid {
+    gap: 14px;
+  }
+}
