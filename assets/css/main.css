@@ -85,12 +85,12 @@ body {
   overflow-x: hidden;
   max-width: 100%;
   width: 100%;
-  background-color: #f3f6f3;
+  background-color: #e8f0ec;
   background-image:
-    radial-gradient(ellipse 85% 55% at 10% 16%, rgba(196, 224, 218, 0.56) 0%, rgba(196, 224, 218, 0) 62%),
-    radial-gradient(ellipse 75% 50% at 90% 42%, rgba(240, 224, 198, 0.54) 0%, rgba(240, 224, 198, 0) 60%),
-    radial-gradient(ellipse 82% 56% at 22% 82%, rgba(204, 228, 223, 0.5) 0%, rgba(204, 228, 223, 0) 62%),
-    linear-gradient(160deg, #eff5f3 0%, #f8f4ec 50%, #ebf2f0 100%);
+    radial-gradient(ellipse 85% 58% at 8% 14%, rgba(164, 208, 200, 0.62) 0%, rgba(164, 208, 200, 0) 60%),
+    radial-gradient(ellipse 78% 54% at 92% 40%, rgba(232, 206, 170, 0.6) 0%, rgba(232, 206, 170, 0) 58%),
+    radial-gradient(ellipse 82% 58% at 18% 84%, rgba(176, 212, 206, 0.56) 0%, rgba(176, 212, 206, 0) 60%),
+    linear-gradient(155deg, #e2efec 0%, #f3ece0 48%, #ddeae7 100%);
   background-attachment: fixed;
   color: var(--text-primary);
   position: relative;
