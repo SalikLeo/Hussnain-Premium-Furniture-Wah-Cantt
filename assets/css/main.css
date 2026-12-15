@@ -1855,10 +1855,42 @@ body > main > section:first-of-type,
 }
 
 @media (max-width: 768px) {
+  .qv-modal {
+    width: calc(100vw - 24px);
+    max-height: 88vh;
+    max-height: 88dvh;
+    border-radius: 14px;
+  }
+  .qv-modal-header {
+    padding: 13px 16px !important;
+    flex-shrink: 0;
+  }
   .qv-modal-body {
-    grid-template-columns: 1fr;
-    gap: 18px;
-    padding: 18px;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+    padding: 16px !important;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .qv-media-col {
+    flex: 0 0 220px !important;
+    width: 100% !important;
+    height: 220px !important;
+    aspect-ratio: auto !important;
+    border-radius: 10px !important;
+  }
+  .qv-info-col {
+    flex: 0 0 auto;
+    gap: 10px !important;
+  }
+  .qv-size-grid {
+    flex-direction: column;
+    gap: 8px !important;
+  }
+  .qv-size-grid .size-option-btn {
+    width: 100%;
+    justify-content: space-between;
   }
 }
 
