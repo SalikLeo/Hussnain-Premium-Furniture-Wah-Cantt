@@ -2966,7 +2966,7 @@ a.blog-page-card {
   font-weight: 800;
   letter-spacing: 0.06em;
   line-height: 0.92;
-  color: rgba(255, 255, 255, 0.36);
+  color: rgba(255, 255, 255, 0.48);
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
@@ -3143,33 +3143,39 @@ a.blog-page-card {
     padding: 40px 0 30px;
   }
   .ms-hero .auros-hero-media {
-    margin-top: 34px;
+    margin-top: 56px;
   }
   .ms-giant-word {
-    top: 53%;
-    font-size: clamp(3.2rem, 12vw, 6.2rem);
+    top: 250px;
+    transform: translate3d(-50%, 0, 0);
+    font-size: clamp(2.8rem, 11.5vw, 5.2rem);
     letter-spacing: 0.08em;
-    color: rgba(255, 255, 255, 0.44);
+    color: rgba(255, 255, 255, 0.52);
   }
   .ms-piece-pill {
-    right: 50%;
+    left: 50%;
+    right: auto;
     bottom: -16px;
-    transform: translateX(50%);
-    max-width: calc(100vw - 44px);
+    width: max-content;
+    max-width: calc(100vw - 36px);
+    transform: translateX(-50%);
   }
   .ms-piece-pill:hover {
-    transform: translateX(50%) translateY(-2px);
+    transform: translateX(-50%) translateY(-2px);
   }
   .ms-hero-controls {
-    margin-top: 38px;
+    margin-top: 40px;
     justify-content: center;
   }
 }
 
 @media (max-width: 640px) {
+  .ms-hero .auros-hero-media {
+    margin-top: 52px;
+  }
   .ms-giant-word {
-    top: 54%;
-    font-size: clamp(2.4rem, 12.5vw, 3.6rem);
+    top: 238px;
+    font-size: clamp(2.2rem, 11vw, 3.2rem);
     letter-spacing: 0.08em;
   }
   .ms-hero .rb-circular-badge {
