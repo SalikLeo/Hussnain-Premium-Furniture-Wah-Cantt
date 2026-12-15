@@ -850,10 +850,30 @@
     }).join('');
   }
 
+  function initMobileBottomNavHeroToggle() {
+    const hero = document.getElementById('msHero');
+    if (!hero) {
+      document.body.classList.remove('in-home-hero');
+      return;
+    }
+    const updateHeroState = () => {
+      const rect = hero.getBoundingClientRect();
+      const inHero = rect.bottom > window.innerHeight * 0.35;
+      document.body.classList.toggle('in-home-hero', inHero);
+    };
+    updateHeroState();
+    window.addEventListener('scroll', updateHeroState, { passive: true });
+    window.addEventListener('resize', updateHeroState, { passive: true });
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', renderMobileMenuTopCategories);
+    document.addEventListener('DOMContentLoaded', () => {
+      renderMobileMenuTopCategories();
+      initMobileBottomNavHeroToggle();
+    });
   } else {
     renderMobileMenuTopCategories();
+    initMobileBottomNavHeroToggle();
   }
   window.addEventListener('hpf:products-reloaded', renderMobileMenuTopCategories);
   window.addEventListener('rev:products-loaded', renderMobileMenuTopCategories);
