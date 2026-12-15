@@ -939,6 +939,24 @@
           }
         }, 3800);
       }
+      // 4. Live random stock product image swap on the Solid Wood Quality craft banner
+      const promoBanner = document.querySelector('.auros-promo-banner');
+      const promoImg = document.querySelector('.auros-promo-media img');
+      if (promoBanner && promoImg) {
+        let promoPaused = false;
+        promoBanner.addEventListener('mouseenter', () => { promoPaused = true; });
+        promoBanner.addEventListener('mouseleave', () => { promoPaused = false; });
+
+        setInterval(() => {
+          if (promoPaused || document.hidden) return;
+          const all = getCatalogProducts().filter(p => p && p.img);
+          const curSrc = promoImg.getAttribute('src') || '';
+          const candidates = all.filter(p => p.img !== curSrc);
+          if (!candidates.length) return;
+          const pick = candidates[Math.floor(Math.random() * candidates.length)];
+          swapImgSmooth(promoImg, pick.img, pick.name);
+        }, 5000);
+      }
     }
 
     document.addEventListener('DOMContentLoaded', () => {
