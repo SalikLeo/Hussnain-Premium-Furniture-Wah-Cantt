@@ -25,7 +25,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
   <!-- Admin Portal CSS -->
-  <link rel="stylesheet" href="admin.css?v=6.3">
+  <link rel="stylesheet" href="admin.css?v=6.4">
 </head>
 <body>
 
@@ -488,11 +488,20 @@
         </div>
       </section>
 
-      <!-- Customer Search -->
-      <div class="controls-bar" style="margin-bottom: 12px;">
-        <div class="search-input-wrapper" style="width: 100%; max-width: 480px;">
+      <!-- Customer Search & Sort -->
+      <div class="controls-bar cust-controls-bar" style="margin-bottom: 14px;">
+        <div class="search-input-wrapper" style="flex: 1; min-width: 240px; max-width: 440px;">
           <i class="fas fa-search"></i>
-          <input type="text" id="custSearchInput" class="admin-search-input" placeholder="Search customers by name, phone, address..." oninput="handleCustomerSearch()">
+          <input type="text" id="custSearchInput" class="admin-search-input" placeholder="Search customers by name, phone, city, address..." oninput="handleCustomerSearch()">
+        </div>
+        <div class="cust-controls-right">
+          <span id="custResultCount" class="cust-result-count">0 customers</span>
+          <select id="custSortSelect" class="cust-sort-select" aria-label="Sort customers" onchange="handleCustomerSort()">
+            <option value="recent">Sort: Newest Order</option>
+            <option value="spent">Sort: Highest Spent</option>
+            <option value="orders">Sort: Most Orders</option>
+            <option value="name">Sort: Name A–Z</option>
+          </select>
         </div>
       </div>
 
@@ -883,7 +892,7 @@
     }
   </style>
 
-  <script src="admin.js?v=7.9"></script>
+  <script src="admin.js?v=8.0"></script>
 
   <!-- ═══ CATEGORY MANAGEMENT MODAL ═══════════════════════════════════ -->
   <div class="admin-modal-overlay" id="categoryManagerModal" onclick="if(event.target===this) closeCategoryManagerModal()">

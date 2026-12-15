@@ -2857,6 +2857,14 @@ function getAggregatedCustomers() {
   return Array.from(map.values()).sort((a, b) => b.lastOrderDate - a.lastOrderDate);
 }
 
+let customerSortBy = 'recent';
+
+function getCustomerInitials(name) {
+  const parts = String(name || 'C').trim().split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+  return (parts[0] || 'C').slice(0, 2).toUpperCase();
+}
+
 function renderCustomersView() {
   const customers = getAggregatedCustomers();
 
@@ -2888,56 +2896,80 @@ function renderCustomersView() {
     );
   });
 
+  // Sort
+  if (customerSortBy === 'spent') {
+    filtered.sort((a, b) => (b.totalSpent || 0) - (a.totalSpent || 0));
+  } else if (customerSortBy === 'orders') {
+    filtered.sort((a, b) => (b.ordersCount || 0) - (a.ordersCount || 0) || (b.totalSpent || 0) - (a.totalSpent || 0));
+  } else if (customerSortBy === 'name') {
+    filtered.sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+  } else {
+    filtered.sort((a, b) => new Date(b.lastOrderDate || 0) - new Date(a.lastOrderDate || 0));
+  }
+
+  const countEl = document.getElementById('custResultCount');
+  if (countEl) {
+    countEl.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'customer' : 'customers'}`;
+  }
+
   // Table Body
   const tbody = document.getElementById('customersTableBody');
   if (tbody) {
     if (filtered.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 32px; color: var(--text-muted);">No customers found matching search.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 36px; color: var(--text-muted);">No customers found matching search.</td></tr>`;
     } else {
       tbody.innerHTML = filtered.map(c => {
         const phoneDigits = c.cleanPhone.startsWith('0') ? '92' + c.cleanPhone.substring(1) : c.cleanPhone;
         const waLink = c.cleanPhone ? `https://wa.me/${phoneDigits}?text=Hello%20${encodeURIComponent(c.name)}%2C%20Hussnain%20Premium%20Furniture%20Customer%20Care` : '#';
         const callLink = c.cleanPhone ? `tel:${c.cleanPhone}` : '#';
+        const initials = getCustomerInitials(c.name);
+        const isRepeat = c.ordersCount > 1;
+        const spentClass = c.totalSpent > 0 ? 'cust-spent-val' : 'cust-spent-val is-zero';
 
         return `
-          <tr>
+          <tr class="cust-table-row">
             <td>
-              <strong style="color: var(--text-pure); font-size: 0.88rem;">${escapeHtml(c.name)}</strong>
-              
-            </td>
-            <td>
-              <div style="font-size: 0.82rem; font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">
-                ${escapeHtml(c.phone || 'No phone')}
-              </div>
-              <div style="display: flex; gap: 6px;">
-                <a href="${waLink}" target="_blank" rel="noopener" class="btn-action-icon btn-action-wa" style="width: 30px; height: 30px;" title="Chat on WhatsApp">
-                  ${SVG_ICONS.whatsapp}
-                </a>
-                <a href="${callLink}" class="btn-action-icon btn-action-call" style="width: 30px; height: 30px;" title="Call Customer">
-                  ${SVG_ICONS.phone}
-                </a>
+              <div class="cust-identity-cell">
+                <span class="cust-avatar${isRepeat ? ' is-repeat' : ''}" aria-hidden="true">${escapeHtml(initials)}</span>
+                <div class="cust-identity-meta">
+                  <strong class="cust-name">${escapeHtml(c.name)}</strong>
+                </div>
               </div>
             </td>
             <td>
-              <div style="font-size: 0.82rem; color: var(--text-primary); max-width: 260px; line-height: 1.35;">
-                ${escapeHtml(c.address)}
+              <div class="cust-contact-row">
+                <span class="cust-phone-num">${escapeHtml(c.phone || 'No phone')}</span>
+                ${c.cleanPhone ? `
+                  <div class="cust-contact-btns">
+                    <a href="${waLink}" target="_blank" rel="noopener" class="btn-action-icon btn-action-wa cust-icon-btn" title="Chat on WhatsApp" aria-label="WhatsApp ${escapeHtml(c.name)}">
+                      ${SVG_ICONS.whatsapp}
+                    </a>
+                    <a href="${callLink}" class="btn-action-icon btn-action-call cust-icon-btn" title="Call Customer" aria-label="Call ${escapeHtml(c.name)}">
+                      ${SVG_ICONS.phone}
+                    </a>
+                  </div>
+                ` : ''}
               </div>
-              <div style="font-size: 0.72rem; color: var(--text-muted);">${escapeHtml(c.city)}</div>
             </td>
             <td>
-              <span class="status-badge confirmed" style="font-size: 0.68rem;">
+              <div class="cust-addr-street">${escapeHtml(c.address || '—')}</div>
+              ${c.city ? `<span class="cust-city-tag">${escapeHtml(c.city)}</span>` : ''}
+            </td>
+            <td>
+              <span class="cust-orders-pill${isRepeat ? ' is-repeat' : ''}">
                 ${c.ordersCount} ${c.ordersCount === 1 ? 'Order' : 'Orders'}
               </span>
             </td>
             <td>
-              <strong style="color: var(--accent-blue); font-size: 0.88rem;">${formatPKR(c.totalSpent)}</strong>
+              <strong class="${spentClass}">${formatPKR(c.totalSpent)}</strong>
             </td>
             <td>
-              <span style="font-size: 0.76rem; color: var(--text-secondary);">${formatOrderDateTime(c.lastOrderDate)}</span>
+              <span class="cust-last-date">${formatOrderDateTime(c.lastOrderDate)}</span>
             </td>
             <td style="text-align: right;">
-              <button class="btn-admin btn-admin-subtle" style="padding: 6px 10px; font-size: 0.76rem;" onclick="viewCustomerOrders('${escapeJsAttr(c.name)}')" title="Filter orders for this customer">
-                <i class="fas fa-list text-cyan"></i> Orders
+              <button class="cust-orders-btn" onclick="viewCustomerOrders('${escapeJsAttr(c.name)}')" title="Filter orders for this customer">
+                <span>View Orders</span>
+                <i class="fas fa-arrow-right" aria-hidden="true"></i>
               </button>
             </td>
           </tr>
@@ -2956,22 +2988,28 @@ function renderCustomersView() {
         const waPhone = c.cleanPhone ? (c.cleanPhone.startsWith('0') ? '92' + c.cleanPhone.substring(1) : c.cleanPhone) : '';
         const waLink = waPhone ? `https://wa.me/${waPhone}` : '#';
         const telLink = c.cleanPhone ? `tel:${c.cleanPhone}` : '#';
+        const initials = getCustomerInitials(c.name);
+        const isRepeat = c.ordersCount > 1;
         return `
-        <div class="mobile-order-card">
+        <div class="mobile-order-card cust-mobile-card">
           <div class="m-order-header">
-            <div>
-              <strong style="font-size: 0.95rem; color: var(--text-pure);">${escapeHtml(c.name)}</strong>
-              <div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 2px;">${escapeHtml(c.phone)}</div>
+            <div class="cust-identity-cell">
+              <span class="cust-avatar${isRepeat ? ' is-repeat' : ''}" aria-hidden="true">${escapeHtml(initials)}</span>
+              <div>
+                <strong style="font-size: 0.94rem; color: var(--text-pure);">${escapeHtml(c.name)}</strong>
+                <div class="cust-phone-num" style="font-size: 0.76rem; color: var(--text-muted); margin-top: 2px;">${escapeHtml(c.phone)}</div>
+              </div>
             </div>
-            <span class="status-badge confirmed">${c.ordersCount} ${c.ordersCount === 1 ? 'Order' : 'Orders'}</span>
+            <span class="cust-orders-pill${isRepeat ? ' is-repeat' : ''}">${c.ordersCount} ${c.ordersCount === 1 ? 'Order' : 'Orders'}</span>
           </div>
-          <div style="padding: 8px 0; font-size: 0.8rem; color: var(--text-secondary); border-top: 1px dashed var(--border-subtle); margin: 6px 0;">
-            ${escapeHtml(c.address)}${c.city ? ` • ${escapeHtml(c.city)}` : ''}
+          <div style="padding: 9px 0; font-size: 0.8rem; color: var(--text-secondary); border-top: 1px dashed var(--border-subtle); margin: 8px 0;">
+            <span>${escapeHtml(c.address)}</span>
+            ${c.city ? `<span class="cust-city-tag" style="margin-left: 6px;">${escapeHtml(c.city)}</span>` : ''}
           </div>
           <div class="m-order-actions" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
             <div>
               <span style="font-size: 0.72rem; color: var(--text-muted); display: block;">Total Spend</span>
-              <strong style="color: var(--accent-blue); font-size: 0.95rem;">${formatPKR(c.totalSpent)}</strong>
+              <strong class="cust-spent-val${c.totalSpent <= 0 ? ' is-zero' : ''}" style="font-size: 0.96rem;">${formatPKR(c.totalSpent)}</strong>
             </div>
             <div style="display: flex; align-items: center; gap: 6px;">
               ${c.cleanPhone ? `
@@ -2995,6 +3033,11 @@ function renderCustomersView() {
 
 function handleCustomerSearch() {
   customerSearchQuery = document.getElementById('custSearchInput')?.value || '';
+  renderCustomersView();
+}
+
+function handleCustomerSort() {
+  customerSortBy = document.getElementById('custSortSelect')?.value || 'recent';
   renderCustomersView();
 }
 
