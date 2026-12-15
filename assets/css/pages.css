@@ -3164,7 +3164,7 @@ a.blog-page-card {
   z-index: 0;
 }
 
-/* Subtle Full-Hero Product Photo Backdrop (13% visibility, crisp & unstretched) */
+/* Subtle Full-Hero Product Photo Backdrop (14% visibility, seamlessly feathered edges) */
 .ms-bg-photo-wrap {
   position: absolute;
   inset: 0;
@@ -3175,23 +3175,24 @@ a.blog-page-card {
 
 .ms-bg-photo {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+  left: 50%;
+  top: 50%;
+  width: min(94vh, 94vw);
+  height: min(94vh, 94vw);
+  object-fit: cover;
   object-position: center center;
   opacity: 0;
-  transform: scale(1.03);
+  transform: translate(-50%, -50%) scale(1.04);
   mix-blend-mode: multiply;
-  -webkit-mask-image: radial-gradient(ellipse 66% 78% at 50% 50%, #000 48%, transparent 96%);
-  mask-image: radial-gradient(ellipse 66% 78% at 50% 50%, #000 48%, transparent 96%);
+  -webkit-mask-image: radial-gradient(closest-side, #000 34%, rgba(0, 0, 0, 0.52) 68%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 34%, rgba(0, 0, 0, 0.52) 68%, transparent 100%);
   transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
 .ms-bg-photo.is-active {
   opacity: 0.14;
-  transform: scale(1);
+  transform: translate(-50%, -50%) scale(1);
 }
 
 .ms-bg-wipe {
