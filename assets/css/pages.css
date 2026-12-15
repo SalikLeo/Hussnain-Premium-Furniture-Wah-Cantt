@@ -3049,15 +3049,15 @@ a.blog-page-card {
 /* Giant Translucent Parallax Backdrop Word */
 .ms-giant-word {
   position: absolute;
-  left: 50%;
-  top: 48%;
-  transform: translate3d(-50%, -52%, 0);
+  left: 31%;
+  top: 76%;
+  transform: translate3d(-50%, -50%, 0);
   font-family: var(--font-display);
-  font-size: clamp(4rem, 11.5vw, 10.5rem);
+  font-size: clamp(3rem, 6.8vw, 6.4rem);
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   line-height: 0.92;
-  color: rgba(255, 255, 255, 0.48);
+  color: rgba(255, 255, 255, 0.44);
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
