@@ -10,17 +10,24 @@
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="assets/css/main.css?v=5.8">
-  <link rel="stylesheet" href="assets/css/pages.css?v=5.5">
+  <link rel="stylesheet" href="assets/css/pages.css?v=5.7">
 </head>
 <body>
 
-  <!-- ═══ 1. SAGE-MINT HERO (React Bits Motion) ═══════════════════ -->
-  <section class="auros-hero">
-    <!-- Subtle Aurora Ambient Light (React Bits Aurora-inspired, brand sage/cream palette) -->
+  <!-- ═══ 1. ANIMATED PANEL-WIPE SHOWCASE HERO ════════════════════ -->
+  <section class="auros-hero ms-hero" id="msHero" data-slide="0">
+    <!-- Animated Pastel Curtain Wipe Backdrop -->
+    <div class="ms-bg-layer ms-bg-base" id="msBgBase" aria-hidden="true"></div>
+    <div class="ms-bg-layer ms-bg-wipe" id="msBgWipe" aria-hidden="true"></div>
+
+    <!-- Subtle Ambient Light Orbs -->
     <div class="rb-aurora-bg" aria-hidden="true">
       <span class="rb-aurora-orb rb-aurora-orb-1"></span>
       <span class="rb-aurora-orb rb-aurora-orb-2"></span>
     </div>
+
+    <!-- Giant Translucent Parallax Backdrop Word -->
+    <div class="ms-giant-word" id="msGiantWord" aria-hidden="true">LOUNGE</div>
 
     <div class="site-container auros-hero-inner">
       <div class="auros-hero-copy">
@@ -65,14 +72,14 @@
       </div>
 
       <div class="auros-hero-media">
-        <div class="auros-hero-stage">
+        <div class="auros-hero-stage" id="msHeroStage">
           <div class="auros-hero-ring" aria-hidden="true"></div>
-          <a href="shop.html" class="auros-hero-circle" id="heroCircleStage" aria-label="View featured product" title="View product details">
-            <img id="heroImgA" class="hero-swap-img is-active" src="assets/images/hero-chair.png" alt="Hussnain Chiato Solid Wood Lounge Chair" fetchpriority="high">
+          <a href="product.html?id=hpf-chiato-chair-01" class="auros-hero-circle" id="heroCircleStage" aria-label="View Chiato Boucle Lounge Chair" title="View Chiato Boucle Lounge Chair">
+            <img id="heroImgA" class="hero-swap-img is-active" src="assets/images/hero-chair.png" alt="Chiato Boucle Lounge Chair" fetchpriority="high">
             <img id="heroImgB" class="hero-swap-img" src="assets/images/hero-chair.png" alt="" aria-hidden="true">
           </a>
 
-          <!-- Rotating Circular Text Stamp (React Bits CircularText-inspired) -->
+          <!-- Rotating Circular Text Stamp -->
           <div class="rb-circular-badge" aria-hidden="true">
             <svg viewBox="0 0 120 120" class="rb-circular-svg">
               <defs>
@@ -84,7 +91,35 @@
             </svg>
             <span class="rb-circular-center">H.</span>
           </div>
+
+          <!-- Floating Active Product Tag -->
+          <a href="product.html?id=hpf-chiato-chair-01" class="ms-piece-pill" id="msPiecePill">
+            <span class="ms-piece-name" id="msPieceName">Chiato Boucle Lounge Chair</span>
+            <span class="ms-piece-price" id="msPiecePrice">Rs. 48,500</span>
+            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </a>
         </div>
+      </div>
+    </div>
+
+    <!-- Bottom Interactive Slider Controls (Sliding Underline + Arrows) -->
+    <div class="site-container ms-hero-controls">
+      <div class="ms-tabs-wrap" id="msHeroTabs" role="tablist" aria-label="Featured furniture showcase">
+        <button type="button" class="ms-tab active" data-slide="0" role="tab" aria-selected="true">Lounge</button>
+        <button type="button" class="ms-tab" data-slide="1" role="tab" aria-selected="false">Sofas</button>
+        <button type="button" class="ms-tab" data-slide="2" role="tab" aria-selected="false">Dining</button>
+        <button type="button" class="ms-tab" data-slide="3" role="tab" aria-selected="false">Bedroom</button>
+        <span class="ms-tab-indicator" id="msTabIndicator" aria-hidden="true"></span>
+      </div>
+
+      <div class="ms-arrows-wrap">
+        <span class="ms-slide-counter" id="msSlideCounter">01 / 04</span>
+        <button type="button" class="ms-arrow-btn" id="msHeroPrev" aria-label="Previous featured piece">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="ms-arrow-btn" id="msHeroNext" aria-label="Next featured piece">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
       </div>
     </div>
   </section>
@@ -466,57 +501,183 @@
         });
       }
 
-      // 3. Smooth random product image crossfade inside the hero circle (clickable to open that product)
+      // 3. Interactive Panel-Wipe Hero Showcase Slider (Smoothie Slider-inspired)
+      const heroEl = document.getElementById('msHero');
+      const bgBase = document.getElementById('msBgBase');
+      const bgWipe = document.getElementById('msBgWipe');
+      const giantWord = document.getElementById('msGiantWord');
       const circleEl = document.getElementById('heroCircleStage');
       const imgA = document.getElementById('heroImgA');
       const imgB = document.getElementById('heroImgB');
-      if (circleEl && imgA && imgB && typeof getCatalogProducts === 'function') {
-        const pool = getCatalogProducts()
-          .filter(p => p && p.img && p.id)
-          .map(p => ({ id: p.id, src: p.img, alt: p.name || 'Hussnain Premium Furniture' }));
+      const piecePill = document.getElementById('msPiecePill');
+      const pieceName = document.getElementById('msPieceName');
+      const piecePrice = document.getElementById('msPiecePrice');
+      const tabsWrap = document.getElementById('msHeroTabs');
+      const indicator = document.getElementById('msTabIndicator');
+      const counterEl = document.getElementById('msSlideCounter');
+      const prevBtn = document.getElementById('msHeroPrev');
+      const nextBtn = document.getElementById('msHeroNext');
 
-        const setCircleLink = (item) => {
-          if (!item || !item.id) return;
-          circleEl.href = `product.html?id=${encodeURIComponent(item.id)}`;
-          circleEl.title = `View ${item.alt}`;
-          circleEl.setAttribute('aria-label', `View ${item.alt}`);
+      if (heroEl && circleEl && imgA && imgB) {
+        const catalog = typeof getCatalogProducts === 'function' ? getCatalogProducts() : [];
+        const findProd = (cat, fallback) => {
+          const m = catalog.find(p => p && (p.id === fallback.id || p.category === cat));
+          return m ? { id: m.id, name: m.name, price: m.price, img: m.img } : fallback;
         };
 
-        const initialSrc = imgA.getAttribute('src') || '';
-        const initialMatch = pool.find(item => item.src === initialSrc) || pool[0];
-        setCircleLink(initialMatch);
+        const slides = [
+          {
+            word: 'LOUNGE',
+            bg: 'linear-gradient(135deg, #dcebe9 0%, #cae0de 48%, #b6d4d1 100%)',
+            product: findProd('chairs', { id: 'hpf-chiato-chair-01', name: 'Chiato Boucle Lounge Chair', price: 48500, img: 'assets/images/hero-chair.png' })
+          },
+          {
+            word: 'SOFAS',
+            bg: 'linear-gradient(135deg, #efe7dc 0%, #e4d8c8 48%, #d7c7b2 100%)',
+            product: findProd('sofas', { id: 'hpf-miro-sofa-01', name: 'Miro 3-Seater Walnut Sofa', price: 145000, img: 'assets/images/prod-sofa-walnut.png' })
+          },
+          {
+            word: 'DINING',
+            bg: 'linear-gradient(135deg, #f5e5e1 0%, #edd5cf 48%, #e2c2ba 100%)',
+            product: findProd('dining', { id: 'hpf-chiniot-dining-01', name: 'Solid Sheesham Dining Set', price: 165000, img: 'assets/images/prod-dining-sheesham.png' })
+          },
+          {
+            word: 'BEDROOM',
+            bg: 'linear-gradient(135deg, #e1e8ec 0%, #d2dde3 48%, #c0cfd7 100%)',
+            product: findProd('beds', { id: 'hpf-chiniot-canopy-bed-05', name: 'Solid Wood Minimalist King Bed', price: 135000, img: 'assets/images/prod-bed-chiniot.png' })
+          }
+        ];
 
-        if (!reducedMotion && pool.length > 1) {
-          let activeSlot = 'A';
-          let lastSrc = initialSrc;
-          let isPaused = false;
+        let currentIdx = 0;
+        let activeSlot = 'A';
+        let isAnimating = false;
+        let isPaused = false;
+        let touchStartX = 0;
 
-          circleEl.addEventListener('mouseenter', () => { isPaused = true; });
-          circleEl.addEventListener('mouseleave', () => { isPaused = false; });
+        const positionIndicator = (idx) => {
+          if (!tabsWrap || !indicator) return;
+          const tab = tabsWrap.querySelector(`.ms-tab[data-slide="${idx}"]`);
+          if (!tab) return;
+          indicator.style.width = `${tab.offsetWidth}px`;
+          indicator.style.transform = `translate3d(${tab.offsetLeft}px, 0, 0)`;
+        };
 
-          const swapNext = () => {
-            if (isPaused || document.hidden) return;
-            const candidates = pool.filter(item => item.src !== lastSrc);
-            if (!candidates.length) return;
-            const next = candidates[Math.floor(Math.random() * candidates.length)];
-            const preloader = new Image();
-            preloader.onload = () => {
-              const incoming = activeSlot === 'A' ? imgB : imgA;
-              const outgoing = activeSlot === 'A' ? imgA : imgB;
-              incoming.src = next.src;
-              incoming.alt = next.alt;
-              incoming.removeAttribute('aria-hidden');
-              outgoing.setAttribute('aria-hidden', 'true');
-              incoming.classList.add('is-active');
-              outgoing.classList.remove('is-active');
-              activeSlot = activeSlot === 'A' ? 'B' : 'A';
-              lastSrc = next.src;
-              setCircleLink(next);
-            };
-            preloader.src = next.src;
+        const applySlideMeta = (idx) => {
+          const s = slides[idx];
+          const prodUrl = `product.html?id=${encodeURIComponent(s.product.id)}`;
+          circleEl.href = prodUrl;
+          circleEl.title = `View ${s.product.name}`;
+          circleEl.setAttribute('aria-label', `View ${s.product.name}`);
+          if (piecePill) piecePill.href = prodUrl;
+          if (pieceName) pieceName.textContent = s.product.name;
+          if (piecePrice) piecePrice.textContent = typeof formatPrice === 'function' ? formatPrice(s.product.price) : `Rs. ${Number(s.product.price || 0).toLocaleString('en-PK')}`;
+          if (counterEl) counterEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+          if (tabsWrap) {
+            tabsWrap.querySelectorAll('.ms-tab').forEach((t, i) => {
+              const isActive = i === idx;
+              t.classList.toggle('active', isActive);
+              t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            });
+            positionIndicator(idx);
+          }
+        };
+
+        if (bgBase) bgBase.style.background = slides[0].bg;
+        applySlideMeta(0);
+        window.addEventListener('resize', () => positionIndicator(currentIdx), { passive: true });
+        setTimeout(() => positionIndicator(currentIdx), 120);
+
+        const goToSlide = (targetIdx, direction = 1) => {
+          const nextIdx = (targetIdx + slides.length) % slides.length;
+          if (nextIdx === currentIdx || isAnimating) return;
+          const nextSlide = slides[nextIdx];
+          isAnimating = true;
+
+          const finish = () => {
+            if (bgBase) bgBase.style.background = nextSlide.bg;
+            if (bgWipe) {
+              bgWipe.classList.remove('wiping-next', 'wiping-prev');
+              bgWipe.style.opacity = '0';
+            }
+            currentIdx = nextIdx;
+            isAnimating = false;
           };
 
-          setInterval(swapNext, 4200);
+          const preloader = new Image();
+          const runTransition = () => {
+            // 1. Curtain wipe backdrop
+            if (!reducedMotion && bgWipe) {
+              bgWipe.style.background = nextSlide.bg;
+              bgWipe.style.opacity = '1';
+              bgWipe.classList.remove('wiping-next', 'wiping-prev');
+              void bgWipe.offsetWidth;
+              bgWipe.classList.add(direction >= 0 ? 'wiping-next' : 'wiping-prev');
+            } else if (bgBase) {
+              bgBase.style.background = nextSlide.bg;
+            }
+
+            // 2. Parallax backdrop word swap
+            if (giantWord) {
+              if (!reducedMotion) {
+                giantWord.classList.add(direction >= 0 ? 'word-exit-left' : 'word-exit-right');
+                setTimeout(() => {
+                  giantWord.textContent = nextSlide.word;
+                  giantWord.classList.remove('word-exit-left', 'word-exit-right');
+                  giantWord.classList.add(direction >= 0 ? 'word-enter-right' : 'word-enter-left');
+                  void giantWord.offsetWidth;
+                  giantWord.classList.remove('word-enter-right', 'word-enter-left');
+                }, 240);
+              } else {
+                giantWord.textContent = nextSlide.word;
+              }
+            }
+
+            // 3. Crossfade + parallax product image inside the circle
+            const incoming = activeSlot === 'A' ? imgB : imgA;
+            const outgoing = activeSlot === 'A' ? imgA : imgB;
+            incoming.src = nextSlide.product.img;
+            incoming.alt = nextSlide.product.name;
+            incoming.removeAttribute('aria-hidden');
+            outgoing.setAttribute('aria-hidden', 'true');
+            incoming.classList.add('is-active');
+            outgoing.classList.remove('is-active');
+            activeSlot = activeSlot === 'A' ? 'B' : 'A';
+
+            applySlideMeta(nextIdx);
+            setTimeout(finish, reducedMotion ? 20 : 820);
+          };
+
+          preloader.onload = runTransition;
+          preloader.onerror = runTransition;
+          preloader.src = nextSlide.product.img;
+        };
+
+        if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(currentIdx - 1, -1));
+        if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(currentIdx + 1, 1));
+        if (tabsWrap) {
+          tabsWrap.addEventListener('click', (e) => {
+            const tab = e.target.closest('.ms-tab');
+            if (!tab) return;
+            const target = parseInt(tab.dataset.slide, 10);
+            if (!isNaN(target)) goToSlide(target, target > currentIdx ? 1 : -1);
+          });
+        }
+
+        heroEl.addEventListener('mouseenter', () => { isPaused = true; });
+        heroEl.addEventListener('mouseleave', () => { isPaused = false; });
+        heroEl.addEventListener('touchstart', (e) => {
+          if (e.touches && e.touches[0]) touchStartX = e.touches[0].clientX;
+        }, { passive: true });
+        heroEl.addEventListener('touchend', (e) => {
+          if (!e.changedTouches || !e.changedTouches[0]) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 45) goToSlide(dx < 0 ? currentIdx + 1 : currentIdx - 1, dx < 0 ? 1 : -1);
+        }, { passive: true });
+
+        if (!reducedMotion) {
+          setInterval(() => {
+            if (!isPaused && !document.hidden) goToSlide(currentIdx + 1, 1);
+          }, 5200);
         }
       }
     }
