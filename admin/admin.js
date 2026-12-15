@@ -114,7 +114,7 @@ const REAL_BASELINE_ORDERS = [
     city: 'Wah Cantt',
     notes: '',
     payment_method: 'Cash on Delivery (COD)',
-    delivery_label: 'White-Glove Furniture Delivery (5–7 Days)',
+    delivery_label: 'Standard Home Delivery (5–7 Days)',
     delivery_cost: 2500,
     items: [
       { name: 'Miro 3-Seater Walnut Sofa', size: '3-Seater', qty: 1, price: 145000 },
@@ -133,7 +133,7 @@ const REAL_BASELINE_ORDERS = [
     city: 'Islamabad',
     notes: 'Please confirm delivery slot on call before dispatch.',
     payment_method: 'Cash on Delivery (COD)',
-    delivery_label: 'White-Glove Furniture Delivery (5–7 Days)',
+    delivery_label: 'Standard Home Delivery (5–7 Days)',
     delivery_cost: 2500,
     items: [
       { name: 'Chiniot Sheesham Dining Set', size: '6-Seater', qty: 1, price: 185000 }
@@ -151,7 +151,7 @@ const REAL_BASELINE_ORDERS = [
     city: 'Lahore',
     notes: '',
     payment_method: 'Cash on Delivery (COD)',
-    delivery_label: 'White-Glove Furniture Delivery (5–7 Days)',
+    delivery_label: 'Standard Home Delivery (5–7 Days)',
     delivery_cost: 2500,
     items: [
       { name: 'Royal Tufted King Bed', size: 'King', qty: 1, price: 165000 },
@@ -170,7 +170,7 @@ const REAL_BASELINE_ORDERS = [
     city: 'Rawalpindi',
     notes: '',
     payment_method: 'Cash on Delivery (COD)',
-    delivery_label: 'White-Glove Furniture Delivery (5–7 Days)',
+    delivery_label: 'Standard Home Delivery (5–7 Days)',
     delivery_cost: 2500,
     items: [
       { name: 'Oakwood Media Console', size: '72-Inch', qty: 1, price: 72000 }
@@ -293,8 +293,8 @@ function triggerOrderNotification(order) {
   playOrderChime();
 
   const orderId = order.id || 'New';
-  const customerName = (order.customer && order.customer.name) ? order.customer.name : (order.name || 'Customer');
-  const amountVal = order.total || order.amount || 0;
+  const customerName = order.customer_name || (order.customer && order.customer.name) || order.name || 'Customer';
+  const amountVal = order.total_amount ?? order.total ?? order.amount ?? 0;
   const amountStr = typeof formatPKR === 'function' ? formatPKR(amountVal) : ('Rs. ' + amountVal);
 
   // 2. Browser Push / System Notification (Desktop & Mobile Browser)
@@ -503,31 +503,27 @@ function notifyCustomerOrderStatusChanged(orderId, newStatus, legacyId) {
 function syncAdminFromStorageOrEvent(eventData) {
   let updatedOrders = null;
 
-  // 1. If payload carries full allOrders array, adopt it directly
-  if (eventData && Array.isArray(eventData.allOrders) && eventData.allOrders.length > 0) {
-    const cleaned = purgeDummyOrders(eventData.allOrders);
-    if (cleaned.length > 0) {
-      updatedOrders = normalizeInvoiceNumbers(cleaned);
-    }
+  // 1. If payload carries full allOrders array (including empty array after deleting all orders), adopt it directly
+  if (eventData && Array.isArray(eventData.allOrders)) {
+    const cleaned = filterDeletedOrders(purgeDummyOrders(eventData.allOrders));
+    updatedOrders = normalizeInvoiceNumbers(cleaned);
   }
 
   // 2. Otherwise re-read storage
-  if (!updatedOrders) {
+  if (updatedOrders === null) {
     const stored = getStorageWithFallback(STORAGE_KEYS.orders, 'rm_orders');
-    if (stored) {
+    if (stored !== null) {
       try {
         const parsed = JSON.parse(stored);
         if (Array.isArray(parsed)) {
-          const cleaned = purgeDummyOrders(parsed);
-          if (cleaned.length > 0) {
-            updatedOrders = normalizeInvoiceNumbers(cleaned);
-          }
+          const cleaned = filterDeletedOrders(purgeDummyOrders(parsed));
+          updatedOrders = normalizeInvoiceNumbers(cleaned);
         }
       } catch (e) {}
     }
   }
 
-  if (updatedOrders && updatedOrders.length > 0) {
+  if (updatedOrders !== null) {
     ordersList = updatedOrders;
   }
 
@@ -718,10 +714,11 @@ function normalizeInvoiceNumbers(orders) {
     }
   });
 
-  // Only assign sequential INV-X to orders lacking an INV- formatted ID
+  // Only assign sequential INV-X to orders lacking a valid INV- or HPF- formatted ID
   orders.forEach(order => {
     if (!order) return;
-    if (!order.id || !String(order.id).match(/^INV-\d+$/i)) {
+    const idStr = order.id ? String(order.id) : '';
+    if (!idStr || (!/^INV-\d+$/i.test(idStr) && !/^HPF-[A-Z0-9-]+$/i.test(idStr))) {
       if (!order.legacy_id) {
         order.legacy_id = order.id || ('LEGACY-' + Date.now());
       }
@@ -747,6 +744,38 @@ function normalizeInvoiceNumbers(orders) {
   return orders;
 }
 
+function getDeletedOrderIds() {
+  try {
+    const raw = localStorage.getItem('hpf_deleted_order_ids');
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.map(String) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function markOrderDeleted(id, legacyId) {
+  try {
+    const deleted = new Set(getDeletedOrderIds());
+    if (id) deleted.add(String(id));
+    if (legacyId) deleted.add(String(legacyId));
+    localStorage.setItem('hpf_deleted_order_ids', JSON.stringify(Array.from(deleted)));
+  } catch (e) {}
+}
+
+function filterDeletedOrders(orders) {
+  if (!Array.isArray(orders)) return [];
+  const deleted = new Set(getDeletedOrderIds());
+  if (deleted.size === 0) return orders;
+  return orders.filter(o => {
+    if (!o) return false;
+    if (o.id && deleted.has(String(o.id))) return false;
+    if (o.legacy_id && deleted.has(String(o.legacy_id))) return false;
+    return true;
+  });
+}
+
 async function fetchOrders() {
   if (supabaseClient) {
     try {
@@ -755,13 +784,15 @@ async function fetchOrders() {
         .select('*')
         .order('created_at', { ascending: false });
 
-      if (!error && Array.isArray(data) && data.length > 0) {
-        ordersList = normalizeInvoiceNumbers(data);
+      if (!error && Array.isArray(data)) {
+        ordersList = normalizeInvoiceNumbers(filterDeletedOrders(data));
         applyLockedStatuses(ordersList);
         saveLocalOrders(ordersList);
         checkNewIncomingOrders();
         renderDashboard();
         return;
+      } else if (error) {
+        console.warn('Supabase fetch orders error:', error.message || error);
       }
     } catch (e) {
       console.warn('Supabase query failed, falling back to local storage:', e);
@@ -769,29 +800,24 @@ async function fetchOrders() {
   }
 
   const stored = getStorageWithFallback(STORAGE_KEYS.orders, 'rm_orders');
-  if (stored) {
+  if (stored !== null) {
     try {
       const parsed = JSON.parse(stored);
       if (Array.isArray(parsed)) {
-        const cleaned = purgeDummyOrders(parsed);
-        if (cleaned.length > 0) {
-          ordersList = normalizeInvoiceNumbers(cleaned);
-        } else {
-          ordersList = REAL_BASELINE_ORDERS.slice();
-          saveLocalOrders(ordersList);
-        }
+        const cleaned = filterDeletedOrders(purgeDummyOrders(parsed));
+        ordersList = normalizeInvoiceNumbers(cleaned);
       } else {
-        ordersList = REAL_BASELINE_ORDERS.slice();
+        ordersList = filterDeletedOrders(REAL_BASELINE_ORDERS.slice());
         saveLocalOrders(ordersList);
       }
     } catch (e) {
       console.error('Failed to parse hpf_orders from localStorage:', e);
-      ordersList = REAL_BASELINE_ORDERS.slice();
+      ordersList = filterDeletedOrders(REAL_BASELINE_ORDERS.slice());
       saveLocalOrders(ordersList);
     }
   } else {
-    // When localStorage is empty (Incognito mode or clean browser)
-    ordersList = REAL_BASELINE_ORDERS.slice();
+    // Only seed sample orders on first-ever visit when localStorage has no orders key yet
+    ordersList = filterDeletedOrders(REAL_BASELINE_ORDERS.slice());
     saveLocalOrders(ordersList);
   }
 
@@ -843,10 +869,11 @@ function setPeriodMode(mode) {
 
 function isCurrentPeriod() {
   if (periodMode !== 'daily') return false;
+  const today = new Date();
   return (
-    periodDate.getFullYear() === NOW.getFullYear() &&
-    periodDate.getMonth() === NOW.getMonth() &&
-    periodDate.getDate() === NOW.getDate()
+    periodDate.getFullYear() === today.getFullYear() &&
+    periodDate.getMonth() === today.getMonth() &&
+    periodDate.getDate() === today.getDate()
   );
 }
 
@@ -1704,33 +1731,57 @@ async function saveOrderChanges() {
   renderDashboard();
 }
 
-async function deleteOrder() {
-  if (!currentSelectedOrder) return;
-  if (!confirm(`Are you sure you want to delete Order #${currentSelectedOrder.id}?`)) return;
+async function performOrderDeletion(orderId) {
+  if (!orderId) return false;
+  const targetStr = String(orderId);
+  const foundOrder = ordersList.find(
+    o => o && (String(o.id) === targetStr || (o.legacy_id && String(o.legacy_id) === targetStr))
+  );
+  const primaryId = foundOrder ? String(foundOrder.id) : targetStr;
+  const legacyId = foundOrder && foundOrder.legacy_id ? String(foundOrder.legacy_id) : null;
 
-  const targetId = currentSelectedOrder.id;
-  unlockOrderStatus(targetId);
-  if (currentSelectedOrder.legacy_id) unlockOrderStatus(currentSelectedOrder.legacy_id);
+  if (!confirm(`Are you sure you want to delete Order #${primaryId}?`)) return false;
+
+  unlockOrderStatus(primaryId);
+  if (legacyId) unlockOrderStatus(legacyId);
+  markOrderDeleted(primaryId, legacyId);
 
   if (supabaseClient) {
     try {
-      await supabaseClient.from('orders').delete().eq('id', targetId);
-      if (currentSelectedOrder.legacy_id && currentSelectedOrder.legacy_id !== targetId) {
-        await supabaseClient.from('orders').delete().eq('id', currentSelectedOrder.legacy_id);
+      const { error: err1 } = await supabaseClient.from('orders').delete().eq('id', primaryId);
+      if (err1) console.warn('Supabase delete order error:', err1.message || err1);
+      if (legacyId && legacyId !== primaryId) {
+        const { error: err2 } = await supabaseClient.from('orders').delete().eq('id', legacyId);
+        if (err2) console.warn('Supabase delete legacy order error:', err2.message || err2);
       }
     } catch (e) {
       console.warn('Supabase delete failed:', e);
     }
   }
 
-  ordersList = ordersList.filter(o => String(o.id) !== String(targetId) && (!o.legacy_id || String(o.legacy_id) !== String(targetId)));
+  ordersList = ordersList.filter(o => {
+    if (!o) return false;
+    const oid = String(o.id);
+    const oleg = o.legacy_id ? String(o.legacy_id) : null;
+    if (oid === primaryId || oid === targetStr) return false;
+    if (legacyId && (oid === legacyId || oleg === legacyId)) return false;
+    if (oleg && (oleg === primaryId || oleg === targetStr)) return false;
+    return true;
+  });
+
+  // Clamp pagination so deleting the last order on a page doesn't leave an empty page
+  const filteredCount = typeof getFilteredOrders === 'function' ? getFilteredOrders().length : ordersList.length;
+  const maxPage = Math.max(1, Math.ceil(filteredCount / (pageSize || 10)));
+  if (currentPage > maxPage) currentPage = maxPage;
+
   saveLocalOrders(ordersList);
+  try { localStorage.setItem('rm_orders', JSON.stringify(ordersList)); } catch (e) {}
 
   // Broadcast deletion across all tabs
   const delPayload = {
     type: 'ORDER_DELETED',
-    orderId: String(targetId),
-    legacyId: currentSelectedOrder.legacy_id ? String(currentSelectedOrder.legacy_id) : null,
+    orderId: primaryId,
+    legacyId: legacyId,
     allOrders: ordersList,
     statusLocks: getLockedOrderStatuses(),
     timestamp: Date.now()
@@ -1744,9 +1795,23 @@ async function deleteOrder() {
     localStorage.setItem(STORAGE_KEYS.ordersVersion, Date.now().toString() + '_' + Math.random().toString(36).slice(2));
   } catch (e) {}
 
-  showToast(`Order #${targetId} deleted.`, 'info');
-  closeOrderModal();
+  if (typeof currentSelectedOrder !== 'undefined' && currentSelectedOrder &&
+      (String(currentSelectedOrder.id) === primaryId || String(currentSelectedOrder.id) === targetStr)) {
+    closeOrderModal();
+  }
+  if (typeof qsTargetOrder !== 'undefined' && qsTargetOrder &&
+      (String(qsTargetOrder.id) === primaryId || String(qsTargetOrder.id) === targetStr)) {
+    closeQuickStatusModal();
+  }
+
+  showToast(`Order #${primaryId} deleted.`, 'info');
   renderDashboard();
+  return true;
+}
+
+async function deleteOrder() {
+  if (!currentSelectedOrder) return;
+  await performOrderDeletion(currentSelectedOrder.id);
 }
 
 // ── 80MM THERMAL RECEIPT SYSTEM (POS Format) ───────────────
@@ -2386,7 +2451,7 @@ function simulateTestOrder() {
     city: randomCity,
     notes: 'Test order from Admin simulation.',
     payment_method: 'Cash on Delivery (COD)',
-    delivery_label: 'White-Glove Furniture Delivery (5–7 Days)',
+    delivery_label: 'Standard Home Delivery (5–7 Days)',
     delivery_cost: 2500,
     items: [
       { name: 'Miro 3-Seater Walnut Sofa', size: '3-Seater', qty: 1, price: 145000 }
@@ -3150,7 +3215,7 @@ function loadStoreSettings() {
     if (freeThreshEl) freeThreshEl.value = settings.freeDeliveryThreshold || 0;
 
     const timelineEl = document.getElementById('settingDeliveryTimeline');
-    if (timelineEl) timelineEl.value = settings.deliveryLabel || 'White-Glove Furniture Delivery (5–7 Days)';
+    if (timelineEl) timelineEl.value = settings.deliveryLabel || 'Standard Home Delivery (5–7 Days)';
 
     const phoneEl = document.getElementById('settingPhone');
     if (phoneEl) phoneEl.value = settings.phone || '0312-6641104';
@@ -3189,7 +3254,7 @@ function loadStoreSettings() {
 function saveStoreSettings() {
   const deliveryFee = Number(document.getElementById('settingDeliveryFee')?.value ?? 2500);
   const freeThreshold = Number(document.getElementById('settingFreeDeliveryThreshold')?.value || 0);
-  const deliveryLabel = document.getElementById('settingDeliveryTimeline')?.value || 'White-Glove Furniture Delivery (5–7 Days)';
+  const deliveryLabel = document.getElementById('settingDeliveryTimeline')?.value || 'Standard Home Delivery (5–7 Days)';
   let existingSettings = {};
   try {
     const raw = getStorageWithFallback(STORAGE_KEYS.storeSettings, 'revmoto_store_settings');
@@ -3216,9 +3281,15 @@ function saveStoreSettings() {
     updatedAt: new Date().toISOString()
   };
 
-  localStorage.setItem(STORAGE_KEYS.storeSettings, JSON.stringify(settingsObj));
-  localStorage.setItem(STORAGE_KEYS.storeClosed, isStoreClosed ? 'true' : 'false');
-  localStorage.setItem(STORAGE_KEYS.closedNotice, closedNotice);
+  try {
+    localStorage.setItem(STORAGE_KEYS.storeSettings, JSON.stringify(settingsObj));
+    localStorage.setItem(STORAGE_KEYS.storeClosed, isStoreClosed ? 'true' : 'false');
+    localStorage.setItem(STORAGE_KEYS.closedNotice, closedNotice);
+  } catch (err) {
+    console.error('Failed to save store settings:', err);
+    showToast('Could not save settings. Browser storage may be full.', 'error');
+    return;
+  }
 
   if (isStoreClosed) {
     showToast('Store status set to CLOSED: Checkout will reject new orders.', 'warning');
@@ -3235,21 +3306,15 @@ let salesPeriodMode = 'daily'; // 'daily' | 'monthly' | 'annual' | 'all'
 let salesPeriodDate = new Date();
 let salesSearchQuery = '';
 let salesSortOrder = 'rev_desc'; // 'rev_desc' | 'qty_desc' | 'name_asc'
-
-function setSalesPeriod(mode, btn) {
-  salesPeriodMode = mode;
-  document.querySelectorAll('#salesPeriodPills .period-pill').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  renderSalesPeriodNavigator();
-  renderSalesView();
-}
+// setSalesPeriod is defined once, further below (segmented control + pills).
 
 function isSalesCurrentPeriod() {
   if (salesPeriodMode === 'all') return false;
+  const today = new Date();
   if (salesPeriodMode === 'daily') {
     return (
-      salesPeriodDate.getFullYear() === NOW.getFullYear() &&
-      salesPeriodDate.getMonth() === NOW.getMonth() &&
+      salesPeriodDate.getFullYear() === today.getFullYear() &&
+      salesPeriodDate.getMonth() === today.getMonth() &&
       salesPeriodDate.getDate() === NOW.getDate()
     );
   }
@@ -3301,7 +3366,8 @@ function resetSalesToCurrentPeriod() {
 }
 
 function onSalesMonthSelectChange(m) {
-  salesPeriodDate.setMonth(m);
+  salesPeriodDate.setDate(1); // avoid day overflow (e.g. 31 Jan -> Feb)
+  salesPeriodDate.setMonth(Number(m));
   renderSalesPeriodNavigator();
   renderSalesView();
 }
@@ -3316,6 +3382,7 @@ function shiftSalesPeriod(direction) {
   if (salesPeriodMode === 'daily') {
     salesPeriodDate.setDate(salesPeriodDate.getDate() + direction);
   } else if (salesPeriodMode === 'monthly') {
+    salesPeriodDate.setDate(1); // avoid day overflow (e.g. 31 Jan -> Feb)
     salesPeriodDate.setMonth(salesPeriodDate.getMonth() + direction);
   } else if (salesPeriodMode === 'annual') {
     salesPeriodDate.setFullYear(salesPeriodDate.getFullYear() + direction);
@@ -4079,8 +4146,15 @@ function getAdminProducts() {
 }
 
 function saveAdminProducts(products) {
-  localStorage.setItem(STORAGE_KEYS.customProducts, JSON.stringify(products));
-  window.dispatchEvent(new CustomEvent('hpf_products_updated', { detail: products }));
+  try {
+    localStorage.setItem(STORAGE_KEYS.customProducts, JSON.stringify(products));
+    window.dispatchEvent(new CustomEvent('hpf_products_updated', { detail: products }));
+    return true;
+  } catch (err) {
+    console.error('Failed to save products (storage quota):', err);
+    showToast('Storage is full. Use smaller product photos or an image link instead.', 'error');
+    return false;
+  }
 }
 
 function renderProductsView() {
@@ -4999,28 +5073,7 @@ async function deleteAdminOrder(orderId, e) {
     e.stopPropagation();
   }
   if (!orderId) return;
-
-  const target = String(orderId);
-  allOrders = allOrders.filter(o => String(o.id) !== target && String(o.legacy_id || '') !== target);
-  try {
-    localStorage.setItem('hpf_orders', JSON.stringify(allOrders));
-    localStorage.setItem('rm_orders', JSON.stringify(allOrders));
-    const deleted = JSON.parse(localStorage.getItem('hpf_deleted_order_ids') || '[]');
-    if (!deleted.includes(target)) {
-      deleted.push(target);
-      localStorage.setItem('hpf_deleted_order_ids', JSON.stringify(deleted));
-    }
-  } catch (err) {}
-
-  if (supabaseClient) {
-    try {
-      await supabaseClient.from('orders').delete().eq('id', orderId);
-    } catch (err) {
-      console.warn('Supabase delete order notice:', err);
-    }
-  }
-
-  renderDashboard();
-  showToast(`Order ${orderId} deleted`, 'info');
+  await performOrderDeletion(orderId);
 }
 window.deleteAdminOrder = deleteAdminOrder;
+window.deleteOrder = deleteOrder;

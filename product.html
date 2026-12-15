@@ -9,15 +9,15 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/main.css?v=5.1">
-  <link rel="stylesheet" href="assets/css/pages.css?v=4.6">
+  <link rel="stylesheet" href="assets/css/main.css?v=5.2">
+  <link rel="stylesheet" href="assets/css/pages.css?v=4.7">
 </head>
 <body>
 
   <!-- ═══ PRODUCT DETAIL MAIN ═══════════════════════════════════════ -->
   <section class="pdp-section">
     <div class="site-container">
-      <div style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 28px;">
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 28px;">
         <a href="index.html" style="color: var(--text-secondary);">Home</a>
         <span>/</span>
         <a href="shop.html" style="color: var(--text-secondary);">Shop</a>
@@ -53,7 +53,7 @@
           </div>
 
           <p style="color: var(--text-secondary); font-size: 1rem; line-height: 1.75;" id="pdpDescription">
-            Hand-built solid walnut frame paired with breathable ivory bouclé cushions for calm, modern living rooms.
+            Solid walnut frame with soft ivory bouclé cushions for comfortable, modern living rooms.
           </p>
 
           <!-- Finish / Size Selector -->
@@ -67,11 +67,11 @@
           </div>
 
           <!-- Actions -->
-          <div style="display: flex; gap: 14px; align-items: center; margin-top: 10px;">
-            <div style="display: inline-flex; align-items: center; background: var(--bg-surface-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-pill); height: 52px; padding: 0 10px;">
-              <button onclick="changePdpQty(-1)" style="background: none; border: none; color: var(--text-pure); width: 34px; height: 34px; cursor: pointer; display: flex; align-items: center; justify-content: center;"><i class="fas fa-minus"></i></button>
+          <div class="pdp-actions-row">
+            <div style="display: inline-flex; align-items: center; background: var(--bg-surface-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-pill); height: 52px; padding: 0 8px;">
+              <button type="button" onclick="changePdpQty(-1)" aria-label="Decrease quantity" style="background: none; border: none; color: var(--text-pure); width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center;"><i class="fas fa-minus"></i></button>
               <span id="pdpQtyVal" style="width: 32px; text-align: center; font-weight: 700; font-size: 1.05rem; color: var(--text-pure);">1</span>
-              <button onclick="changePdpQty(1)" style="background: none; border: none; color: var(--text-pure); width: 34px; height: 34px; cursor: pointer; display: flex; align-items: center; justify-content: center;"><i class="fas fa-plus"></i></button>
+              <button type="button" onclick="changePdpQty(1)" aria-label="Increase quantity" style="background: none; border: none; color: var(--text-pure); width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center;"><i class="fas fa-plus"></i></button>
             </div>
 
             <button class="btn btn-primary btn-lg" id="pdpAddToCartBtn" onclick="handlePdpAddToCart(event)" style="flex: 1;">
@@ -112,9 +112,9 @@
                 <i class="fas fa-chevron-down text-muted"></i>
               </div>
               <div class="spec-content" style="display: none; margin-top: 14px; color: var(--text-secondary); font-size: 0.92rem; line-height: 1.7;">
-                <p>• Dispatched from our Wah Cantt showroom with protective blanket &amp; corner wrapping.</p>
-                <p>• Standard nationwide freight takes 5–7 working days depending on city.</p>
-                <p>• Cash on Delivery (COD) accepted at checkout — inspect and pay upon doorstep arrival.</p>
+                <p>• Sent from our Wah Cantt showroom with protective blanket and corner wrapping.</p>
+                <p>• Delivery across Pakistan takes 5–7 working days depending on your city.</p>
+                <p>• Cash on Delivery (COD) available — check your furniture and pay at your door.</p>
               </div>
             </div>
           </div>
@@ -129,10 +129,10 @@
       <div style="display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 32px;">
         <div>
           <div class="section-badge"><i class="fas fa-couch"></i> Pair Your Space</div>
-          <h2 class="section-title" style="font-size: clamp(1.6rem, 3vw, 2.2rem);">COMPLEMENTARY PIECES</h2>
-          <p class="section-desc">Thoughtfully proportioned pieces that harmonize with your selection.</p>
+          <h2 class="section-title" style="font-size: clamp(1.6rem, 3vw, 2.2rem);">YOU MAY ALSO LIKE</h2>
+          <p class="section-desc">More solid wood furniture that pairs well with this item.</p>
         </div>
-        <a href="shop.html" class="btn btn-glass">Explore Catalog <i class="fas fa-arrow-right"></i></a>
+        <a href="shop.html" class="btn btn-glass">View All Furniture <i class="fas fa-arrow-right"></i></a>
       </div>
       <div class="shop-grid" id="pdpRelatedGrid">
         <!-- Injected by JS -->
@@ -173,10 +173,10 @@
     </div>
   </div>
 
-  <script src="assets/js/store.js?v=5.0"></script>
-  <script src="assets/js/smooth-scroll.js?v=4.6"></script>
-  <script src="assets/js/user-profile.js?v=1.5"></script>
-  <script src="assets/js/navbar.js?v=5.0"></script>
+  <script src="assets/js/store.js?v=5.1"></script>
+  <script src="assets/js/smooth-scroll.js?v=4.7"></script>
+  <script src="assets/js/user-profile.js?v=1.6"></script>
+  <script src="assets/js/navbar.js?v=5.1"></script>
   <script>
     let currentProduct = null;
     let selectedSize = '';
@@ -197,12 +197,16 @@
       }
 
       const catalog = getCatalogProducts();
-      currentProduct = getProductById(prodId) || catalog[0];
+      const matched = prodId ? getProductById(prodId) : null;
+      if (prodId && !matched && typeof showToast === 'function') {
+        showToast('That piece is no longer available — showing our featured piece instead.', 'info');
+      }
+      currentProduct = matched || catalog[0];
       if (!currentProduct) return;
 
       const variants = (currentProduct.variants && currentProduct.variants.length > 0)
         ? currentProduct.variants
-        : (currentProduct.sizes || ['Standard']).map(s => ({
+        : (currentProduct.sizes && currentProduct.sizes.length > 0 ? currentProduct.sizes : ['Standard']).map(s => ({
             size: s,
             price: currentProduct.price,
             oldPrice: currentProduct.oldPrice,
@@ -211,81 +215,64 @@
       selectedSize = variants[0].size;
       selectedVariantPrice = variants[0].price;
       selectedVariantOldPrice = variants[0].oldPrice;
+      selectedQty = 1;
+      const qtyElInit = document.getElementById('pdpQtyVal');
+      if (qtyElInit) qtyElInit.textContent = '1';
 
       document.title = `${currentProduct.name} — HUSSNAIN.`;
-      document.getElementById('pdpBreadcrumbCurrent').textContent = currentProduct.name;
-      document.getElementById('pdpTitle').textContent = currentProduct.name;
+      const crumbEl = document.getElementById('pdpBreadcrumbCurrent');
+      if (crumbEl) crumbEl.textContent = currentProduct.name;
+      const titleEl = document.getElementById('pdpTitle');
+      if (titleEl) titleEl.textContent = currentProduct.name;
 
       const pdpBadgeEl = document.getElementById('pdpBadge');
       if (pdpBadgeEl) pdpBadgeEl.textContent = currentProduct.categoryLabel || currentProduct.category;
 
-      const isOutOfStock = currentProduct.inStock === false;
-      const stockBadgeEl = document.getElementById('pdpStockStatus');
-      if (stockBadgeEl) {
-        stockBadgeEl.className = `pdp-stock-status ${isOutOfStock ? 'out-of-stock' : 'in-stock'}`;
-        stockBadgeEl.innerHTML = isOutOfStock
-          ? '<i class="fas fa-circle-xmark"></i> Out of Stock'
-          : '<i class="fas fa-circle-check"></i> In Stock &amp; Ready to Dispatch';
-      }
+      updatePdpStockUI();
 
-      const addBtn = document.getElementById('pdpAddToCartBtn');
-      if (addBtn) {
-        if (isOutOfStock) {
-          addBtn.disabled = true;
-          addBtn.classList.add('btn-out-of-stock');
-          addBtn.innerHTML = '<i class="fas fa-ban"></i> Out of Stock';
+      const curPriceEl = document.getElementById('pdpCurrentPrice');
+      if (curPriceEl) curPriceEl.textContent = formatPrice(selectedVariantPrice);
+
+      const oldPriceInitEl = document.getElementById('pdpOldPrice');
+      if (oldPriceInitEl) {
+        if (selectedVariantOldPrice) {
+          oldPriceInitEl.textContent = formatPrice(selectedVariantOldPrice);
+          oldPriceInitEl.style.display = 'inline';
         } else {
-          addBtn.disabled = false;
-          addBtn.classList.remove('btn-out-of-stock');
-          addBtn.innerHTML = '<i class="fas fa-shopping-bag"></i> Add to Bag';
+          oldPriceInitEl.style.display = 'none';
         }
       }
 
-      const stickyAddBtn = document.getElementById('pdpStickyAddBtn');
-      if (stickyAddBtn) {
-        if (isOutOfStock) {
-          stickyAddBtn.disabled = true;
-          stickyAddBtn.classList.add('btn-out-of-stock');
-          stickyAddBtn.innerHTML = '<i class="fas fa-ban"></i> Out of Stock';
-        } else {
-          stickyAddBtn.disabled = false;
-          stickyAddBtn.classList.remove('btn-out-of-stock');
-          stickyAddBtn.innerHTML = '<i class="fas fa-shopping-bag"></i> Add to Bag';
-        }
+      const descEl = document.getElementById('pdpDescription');
+      if (descEl) descEl.textContent = currentProduct.desc || '';
+      const mainImgEl = document.getElementById('pdpMainImg');
+      if (mainImgEl) {
+        mainImgEl.onerror = function () { this.onerror = null; this.src = 'assets/images/hero-chair.png'; };
+        mainImgEl.src = currentProduct.img || 'assets/images/hero-chair.png';
+        mainImgEl.alt = currentProduct.name;
       }
-
-      document.getElementById('pdpCurrentPrice').textContent = formatPrice(selectedVariantPrice);
-
-      if (selectedVariantOldPrice) {
-        document.getElementById('pdpOldPrice').textContent = formatPrice(selectedVariantOldPrice);
-        document.getElementById('pdpOldPrice').style.display = 'inline';
-      } else {
-        document.getElementById('pdpOldPrice').style.display = 'none';
-      }
-
-      document.getElementById('pdpDescription').textContent = currentProduct.desc;
-      document.getElementById('pdpMainImg').src = currentProduct.img;
-      document.getElementById('pdpMainImg').alt = currentProduct.name;
 
       // Gallery Thumbnails
       const thumbStrip = document.getElementById('pdpThumbStrip');
       const allImgs = (currentProduct.images && currentProduct.images.length > 0)
         ? currentProduct.images
-        : [currentProduct.img];
+        : (currentProduct.gallery && currentProduct.gallery.length > 0 ? currentProduct.gallery : [currentProduct.img || 'assets/images/hero-chair.png']);
 
-      if (allImgs.length > 1) {
-        thumbStrip.style.display = 'grid';
-        thumbStrip.innerHTML = allImgs.map((src, idx) => {
-          const safeSrc = escapeHtml(src);
-          return `
-          <div class="pdp-thumb ${idx === 0 ? 'active' : ''}" onclick="swapPdpImage('${safeSrc}', this)">
-            <img src="${safeSrc}" alt="Thumbnail ${idx + 1}" loading="lazy" decoding="async" onerror="this.src='assets/images/prod-sofa-walnut.png'">
-          </div>
-        `;
-        }).join('');
-      } else {
-        thumbStrip.style.display = 'none';
-        thumbStrip.innerHTML = '';
+      if (thumbStrip) {
+        if (allImgs.length > 1) {
+          thumbStrip.style.display = 'grid';
+          thumbStrip.innerHTML = allImgs.map((src, idx) => {
+            const safeSrc = escapeHtml(src);
+            return `
+            <div class="pdp-thumb ${idx === 0 ? 'active' : ''}" onclick="swapPdpImage('${safeSrc}', this)">
+              <img src="${safeSrc}" alt="Thumbnail ${idx + 1}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/prod-sofa-walnut.png'">
+            </div>
+          `;
+          }).join('');
+        } else {
+          thumbStrip.style.display = 'none';
+          thumbStrip.innerHTML = '';
+        }
       }
 
       // Variation label customization
@@ -310,10 +297,15 @@
 
       // Features Box
       const featuresBox = document.getElementById('pdpFeaturesList');
-      if (currentProduct.features && currentProduct.features.length) {
-        featuresBox.innerHTML = currentProduct.features.map(f => `<p>• ${escapeHtml(f)}</p>`).join('');
-      } else {
-        featuresBox.innerHTML = '<p>• Handcrafted from kiln-seasoned solid wood with durable mortise joinery.</p>';
+      const featureItems = (currentProduct.features && currentProduct.features.length)
+        ? currentProduct.features
+        : (currentProduct.specs && currentProduct.specs.length ? currentProduct.specs : []);
+      if (featuresBox) {
+        if (featureItems.length) {
+          featuresBox.innerHTML = featureItems.map(f => `<p>• ${escapeHtml(f)}</p>`).join('');
+        } else {
+          featuresBox.innerHTML = '<p>• Made from properly dried solid wood with strong interlocking joints.</p>';
+        }
       }
 
       updateCareInstructions(currentProduct);
@@ -448,11 +440,11 @@
         <div class="product-card reveal-zoom-up stagger-${idx + 1} ${isOutOfStock ? 'is-out-of-stock' : ''}" data-product-id="${safeId}">
           <div class="product-card-media">
             <a href="product.html?id=${encodeURIComponent(p.id)}">
-              <img src="${safeImg}" alt="${safeName}" class="product-card-img" loading="lazy" decoding="async" onerror="this.src='assets/images/prod-sofa-walnut.png'">
+              <img src="${safeImg}" alt="${safeName}" class="product-card-img" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/prod-sofa-walnut.png'">
             </a>
             ${isOutOfStock ? '<span class="stock-badge-overlay">Out of Stock</span>' : ''}
             <button class="product-card-wish ${isInWishlist(p.id) ? 'active' : ''}" onclick="handleWishToggle('${safeId}', this)" aria-label="Save to Wishlist">
-              <i class="fas fa-heart"></i>
+              <i class="${isInWishlist(p.id) ? 'fas' : 'far'} fa-heart"></i>
             </button>
           </div>
           <div class="product-card-content">
@@ -483,6 +475,46 @@
       }
     }
 
+    function updatePdpStockUI() {
+      if (!currentProduct) return;
+      const vStock = typeof getProductVariantStock === 'function'
+        ? getProductVariantStock(currentProduct, selectedSize)
+        : (currentProduct.inStock === false ? 0 : 20);
+      const isOutOfStock = currentProduct.inStock === false || vStock <= 0;
+
+      const stockBadgeEl = document.getElementById('pdpStockStatus');
+      if (stockBadgeEl) {
+        stockBadgeEl.className = `pdp-stock-status ${isOutOfStock ? 'out-of-stock' : 'in-stock'}`;
+        stockBadgeEl.innerHTML = isOutOfStock
+          ? '<i class="fas fa-circle-xmark"></i> Out of Stock'
+          : '<i class="fas fa-circle-check"></i> In Stock &amp; Ready to Dispatch';
+      }
+
+      const addBtn = document.getElementById('pdpAddToCartBtn');
+      if (addBtn) {
+        addBtn.disabled = isOutOfStock;
+        addBtn.classList.toggle('btn-out-of-stock', isOutOfStock);
+        addBtn.innerHTML = isOutOfStock
+          ? '<i class="fas fa-ban"></i> Out of Stock'
+          : '<i class="fas fa-shopping-bag"></i> Add to Bag';
+      }
+
+      const stickyAddBtn = document.getElementById('pdpStickyAddBtn');
+      if (stickyAddBtn) {
+        stickyAddBtn.disabled = isOutOfStock;
+        stickyAddBtn.classList.toggle('btn-out-of-stock', isOutOfStock);
+        stickyAddBtn.innerHTML = isOutOfStock
+          ? '<i class="fas fa-ban"></i> Out of Stock'
+          : '<i class="fas fa-shopping-bag"></i> Add to Bag';
+      }
+
+      if (vStock > 0 && selectedQty > vStock) {
+        selectedQty = vStock;
+        const qtyEl = document.getElementById('pdpQtyVal');
+        if (qtyEl) qtyEl.textContent = selectedQty;
+      }
+    }
+
     function handleRelatedAdd(productId, event) {
       const p = getProductById(productId);
       if (!p) return;
@@ -492,18 +524,20 @@
         }
         return;
       }
-      addToCart(p.id, 1, {
-        sourceEl: event.currentTarget,
+      const btn = event && event.currentTarget ? event.currentTarget : null;
+      const added = addToCart(p.id, 1, {
+        sourceEl: btn,
         openDrawer: false,
       });
 
-      const btn = event.currentTarget;
-      if (btn) {
-        const original = btn.innerHTML;
+      if (added && btn) {
+        const original = btn.dataset.origHtml || btn.innerHTML;
+        btn.dataset.origHtml = original;
         btn.innerHTML = '<i class="fas fa-check"></i>';
         btn.style.background = '#111111';
         btn.style.color = '#ffffff';
-        setTimeout(() => {
+        clearTimeout(btn._resetTimer);
+        btn._resetTimer = setTimeout(() => {
           btn.innerHTML = original;
           btn.style.background = '';
           btn.style.color = '';
@@ -515,7 +549,7 @@
       if (!currentProduct) return;
       const variants = (currentProduct.variants && currentProduct.variants.length > 0)
         ? currentProduct.variants
-        : (currentProduct.sizes || ['Standard']).map(s => ({
+        : (currentProduct.sizes && currentProduct.sizes.length > 0 ? currentProduct.sizes : ['Standard']).map(s => ({
             size: s,
             price: currentProduct.price,
             oldPrice: currentProduct.oldPrice,
@@ -552,12 +586,22 @@
         }
       }
 
+      updatePdpStockUI();
       updatePdpWhatsAppUrl();
       updatePdpStickyBar();
     }
 
     function changePdpQty(delta) {
-      selectedQty = Math.max(1, selectedQty + delta);
+      const maxStock = (currentProduct && typeof getProductVariantStock === 'function')
+        ? Math.max(1, getProductVariantStock(currentProduct, selectedSize))
+        : 20;
+      const next = selectedQty + Number(delta || 0);
+      if (next > maxStock) {
+        selectedQty = maxStock;
+        if (typeof showToast === 'function') showToast(`Only ${maxStock} available for this option.`, 'warning');
+      } else {
+        selectedQty = Math.max(1, next);
+      }
       const qtyEl = document.getElementById('pdpQtyVal');
       if (qtyEl) qtyEl.textContent = selectedQty;
       updatePdpWhatsAppUrl();
@@ -589,20 +633,22 @@
         }
         return;
       }
-      addToCart(currentProduct.id, {
+      const added = addToCart(currentProduct.id, {
         size: selectedSize || (currentProduct.sizes ? currentProduct.sizes[0] : 'Standard'),
         price: selectedVariantPrice || currentProduct.price,
         qty: selectedQty,
-        sourceEl: event.currentTarget,
+        sourceEl: event && event.currentTarget ? event.currentTarget : null,
         openDrawer: false,
       });
 
       const btn = document.getElementById('pdpAddToCartBtn');
-      if (btn) {
-        const originalHtml = btn.innerHTML;
+      if (added && btn) {
+        const originalHtml = btn.dataset.origHtml || btn.innerHTML;
+        btn.dataset.origHtml = originalHtml;
         btn.innerHTML = '<i class="fas fa-check"></i> Added to Bag!';
         btn.style.background = '#111111';
-        setTimeout(() => {
+        clearTimeout(btn._resetTimer);
+        btn._resetTimer = setTimeout(() => {
           btn.innerHTML = originalHtml;
           btn.style.background = '';
         }, 1600);
@@ -622,7 +668,12 @@
       const p = getProductById(productId);
       if (p) {
         toggleWishlist(p.id);
-        btnEl.classList.toggle('active', isInWishlist(p.id));
+        if (btnEl) {
+          const nowWished = isInWishlist(p.id);
+          btnEl.classList.toggle('active', nowWished);
+          const ic = btnEl.querySelector('i');
+          if (ic) { ic.classList.toggle('fas', nowWished); ic.classList.toggle('far', !nowWished); }
+        }
       }
     }
 
@@ -744,6 +795,7 @@
       window.renderProduct = initProductDetails;
       initProductDetails();
       initPdpHoverZoom();
+      window.addEventListener('hpf:products-reloaded', initProductDetails);
     });
   </script>
 </body>

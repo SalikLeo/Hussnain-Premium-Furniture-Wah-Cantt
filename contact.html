@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact Us &amp; Showroom — HUSSNAIN. Premium Furniture</title>
-  <meta name="description" content="Get in touch with Hussnain Premium Furniture in Wah Cantt for custom dimensions, wood finishes, and nationwide delivery inquiries.">
+  <meta name="description" content="Contact Hussnain Premium Furniture in Wah Cantt for custom sizes, wood colors, and delivery across Pakistan.">
   <link rel="icon" type="image/png" href="assets/images/logo.png">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/main.css?v=5.1">
-  <link rel="stylesheet" href="assets/css/pages.css?v=4.6">
+  <link rel="stylesheet" href="assets/css/main.css?v=5.2">
+  <link rel="stylesheet" href="assets/css/pages.css?v=4.7">
 </head>
 <body>
 
@@ -111,8 +111,8 @@
                 <label for="contactSubject">Subject *</label>
                 <select id="contactSubject" required>
                   <option value="">Select subject...</option>
-                  <option value="Custom">Custom Dimensions &amp; Wood Finish</option>
-                  <option value="Tracking">Order Delivery &amp; Freight Tracking</option>
+                  <option value="Custom">Custom Sizes &amp; Wood Color</option>
+                  <option value="Tracking">Order Delivery &amp; Tracking</option>
                   <option value="Showroom">Wah Cantt Showroom Visit</option>
                   <option value="Other">General Question</option>
                 </select>
@@ -133,17 +133,37 @@
     </div>
   </section>
 
-  <script src="assets/js/store.js?v=5.0"></script>
-  <script src="assets/js/smooth-scroll.js?v=4.6"></script>
-  <script src="assets/js/user-profile.js?v=1.5"></script>
-  <script src="assets/js/navbar.js?v=5.0"></script>
+  <script src="assets/js/store.js?v=5.1"></script>
+  <script src="assets/js/smooth-scroll.js?v=4.7"></script>
+  <script src="assets/js/user-profile.js?v=1.6"></script>
+  <script src="assets/js/navbar.js?v=5.1"></script>
   <script>
     function handleContactSubmit(e) {
       e.preventDefault();
-      const rawName = document.getElementById('contactName').value.trim();
-      const safeName = typeof escapeHtml === 'function' ? escapeHtml(rawName) : rawName.replace(/[<>&"']/g, '');
-      showToast(`Thank you, ${safeName}! Your inquiry has been received by our Wah Cantt concierge team.`, 'success');
-      document.getElementById('contactInquiryForm').reset();
+      const nameInput = document.getElementById('contactName');
+      const emailInput = document.getElementById('contactEmail');
+      const phoneInput = document.getElementById('contactPhone');
+      const msgInput = document.getElementById('contactMsg');
+      const rawName = nameInput ? nameInput.value.trim() : '';
+      const rawEmail = emailInput ? emailInput.value.trim() : '';
+      const rawPhone = phoneInput ? phoneInput.value.trim() : '';
+      const rawMsg = msgInput ? msgInput.value.trim() : '';
+
+      if (!rawName || !rawEmail || !rawMsg) {
+        showToast('Please fill in all required fields.', 'warning');
+        return;
+      }
+      if (rawPhone) {
+        const cleaned = rawPhone.replace(/[\s\-()]/g, '');
+        if (!/^(?:\+92|92|0)3\d{9}$/.test(cleaned)) {
+          showToast('Please enter a valid Pakistani mobile number (e.g. 03XX-XXXXXXX).', 'warning');
+          if (phoneInput) phoneInput.focus();
+          return;
+        }
+      }
+      showToast(`Thank you, ${rawName}! We got your message and our Wah Cantt team will reply soon.`, 'success');
+      const form = document.getElementById('contactInquiryForm');
+      if (form) form.reset();
     }
   </script>
 </body>

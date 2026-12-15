@@ -18,8 +18,12 @@ var k="1.1.18";function w(r,t,e){return Math.max(r,Math.min(t,e))}function W(r,t
     // Completely bypass Lenis on mobile/touch screens for silky native 60/120Hz GPU touch scrolling
     window.smoothScrollTo = function(targetY) {
       if (typeof targetY === 'string') {
-        const targetEl = document.querySelector(targetY);
-        if (targetEl) targetY = targetEl.getBoundingClientRect().top + window.pageYOffset;
+        try {
+          const targetEl = document.querySelector(targetY);
+          if (targetEl) targetY = targetEl.getBoundingClientRect().top + window.pageYOffset;
+        } catch (e) {
+          targetY = 0;
+        }
       }
       window.scrollTo({
         top: typeof targetY === 'number' ? targetY : 0,

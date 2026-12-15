@@ -193,7 +193,7 @@
           <i class="fas fa-search"></i>
           <input type="text" id="searchModalInput" placeholder="Search solid-wood sofas, dining sets, chairs, beds, or lamps..." autocomplete="off">
         </div>
-        <button class="drawer-close-btn" onclick="closeSearchModal()" style="width: 32px; height: 32px;" aria-label="Close Search"><i class="fas fa-times"></i></button>
+        <button class="drawer-close-btn" onclick="closeSearchModal()" aria-label="Close Search"><i class="fas fa-times"></i></button>
       </div>
       <div class="search-modal-body" id="searchResultsContainer">
         <!-- Rendered by store.js -->
@@ -218,7 +218,7 @@
           <span style="color: var(--text-secondary); font-size: 0.95rem;">Subtotal</span>
           <span style="font-family: var(--font-display); font-size: 1.45rem; font-weight: 800; color: var(--text-pure);" id="drawerSubtotalVal">Rs. 0</span>
         </div>
-        <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 18px;">Nationwide freight calculated at checkout (Free over Rs. 75,000).</p>
+        <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 18px;">Delivery fee calculated at checkout (Free over Rs. 75,000).</p>
         <div style="display: flex; flex-direction: column; gap: 10px;">
           <a href="checkout.html" class="btn btn-primary btn-full">
             <i class="fas fa-lock"></i> Proceed to Checkout
@@ -236,7 +236,7 @@
       <div class="qv-modal-header" style="display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; border-bottom: 1px solid var(--border-subtle); background: #ffffff;">
         <div style="display: flex; align-items: center; gap: 10px;">
           <span class="brand-tag-dot"></span>
-          <span style="font-size: 0.85rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-pure);">Quick Piece Overview</span>
+          <span style="font-size: 0.85rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-pure);">Quick View</span>
         </div>
         <button class="drawer-close-btn" onclick="closeQuickView()" aria-label="Close Quick View"><i class="fas fa-times"></i></button>
       </div>
@@ -257,7 +257,7 @@
               <div class="brand-logotype">HUSSNAIN<span>.</span></div>
             </div>
             <p class="footer-brand-desc" style="margin-bottom: 14px;">
-              Minimal Pakistani solid-wood &amp; contemporary furniture crafted for calm, enduring homes.
+              Simple, sturdy solid-wood furniture made in Pakistan for modern homes.
             </p>
             <div class="footer-info-item" style="margin-bottom: 6px;">
               <div class="footer-info-icon"><i class="fas fa-location-dot"></i></div>
@@ -294,9 +294,9 @@
           <div>
             <h4 class="footer-heading">Useful Links</h4>
             <ul class="footer-nav-list">
-              <li><a href="about.html">About Hussnain Craft</a></li>
+              <li><a href="about.html">About Us</a></li>
               <li><a href="contact.html">Contact &amp; Custom Orders</a></li>
-              <li><a href="terms.html">Nationwide Freight &amp; Terms</a></li>
+              <li><a href="terms.html">Delivery &amp; Terms</a></li>
               <li><a href="privacy.html">Privacy Policy</a></li>
               <li><a href="shop.html">Browse Full Catalog</a></li>
             </ul>
@@ -304,7 +304,7 @@
         </div>
 
         <div class="footer-bottom" style="color: #111111; font-weight: 600; font-size: 0.88rem;">
-          <div>&copy; 2026 Hussnain Premium Furniture. Crafted in Pakistan. <span style="opacity: 0.45; margin: 0 6px;">&bull;</span> <strong style="color: #111111;">Designed by PrimeSoft: 0309-5369472</strong></div>
+          <div>&copy; 2026 Hussnain Premium Furniture. Made in Pakistan. <span style="opacity: 0.45; margin: 0 6px;">&bull;</span> <strong style="color: #111111;">Designed by PrimeSoft: 0309-5369472</strong></div>
           <div style="display: flex; gap: 18px; flex-wrap: wrap;">
             <a href="terms.html">Terms &amp; Conditions</a>
             <span style="opacity: 0.35;">&bull;</span>
@@ -370,9 +370,9 @@
     }
     document.body.insertAdjacentHTML('beforeend', footerHtml);
 
-    const waNumber = HPF_CONFIG.whatsapp?.number || '923126641104';
+    const waNumber = (cfg.whatsapp && cfg.whatsapp.number) || '923126641104';
     const waFloatHtml = `
-      <a href="https://wa.me/${safeEsc(waNumber)}?text=${encodeURIComponent("Hello Hussnain Premium Furniture! I'd like to inquire about your furniture.")}"
+      <a href="https://wa.me/${safeEsc(waNumber)}?text=${encodeURIComponent("Hello Hussnain Premium Furniture! I would like to ask about your furniture.")}"
          target="_blank"
          rel="noopener noreferrer"
          class="floating-whatsapp-btn"
@@ -406,7 +406,8 @@
       if (hash === '#sizing' || anchor.classList.contains('pdp-size-guide-btn') || anchor.closest('.modal') || anchor.closest('.size-guide-modal')) {
         return;
       }
-      const targetEl = document.querySelector(hash);
+      let targetEl = null;
+      try { targetEl = document.querySelector(hash); } catch (err) { return; }
       if (targetEl && !targetEl.closest('.size-guide-modal') && !targetEl.closest('.modal-overlay')) {
         e.preventDefault();
         const navOffset = 90;
@@ -474,23 +475,25 @@
 
     const variants = (product.variants && product.variants.length > 0)
       ? product.variants
-      : (product.sizes || ['Standard']).map(s => ({
+      : (product.sizes && product.sizes.length > 0 ? product.sizes : ['Standard']).map(s => ({
           size: s,
           price: product.price,
           oldPrice: product.oldPrice,
         }));
+    const firstStock = typeof getProductVariantStock === 'function' ? getProductVariantStock(product, variants[0].size) : (product.inStock === false ? 0 : 1);
+    const firstOut = product.inStock === false || firstStock <= 0;
 
     content.innerHTML = `
       <div class="qv-media-col" style="border-radius: var(--radius-md); overflow: hidden; background: #f6f6f6; aspect-ratio: 1; border: 1px solid var(--border-subtle);">
-        <img src="${safeEsc(product.img)}" alt="${safeEsc(product.name)}" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" decoding="async" onerror="this.src='assets/images/hero-chair.png'">
+        <img src="${safeEsc(product.img || 'assets/images/hero-chair.png')}" alt="${safeEsc(product.name)}" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/hero-chair.png'">
       </div>
       <div class="qv-info-col" style="display: flex; flex-direction: column; gap: 14px;">
         <span class="qv-category" style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">${safeEsc(product.categoryLabel || product.category)}</span>
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
           <h2 class="qv-title" style="font-size: 1.6rem; line-height: 1.2; margin: 0;">${safeEsc(product.name)}</h2>
-          <span class="pdp-stock-status ${product.inStock === false ? 'out-of-stock' : 'in-stock'}">
-            <i class="fas ${product.inStock === false ? 'fa-circle-xmark' : 'fa-circle-check'}"></i>
-            ${product.inStock === false ? 'Out of Stock' : 'In Stock'}
+          <span id="qvStockBadge" class="pdp-stock-status ${firstOut ? 'out-of-stock' : 'in-stock'}">
+            <i class="fas ${firstOut ? 'fa-circle-xmark' : 'fa-circle-check'}"></i>
+            ${firstOut ? 'Out of Stock' : 'In Stock'}
           </span>
         </div>
         <div class="qv-price-row" style="display: flex; align-items: baseline; gap: 12px;">
@@ -512,15 +515,9 @@
         </div>
 
         <div class="qv-actions-row" style="display: flex; gap: 12px; margin-top: auto; padding-top: 14px;">
-          ${product.inStock === false ? `
-            <button class="btn btn-primary btn-out-of-stock" disabled style="flex: 1.35; white-space: nowrap;">
-              <i class="fas fa-ban"></i> Out of Stock
-            </button>
-          ` : `
-            <button class="btn btn-primary" onclick="addFromQuickView('${safeEsc(product.id)}')" style="flex: 1.35; white-space: nowrap;">
-              <i class="fas fa-shopping-bag"></i> Add to Bag
-            </button>
-          `}
+          <button id="qvAddBtn" class="btn btn-primary ${firstOut ? 'btn-out-of-stock' : ''}" ${firstOut ? 'disabled' : `onclick="addFromQuickView('${safeEsc(product.id)}')"`} style="flex: 1.35; white-space: nowrap;">
+            <i class="fas ${firstOut ? 'fa-ban' : 'fa-shopping-bag'}"></i> ${firstOut ? 'Out of Stock' : 'Add to Bag'}
+          </button>
           <a href="product.html?id=${encodeURIComponent(product.id)}" class="btn btn-glass" style="flex: 1; white-space: nowrap; justify-content: center;">
             Full Details <i class="fas fa-arrow-right"></i>
           </a>
@@ -561,6 +558,21 @@
         qvOld.style.display = 'none';
       }
     }
+
+    const vStock = typeof getProductVariantStock === 'function' ? getProductVariantStock(product, v.size) : (product.inStock === false ? 0 : 1);
+    const vOut = product.inStock === false || vStock <= 0;
+    const stockBadge = document.getElementById('qvStockBadge');
+    if (stockBadge) {
+      stockBadge.className = `pdp-stock-status ${vOut ? 'out-of-stock' : 'in-stock'}`;
+      stockBadge.innerHTML = `<i class="fas ${vOut ? 'fa-circle-xmark' : 'fa-circle-check'}"></i> ${vOut ? 'Out of Stock' : 'In Stock'}`;
+    }
+    const qvAddBtn = document.getElementById('qvAddBtn');
+    if (qvAddBtn) {
+      qvAddBtn.disabled = vOut;
+      qvAddBtn.classList.toggle('btn-out-of-stock', vOut);
+      qvAddBtn.innerHTML = vOut ? '<i class="fas fa-ban"></i> Out of Stock' : '<i class="fas fa-shopping-bag"></i> Add to Bag';
+      qvAddBtn.onclick = vOut ? null : function () { window.addFromQuickView(product.id); };
+    }
   };
 
   window.addFromQuickView = function (productId) {
@@ -583,14 +595,15 @@
       : (product.sizes || ['Standard']).map(s => ({ size: s, price: product.price, oldPrice: product.oldPrice }));
     const selectedVariant = variants[variantIdx] || variants[0];
 
+    let added = false;
     if (typeof addToCart === 'function') {
-      addToCart(product, {
+      added = addToCart(product, {
         size: selectedVariant.size,
         price: selectedVariant.price,
         forceOpenDrawer: false,
       });
     }
-    closeQuickView();
+    if (added) closeQuickView();
   };
 
   window.closeQuickView = function () {
@@ -602,6 +615,7 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       window.closeQuickView();
+      window.closeMobileDrawer();
     }
   });
 

@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/main.css?v=5.1">
-  <link rel="stylesheet" href="assets/css/pages.css?v=4.6">
+  <link rel="stylesheet" href="assets/css/main.css?v=5.2">
+  <link rel="stylesheet" href="assets/css/pages.css?v=4.7">
 </head>
 <body>
 
@@ -20,7 +20,7 @@
       <div style="max-width: 660px;" class="reveal-up">
         <div class="section-badge"><i class="fas fa-couch"></i> 2026 Collection</div>
         <h1 class="section-title">ALL FURNITURE</h1>
-        <p class="section-desc">Handcrafted solid wood sofas, Chiniot dining tables, sculptural chairs, platform beds, and brass lighting curated for modern Pakistani homes.</p>
+        <p class="section-desc">Solid wood sofas, Chiniot dining tables, comfortable chairs, sturdy beds, and brass lamps made for Pakistani homes.</p>
       </div>
     </div>
   </section>
@@ -77,19 +77,19 @@
       <!-- Empty State -->
       <div id="shopEmptyState" style="display: none; text-align: center; padding: 80px 20px; background: var(--bg-surface); border: 1px solid var(--border-glass); border-radius: var(--radius-card); margin: 40px 0;">
         <i class="fas fa-couch" style="font-size: 3.5rem; color: var(--text-muted); margin-bottom: 18px; display: block;"></i>
-        <h3 style="font-size: 1.5rem; margin-bottom: 8px;">No pieces found in this category</h3>
-        <p style="color: var(--text-secondary); max-width: 420px; margin: 0 auto 24px;">Try resetting filters or exploring our other solid wood furniture collections.</p>
+        <h3 style="font-size: 1.5rem; margin-bottom: 8px;">No items found in this category</h3>
+        <p style="color: var(--text-secondary); max-width: 420px; margin: 0 auto 24px;">Try clearing your filter or browse our other solid wood furniture.</p>
         <button class="btn btn-primary" onclick="filterCategory('all')">
-          Reset Filter to All Pieces
+          Show All Furniture
         </button>
       </div>
     </div>
   </section>
 
-  <script src="assets/js/store.js?v=5.0"></script>
-  <script src="assets/js/smooth-scroll.js?v=4.6"></script>
-  <script src="assets/js/user-profile.js?v=1.5"></script>
-  <script src="assets/js/navbar.js?v=5.0"></script>
+  <script src="assets/js/store.js?v=5.1"></script>
+  <script src="assets/js/smooth-scroll.js?v=4.7"></script>
+  <script src="assets/js/user-profile.js?v=1.6"></script>
+  <script src="assets/js/navbar.js?v=5.1"></script>
   <script>
     let activeCategory = 'all';
     let currentSort = 'featured';
@@ -110,7 +110,7 @@
         const active = activeCategory === c.id ? 'active' : '';
         return `<button class="cat-pill-btn ${active}" data-category="${id}" onclick="filterCategory('${id}', this)"><i class="fas ${icon}"></i> ${label} (${count})</button>`;
       }).join('');
-      const wishBtn = `<button class="cat-pill-btn ${activeCategory === 'wishlist' ? 'active' : ''}" data-category="wishlist" onclick="filterCategory('wishlist', this)"><i class="${inWish ? 'fas' : 'far'} fa-heart"></i> Saved Wishlist (${wishlistIds.length})</button>`;
+      const wishBtn = `<button class="cat-pill-btn ${activeCategory === 'wishlist' ? 'active' : ''}" data-category="wishlist" onclick="filterCategory('wishlist', this)"><i class="${activeCategory === 'wishlist' || wishlistIds.length > 0 ? 'fas' : 'far'} fa-heart"></i> Saved Wishlist (${wishlistIds.length})</button>`;
       container.innerHTML = allBtn + catBtns + wishBtn;
     }
 
@@ -200,11 +200,11 @@
       }
 
       if (currentSort === 'price-low') {
-        list.sort((a, b) => a.price - b.price);
+        list.sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0));
       } else if (currentSort === 'price-high') {
-        list.sort((a, b) => b.price - a.price);
+        list.sort((a, b) => (Number(b.price) || 0) - (Number(a.price) || 0));
       } else if (currentSort === 'rating') {
-        list.sort((a, b) => (b.rating || 5) - (a.rating || 5));
+        list.sort((a, b) => (Number(b.rating) || 5) - (Number(a.rating) || 5));
       }
 
       if (countLabel) {
@@ -230,7 +230,7 @@
         <div class="product-card reveal-zoom-up stagger-${(idx % 4) + 1} ${isOutOfStock ? 'is-out-of-stock' : ''}" data-product-id="${safeId}">
           <div class="product-card-media">
             <a href="product.html?id=${encodeURIComponent(p.id)}">
-              <img src="${safeImg}" alt="${safeName}" class="product-card-img" loading="lazy" decoding="async" onerror="this.src='assets/images/prod-sofa-walnut.png'">
+              <img src="${safeImg}" alt="${safeName}" class="product-card-img" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/prod-sofa-walnut.png'">
             </a>
             ${isOutOfStock ? '<span class="stock-badge-overlay">Out of Stock</span>' : ''}
             <button class="product-card-wish ${isInWishlist(p.id) ? 'active' : ''}" onclick="handleWishToggle('${safeId}', this)" aria-label="Save to Wishlist">
@@ -274,18 +274,20 @@
         }
         return;
       }
-      addToCart(product.id, 1, {
-        sourceEl: event.currentTarget,
+      const btn = event && event.currentTarget ? event.currentTarget : null;
+      const added = addToCart(product.id, 1, {
+        sourceEl: btn,
         openDrawer: false,
       });
 
-      const btn = event.currentTarget;
-      if (btn) {
-        const original = btn.innerHTML;
+      if (added && btn) {
+        const original = btn.dataset.origHtml || btn.innerHTML;
+        btn.dataset.origHtml = original;
         btn.innerHTML = '<i class="fas fa-check"></i>';
         btn.style.background = '#111111';
         btn.style.color = '#ffffff';
-        setTimeout(() => {
+        clearTimeout(btn._resetTimer);
+        btn._resetTimer = setTimeout(() => {
           btn.innerHTML = original;
           btn.style.background = '';
           btn.style.color = '';
@@ -297,7 +299,13 @@
       const product = getProductById(productId);
       if (product) {
         toggleWishlist(product.id);
-        const nowWished = isInWishlist(product.id); btnEl.classList.toggle('active', nowWished); const ic = btnEl.querySelector('i'); if (ic) { ic.classList.toggle('fas', nowWished); ic.classList.toggle('far', !nowWished); }
+        const nowWished = isInWishlist(product.id);
+        if (btnEl) {
+          btnEl.classList.toggle('active', nowWished);
+          const ic = btnEl.querySelector('i');
+          if (ic) { ic.classList.toggle('fas', nowWished); ic.classList.toggle('far', !nowWished); }
+        }
+        renderShopCategoryPills();
         if (activeCategory === 'wishlist') {
           renderCatalog();
         }
@@ -309,9 +317,15 @@
     } else {
       initCatalog();
     }
-    window.addEventListener('rev:products-loaded', renderCatalog);
-    window.addEventListener('rev:products-reloaded', renderCatalog);
+    window.addEventListener('hpf:products-reloaded', () => { renderShopCategoryPills(); renderCatalog(); });
+    window.addEventListener('rev:products-loaded', () => { renderShopCategoryPills(); renderCatalog(); });
+    window.addEventListener('rev:products-reloaded', () => { renderShopCategoryPills(); renderCatalog(); });
+    window.addEventListener('hpf:wishlist-updated', () => {
+      renderShopCategoryPills();
+      if (activeCategory === 'wishlist') renderCatalog();
+    });
     window.addEventListener('rev:wishlist-updated', () => {
+      renderShopCategoryPills();
       if (activeCategory === 'wishlist') renderCatalog();
     });
   </script>

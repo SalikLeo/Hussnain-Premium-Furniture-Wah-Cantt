@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/main.css?v=5.1">
-  <link rel="stylesheet" href="assets/css/pages.css?v=4.6">
+  <link rel="stylesheet" href="assets/css/main.css?v=5.2">
+  <link rel="stylesheet" href="assets/css/pages.css?v=4.7">
 </head>
 <body>
 
@@ -64,7 +64,7 @@
     <div class="site-container">
       <div class="auros-section-header">
         <h2 class="auros-section-title">Trending This Week</h2>
-        <p class="auros-section-sub">Timeless solid-wood silhouettes handcrafted in Wah Cantt &amp; Chiniot for calm, modern living.</p>
+        <p class="auros-section-sub">Solid wood furniture made in Wah Cantt &amp; Chiniot for clean, modern homes.</p>
       </div>
 
       <div class="auros-product-grid" id="trendingProductGrid">
@@ -83,7 +83,7 @@
       <div class="auros-section-header auros-section-header--split">
         <div>
           <h2 class="auros-section-title">New Design</h2>
-          <p class="auros-section-sub">Curated arrivals across living, dining, and architectural lighting.</p>
+          <p class="auros-section-sub">New arrivals for your living room, dining room, and home lighting.</p>
         </div>
 
         <div class="auros-filter-tabs" id="newDesignTabs" role="tablist" aria-label="Filter New Design">
@@ -124,9 +124,9 @@
         </div>
         <div class="auros-promo-copy">
           <span class="auros-promo-eyebrow">WAH CANTT &amp; CHINIOT</span>
-          <h2 class="auros-promo-title">CHINIOT<br>CRAFTED</h2>
-          <p class="auros-promo-sub">Kiln-seasoned Sheesham and Walnut joinery, hand-rubbed with natural oils for generations of daily use.</p>
-          <a href="about.html" class="btn-auros-outline">Discover Now</a>
+          <h2 class="auros-promo-title">CHINIOT<br>WOODWORK</h2>
+          <p class="auros-promo-sub">Properly dried Sheesham and Walnut wood, finished by hand with natural oils to last for years.</p>
+          <a href="about.html" class="btn-auros-outline">Learn More</a>
         </div>
       </div>
     </div>
@@ -137,7 +137,7 @@
     <div class="site-container">
       <div class="auros-section-header">
         <h2 class="auros-section-title">Our Journal</h2>
-        <p class="auros-section-sub">Notes on solid wood care, regional timber heritage, and quiet interior proportions.</p>
+        <p class="auros-section-sub">Simple tips on wood care, Pakistani timber, and setting up a clean home.</p>
       </div>
 
       <div class="auros-blog-grid">
@@ -147,7 +147,7 @@
           </a>
           <h3 class="auros-blog-title">Seasoned Sheesham Wood</h3>
           <div class="auros-blog-meta">TIMBER CRAFT &bull; 2026</div>
-          <p class="auros-blog-excerpt">Why kiln-seasoned Pakistani rosewood remains the benchmark for heirloom dining tables and warp-free mortise joinery.</p>
+          <p class="auros-blog-excerpt">Why properly dried Pakistani rosewood stays strong, resists bending, and makes great family dining tables.</p>
           <a href="about.html" class="auros-read-more">+ READ MORE</a>
         </article>
 
@@ -157,7 +157,7 @@
           </a>
           <h3 class="auros-blog-title">Minimalist Pakistani Living</h3>
           <div class="auros-blog-meta">INTERIORS &bull; 2026</div>
-          <p class="auros-blog-excerpt">Balancing breathable bouclé upholstery, warm walnut tones, and open floor space in modern Wah Cantt and Islamabad homes.</p>
+          <p class="auros-blog-excerpt">How to pair soft bouclé fabric, warm walnut wood, and open space in modern Wah Cantt and Islamabad homes.</p>
           <a href="about.html" class="auros-read-more">+ READ MORE</a>
         </article>
 
@@ -167,7 +167,7 @@
           </a>
           <h3 class="auros-blog-title">Caring for Solid Walnut</h3>
           <div class="auros-blog-meta">CARE GUIDE &bull; 2026</div>
-          <p class="auros-blog-excerpt">Simple seasonal habits — natural beeswax, humidity balance, and gentle dusting — that keep matte-oiled wood glowing.</p>
+          <p class="auros-blog-excerpt">Easy habits — natural beeswax, gentle dusting, and keeping wood dry — that keep matte-oiled walnut looking fresh.</p>
           <a href="about.html" class="auros-read-more">+ READ MORE</a>
         </article>
       </div>
@@ -185,10 +185,10 @@
   </section>
 
   <!-- Scripts -->
-  <script src="assets/js/store.js?v=5.0"></script>
-  <script src="assets/js/smooth-scroll.js?v=4.6"></script>
-  <script src="assets/js/user-profile.js?v=1.5"></script>
-  <script src="assets/js/navbar.js?v=5.0"></script>
+  <script src="assets/js/store.js?v=5.1"></script>
+  <script src="assets/js/smooth-scroll.js?v=4.7"></script>
+  <script src="assets/js/user-profile.js?v=1.6"></script>
+  <script src="assets/js/navbar.js?v=5.1"></script>
   <script>
     let activeNewDesignCat = 'all';
 
@@ -202,7 +202,7 @@
         <article class="auros-product-card" data-product-id="${safeId}">
           <div class="auros-product-media">
             <a href="product.html?id=${encodeURIComponent(p.id)}" style="display:block;width:100%;height:100%;">
-              <img src="${safeImg}" alt="${safeName}" loading="lazy" decoding="async" onerror="this.src='assets/images/prod-sofa-walnut.png'">
+              <img src="${safeImg}" alt="${safeName}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/prod-sofa-walnut.png'">
             </a>
             <button type="button" class="auros-wish-btn ${wished ? 'active' : ''}" onclick="handleHomeWish('${safeId}', this)" aria-label="Save to Wishlist">
               <i class="${wished ? 'fas' : 'far'} fa-heart"></i>
@@ -250,6 +250,7 @@
       const meta = catMeta[cat] || catMeta.all;
       if (featLink) featLink.href = meta.href;
       if (featImg) {
+        featImg.onerror = function () { this.onerror = null; this.src = 'assets/images/prod-sofa-walnut.png'; };
         featImg.src = (filtered[0] && cat !== 'all') ? filtered[0].img : meta.img;
         featImg.alt = meta.title;
       }
@@ -281,15 +282,21 @@
     function handleHomeAdd(productId, btnEl) {
       const added = addToCart(productId, 1, { sourceEl: btnEl, openDrawer: false });
       if (added && btnEl) {
-        const original = btnEl.textContent;
+        const original = btnEl.dataset.origText || btnEl.textContent;
+        btnEl.dataset.origText = original;
         btnEl.textContent = '✓ ADDED';
-        setTimeout(() => { btnEl.textContent = original; }, 1100);
+        clearTimeout(btnEl._resetTimer);
+        btnEl._resetTimer = setTimeout(() => { btnEl.textContent = original; }, 1100);
       }
     }
 
     function handleHomeWish(productId, btnEl) {
       toggleWishlist(productId);
-      const nowWished = isInWishlist(productId); btnEl.classList.toggle('active', nowWished); const ic = btnEl.querySelector('i'); if (ic) { ic.classList.toggle('fas', nowWished); ic.classList.toggle('far', !nowWished); }
+      if (!btnEl) return;
+      const nowWished = isInWishlist(productId);
+      btnEl.classList.toggle('active', nowWished);
+      const ic = btnEl.querySelector('i');
+      if (ic) { ic.classList.toggle('fas', nowWished); ic.classList.toggle('far', !nowWished); }
     }
 
     function renderHomeProducts() {
@@ -301,6 +308,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       window.renderHomeProducts = renderHomeProducts;
       renderHomeProducts();
+      window.addEventListener('hpf:products-reloaded', renderHomeProducts);
       window.addEventListener('rev:products-loaded', renderHomeProducts);
       window.addEventListener('rev:products-reloaded', renderHomeProducts);
     });

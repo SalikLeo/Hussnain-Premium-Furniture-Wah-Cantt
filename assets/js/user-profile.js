@@ -203,8 +203,10 @@ function initGoogleSignInButton() {
 }
 
 function signOutCustomer() {
-  localStorage.removeItem(STORAGE_USER_KEY);
-  localStorage.removeItem('revmoto_customer_user');
+  try {
+    localStorage.removeItem(STORAGE_USER_KEY);
+    localStorage.removeItem('revmoto_customer_user');
+  } catch (e) {}
   window.dispatchEvent(new CustomEvent('hpf_auth_changed', { detail: null }));
   window.dispatchEvent(new CustomEvent('revmoto_auth_changed', { detail: null }));
   updateHeaderUserIcon();
@@ -216,7 +218,7 @@ function signOutCustomer() {
 // ── USER PROFILE STORAGE ──
 function getStoredUserProfile() {
   try {
-    const raw = localStorage.getItem(STORAGE_PROFILE_KEY) || localStorage.getItem('revmoto_user_profile');
+    const raw = localStorage.getItem(STORAGE_PROFILE_KEY) || localStorage.getItem('hpf_user_profile') || localStorage.getItem('revmoto_user_profile');
     const parsed = raw ? JSON.parse(raw) : {};
     const googleUser = getStoredCustomerUser();
     return {
@@ -306,7 +308,8 @@ function getCustomerOrders() {
         if (!o) return;
         const key = String(o.id || o.orderId || '');
         const legKey = o.legacy_id ? String(o.legacy_id) : null;
-        const numMatch = key.match(/\d+/);
+        const isLegacyInv = /^(?:inv-)?\d+$/i.test(key);
+        const numMatch = isLegacyInv ? key.match(/\d+/) : null;
         const numKey = numMatch ? numMatch[0] : null;
         const invKey = numMatch ? ('INV-' + numMatch[0]) : null;
 
@@ -345,7 +348,8 @@ function updateCustomerOrderInstantly(orderId, newStatus, legacyId) {
   const normStatus = String(newStatus).toLowerCase();
   const idStr = String(orderId).toLowerCase();
   const legStr = legacyId ? String(legacyId).toLowerCase() : null;
-  const numMatch = idStr.match(/\d+/);
+  const isLegacyInv = /^(?:inv-)?\d+$/i.test(idStr);
+  const numMatch = isLegacyInv ? idStr.match(/\d+/) : null;
   const numOnly = numMatch ? numMatch[0] : null;
 
   try {
@@ -358,7 +362,8 @@ function updateCustomerOrderInstantly(orderId, newStatus, legacyId) {
         if (!o) return;
         const oId = String(o.id || o.orderId || '').toLowerCase();
         const oLeg = o.legacy_id ? String(o.legacy_id).toLowerCase() : null;
-        const oNum = oId.match(/\d+/) ? oId.match(/\d+/)[0] : null;
+        const oIsLegacy = /^(?:inv-)?\d+$/i.test(oId);
+        const oNum = (oIsLegacy && oId.match(/\d+/)) ? oId.match(/\d+/)[0] : null;
 
         const isMatch = (
           oId === idStr ||
@@ -433,8 +438,14 @@ window.addEventListener('storage', (e) => {
 let customerOrderSyncTimer = null;
 
 async function syncCustomerOrdersFromSupabase() {
-  const sbUrl = localStorage.getItem('hpf_supabase_url') || localStorage.getItem('rm_supabase_url');
-  const sbKey = localStorage.getItem('hpf_supabase_anon_key') || localStorage.getItem('rm_supabase_anon_key');
+  const sbCfg = typeof getSupabaseConfig === 'function'
+    ? getSupabaseConfig()
+    : {
+        url: localStorage.getItem('hpf_supabase_url') || localStorage.getItem('rm_supabase_url') || '',
+        anonKey: localStorage.getItem('hpf_supabase_anon_key') || localStorage.getItem('rm_supabase_anon_key') || ''
+      };
+  const sbUrl = sbCfg.url;
+  const sbKey = sbCfg.anonKey;
   if (!sbUrl || !sbKey) return;
 
   const orders = getCustomerOrders();
@@ -743,11 +754,12 @@ function renderUserProfileModalContent() {
             const dateStr = formatUserOrderDate(order.created_at || order.createdAt);
             const total = order.total_amount || order.totalAmount || order.total || 0;
 
+            const safeOrderIdAttr = esc(orderId.replace(/[^a-zA-Z0-9_#-]/g, ''));
             return `
               <div class="user-order-card">
                 <div class="user-order-top">
                   <div>
-                    <span class="user-order-num">${esc(orderId.startsWith('#') || orderId.startsWith('INV-') ? orderId : '#' + orderId)}</span>
+                    <span class="user-order-num">${esc(orderId.startsWith('#') || orderId.startsWith('INV-') || orderId.startsWith('HPF-') ? orderId : '#' + orderId)}</span>
                     <span class="user-order-date">&bull; ${esc(dateStr)}</span>
                   </div>
                   <span class="status-badge ${status}">${statusIcon} ${esc(status.toUpperCase())}</span>
@@ -767,10 +779,10 @@ function renderUserProfileModalContent() {
                   </div>
 
                   <div class="user-order-actions" style="display: flex; gap: 8px;">
-                    <button type="button" class="btn-user-action" onclick="openUserReceiptModal('${esc(orderId)}')" title="View 80mm Receipt" style="background: #111111; color: #ffffff; border-color: #111111; padding: 7px 14px; font-weight: 700;">
+                    <button type="button" class="btn-user-action" onclick="openUserReceiptModal('${safeOrderIdAttr}')" title="View 80mm Receipt" style="background: #111111; color: #ffffff; border-color: #111111; padding: 7px 14px; font-weight: 700;">
                       <i class="fas fa-receipt"></i> Receipt
                     </button>
-                    <button type="button" class="btn-user-action" onclick="openUserWhatsAppSupport('${esc(orderId)}')" title="Track via WhatsApp" style="background: #16a34a; color: #ffffff; border-color: #16a34a; padding: 7px 14px; font-weight: 700;">
+                    <button type="button" class="btn-user-action" onclick="openUserWhatsAppSupport('${safeOrderIdAttr}')" title="Track via WhatsApp" style="background: #16a34a; color: #ffffff; border-color: #16a34a; padding: 7px 14px; font-weight: 700;">
                       <i class="fab fa-whatsapp"></i> Track
                     </button>
                   </div>
@@ -1033,8 +1045,9 @@ function openUserReceiptModal(orderId) {
   `).join('');
 
   const subtotal = items.reduce((sum, i) => sum + (Number(i.price || 0) * Number(i.qty || 1)), 0);
+  const discountAmt = Number(order.discount_amount ?? order.discountAmount ?? 0) || 0;
   const delivery = order.delivery_cost ?? order.deliveryCost ?? HPF_DEFAULT_DELIVERY;
-  const total = order.total_amount ?? order.totalAmount ?? (subtotal + Number(delivery));
+  const total = order.total_amount ?? order.totalAmount ?? (Math.max(0, subtotal - discountAmt) + Number(delivery));
 
   content.innerHTML = `
     <div id="customerReceiptPaper" style="font-family: 'Plus Jakarta Sans', 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #fff; color: #000; padding: 22px 20px 24px 20px; box-sizing: border-box; width: 100%; max-width: 390px; margin: 0 auto;">
@@ -1101,6 +1114,12 @@ function openUserReceiptModal(orderId) {
           <span style="font-weight: 600;">Subtotal</span>
           <span style="font-weight: 700;">Rs. ${subtotal.toLocaleString('en-PK')}</span>
         </div>
+        ${discountAmt > 0 ? `
+        <div style="display: flex; justify-content: space-between; align-items: baseline;">
+          <span style="font-weight: 600;">Promo Discount${order.promo_code ? ' (' + esc(order.promo_code) + ')' : ''}</span>
+          <span style="font-weight: 700;">- Rs. ${discountAmt.toLocaleString('en-PK')}</span>
+        </div>
+        ` : ''}
         <div style="display: flex; justify-content: space-between; align-items: baseline;">
           <span style="font-weight: 600;">Freight Charges</span>
           <span style="font-weight: 700;">Rs. ${Number(delivery).toLocaleString('en-PK')}</span>
@@ -1134,6 +1153,10 @@ function printUserReceipt() {
   const paper = document.getElementById('customerReceiptPaper');
   if (!paper) return;
   const printWin = window.open('', '_blank', 'width=420,height=600');
+  if (!printWin) {
+    if (typeof showToast === 'function') showToast('Please allow pop-ups to print your receipt.', 'warning');
+    return;
+  }
   printWin.document.write(`
     <!DOCTYPE html>
     <html>
@@ -1365,8 +1388,9 @@ function drawHpfReceiptCanvas(order, scale = 2) {
   curY += 24;
 
   const subtotal = items.reduce((acc, it) => acc + (Number(it.price || 0) * Number(it.qty || 1)), 0);
+  const discountAmt = Number(order.discount_amount ?? order.discountAmount ?? 0) || 0;
   const delivery = Number(order.delivery_cost ?? order.deliveryCost ?? HPF_DEFAULT_DELIVERY);
-  const total = Number(order.total_amount ?? order.totalAmount ?? (subtotal + delivery));
+  const total = Number(order.total_amount ?? order.totalAmount ?? (Math.max(0, subtotal - discountAmt) + delivery));
 
   ctx.textBaseline = 'alphabetic';
   const drawTotalLine = (label, val, isBold = false) => {
@@ -1383,6 +1407,9 @@ function drawHpfReceiptCanvas(order, scale = 2) {
   };
 
   drawTotalLine('Subtotal', `Rs. ${subtotal.toLocaleString('en-PK')}`);
+  if (discountAmt > 0) {
+    drawTotalLine('Promo Discount', `- Rs. ${discountAmt.toLocaleString('en-PK')}`);
+  }
   drawTotalLine('Freight Charges', `Rs. ${delivery.toLocaleString('en-PK')}`);
 
   curY += 4;
@@ -1465,31 +1492,20 @@ function reorderCustomerOrder(orderId) {
   const order = orders.find(o => String(o.id || o.orderId) === String(orderId));
   if (!order || !order.items) return;
 
-  const currentCart = typeof getCart === 'function' ? getCart() : [];
-  order.items.forEach(it => {
-    const existing = currentCart.find(c => c.id === it.id && c.size === it.size);
-    if (existing) {
-      existing.qty += it.qty;
-    } else {
-      currentCart.push({
-        id: it.id,
-        name: it.name,
-        price: it.price,
-        size: it.size || 'Standard',
-        img: it.img || it.image || 'assets/images/hero-chair.png',
-        qty: it.qty || 1
-      });
-    }
-  });
-
-  if (typeof saveCart === 'function') {
-    saveCart(currentCart);
+  let addedAny = false;
+  if (typeof addToCart === 'function') {
+    order.items.forEach(it => {
+      const ok = addToCart(it.id, { size: it.size || 'Standard', qty: Number(it.qty) || 1, forceOpenDrawer: false });
+      if (ok) addedAny = true;
+    });
   }
   closeUserProfileModal();
-  if (typeof openCartDrawer === 'function') {
-    openCartDrawer();
+  if (addedAny) {
+    if (typeof openCartDrawer === 'function') openCartDrawer();
+    if (typeof showToast === 'function') showToast('Available pieces added to shopping bag!', 'success');
+  } else if (typeof showToast === 'function') {
+    showToast('These pieces are currently unavailable in our catalog.', 'warning');
   }
-  if (typeof showToast === 'function') showToast('Pieces added to shopping bag!', 'success');
 }
 
 function openUserWhatsAppSupport(orderId) {
