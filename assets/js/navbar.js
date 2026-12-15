@@ -115,44 +115,45 @@
         </div>
         <button class="drawer-close-btn" onclick="closeMobileDrawer()" aria-label="Close Menu"><i class="fas fa-times"></i></button>
       </div>
-      <div class="cart-drawer-body" style="display: flex; flex-direction: column; padding: 14px 16px;">
+      <div class="cart-drawer-body" style="display: flex; flex-direction: column; padding: 12px 16px;">
         <!-- Customer Profile Quick Access inside Menu -->
-        <div style="margin-bottom: 12px;">
-          <button class="pill-link" style="width: 100%; text-align: left; padding: 10px 14px; font-size: 0.88rem; background: rgba(17,17,17,0.04); border: 1px solid rgba(17,17,17,0.12); border-radius: 10px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;" onclick="closeMobileDrawer(); openUserProfileModal();">
-            <div style="display: flex; align-items: center; gap: 10px;">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
+        <div style="margin-bottom: 8px;">
+          <button class="pill-link" style="width: 100%; text-align: left; padding: 9px 12px; font-size: 0.85rem; background: rgba(17,17,17,0.04); border: 1px solid rgba(17,17,17,0.12); border-radius: 10px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;" onclick="closeMobileDrawer(); openUserProfileModal();">
+            <div style="display: flex; align-items: center; gap: 9px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                 <circle cx="12" cy="7" r="4"></circle>
               </svg>
               <span id="drawerUserName" style="font-weight: 700; color: var(--text-pure);">My Account &amp; Orders</span>
             </div>
-            <i class="fas fa-chevron-right" style="font-size: 0.72rem;"></i>
+            <i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i>
           </button>
         </div>
 
-        <div class="mobile-menu-links" style="display: flex; flex-direction: column; gap: 4px;">
-          <a href="index.html" class="pill-link ${isActive('index.html')}" style="padding: 10px 12px; font-size: 0.9rem;" onclick="closeMobileDrawer()">
-            <i class="fas fa-home" style="width: 20px;"></i> Home
+        <div class="mobile-menu-links" style="display: flex; flex-direction: column; gap: 2px;">
+          <a href="index.html" class="pill-link ${isActive('index.html')}" style="padding: 7px 12px; min-height: 36px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
+            <i class="fas fa-home" style="width: 19px;"></i> Home
           </a>
-          <a href="shop.html" class="pill-link ${isActive('shop.html')}" style="padding: 10px 12px; font-size: 0.9rem;" onclick="closeMobileDrawer()">
-            <i class="fas fa-th-large" style="width: 20px;"></i> Shop
+          <a href="shop.html" class="pill-link ${isActive('shop.html')}" style="padding: 7px 12px; min-height: 36px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
+            <i class="fas fa-th-large" style="width: 19px;"></i> Shop
           </a>
-          <a href="about.html" class="pill-link ${isActive('about.html')}" style="padding: 10px 12px; font-size: 0.9rem;" onclick="closeMobileDrawer()">
-            <i class="fas fa-compass" style="width: 20px;"></i> About
+          <div id="mobileMenuTopCats" style="display: flex; flex-direction: column; gap: 2px;"></div>
+          <a href="about.html" class="pill-link ${isActive('about.html')}" style="padding: 7px 12px; min-height: 36px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
+            <i class="fas fa-compass" style="width: 19px;"></i> About
           </a>
-          <a href="blog.html" class="pill-link ${isActive('blog.html')}" style="padding: 10px 12px; font-size: 0.9rem;" onclick="closeMobileDrawer()">
-            <i class="fas fa-book-open" style="width: 20px;"></i> Blog
+          <a href="blog.html" class="pill-link ${isActive('blog.html')}" style="padding: 7px 12px; min-height: 36px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
+            <i class="fas fa-book-open" style="width: 19px;"></i> Blog
           </a>
-          <a href="contact.html" class="pill-link ${isActive('contact.html')}" style="padding: 10px 12px; font-size: 0.9rem;" onclick="closeMobileDrawer()">
-            <i class="fas fa-headset" style="width: 20px;"></i> Contact
+          <a href="contact.html" class="pill-link ${isActive('contact.html')}" style="padding: 7px 12px; min-height: 36px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
+            <i class="fas fa-headset" style="width: 19px;"></i> Contact
           </a>
         </div>
 
-        <div class="drawer-bottom-cta" style="margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border-subtle);">
-          <a href="https://wa.me/${safeEsc(cfg.whatsapp.number)}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-full" style="height: 42px; font-size: 0.84rem;">
+        <div class="drawer-bottom-cta" style="margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border-subtle);">
+          <a href="https://wa.me/${safeEsc(cfg.whatsapp.number)}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-full" style="height: 40px; font-size: 0.82rem;">
             <i class="fab fa-whatsapp"></i> Chat On WhatsApp
           </a>
-          <div class="drawer-bottom-info" style="font-size: 0.72rem; color: var(--text-muted); text-align: center; margin-top: 10px; line-height: 1.4;">
+          <div class="drawer-bottom-info" style="font-size: 0.7rem; color: var(--text-muted); text-align: center; margin-top: 8px; line-height: 1.35;">
             ${safeEsc(cfg.brand.displayPhone)} &bull; ${safeEsc(cfg.brand.address)}
           </div>
         </div>
@@ -742,9 +743,56 @@
     }
   });
 
+  function renderMobileMenuTopCategories() {
+    const container = document.getElementById('mobileMenuTopCats');
+    if (!container) return;
+    if (typeof getStoreCategories !== 'function' || typeof getCatalogProducts !== 'function') return;
+
+    const products = getCatalogProducts().filter(Boolean);
+    const cats = getStoreCategories().filter(c => c && c.id && c.id !== 'all' && c.id !== 'wishlist');
+    const ranked = cats
+      .map(cat => ({
+        cat,
+        count: products.filter(p => p.category === cat.id || p.subcategory === cat.id).length
+      }))
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 4);
+
+    const iconMap = {
+      sofas: 'fa-couch',
+      dining: 'fa-utensils',
+      chairs: 'fa-chair',
+      beds: 'fa-bed',
+      bedroom: 'fa-bed',
+      lighting: 'fa-lightbulb',
+      tables: 'fa-table',
+      consoles: 'fa-box-archive'
+    };
+
+    container.innerHTML = ranked.map(({ cat }) => {
+      const iconCls = cat.icon ? String(cat.icon).replace(/^fas\s+/, '') : (iconMap[cat.id] || 'fa-tag');
+      const label = safeEsc(cat.name || cat.label || cat.id);
+      const href = `shop.html?cat=${encodeURIComponent(cat.id)}`;
+      return `
+        <a href="${href}" class="pill-link" style="padding: 7px 12px; min-height: 36px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
+          <i class="fas ${safeEsc(iconCls)}" style="width: 19px;"></i> ${label}
+        </a>
+      `;
+    }).join('');
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderMobileMenuTopCategories);
+  } else {
+    renderMobileMenuTopCategories();
+  }
+  window.addEventListener('hpf:products-reloaded', renderMobileMenuTopCategories);
+  window.addEventListener('rev:products-loaded', renderMobileMenuTopCategories);
+  window.addEventListener('rev:products-reloaded', renderMobileMenuTopCategories);
+
   if (!document.querySelector('script[src*="user-profile.js"]')) {
     const userScript = document.createElement('script');
-    userScript.src = 'assets/js/user-profile.js?v=2.0';
+    userScript.src = 'assets/js/user-profile.js?v=2.1';
     document.head.appendChild(userScript);
   }
 })();

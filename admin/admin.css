@@ -3792,6 +3792,10 @@ table tbody td:last-child {
     white-space: nowrap !important;
   }
 
+  .admin-top-tab:last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
+
   .admin-main {
     padding: 16px 14px 48px !important;
   }
