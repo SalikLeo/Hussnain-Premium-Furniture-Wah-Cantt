@@ -10,7 +10,7 @@
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="assets/css/main.css?v=5.8">
-  <link rel="stylesheet" href="assets/css/pages.css?v=5.9">
+  <link rel="stylesheet" href="assets/css/pages.css?v=6.0">
 </head>
 <body>
 
@@ -554,6 +554,27 @@
         let isPaused = false;
         let touchStartX = 0;
 
+        // Curated architectural & organic shapes (8-value border-radius for smooth CSS morphing)
+        const heroShapes = [
+          '50% 50% 18% 18% / 44% 44% 12% 12%', // Architectural Arch
+          '58% 42% 46% 54% / 44% 52% 48% 56%', // Organic Pebble
+          '26% 26% 26% 26% / 26% 26% 26% 26%', // Sculpted Squircle
+          '46% 16% 46% 16% / 46% 16% 46% 16%', // Editorial Leaf
+          '42% 58% 52% 48% / 56% 42% 58% 44%', // Soft Cushion
+          '34% 66% 32% 68% / 54% 38% 62% 46%'  // Organic Curve
+        ];
+        const heroRing = document.querySelector('.auros-hero-ring');
+        let lastShapeIdx = -1;
+        const applyRandomHeroShape = () => {
+          const candidates = heroShapes.map((_, i) => i).filter(i => i !== lastShapeIdx);
+          const pick = candidates[Math.floor(Math.random() * candidates.length)];
+          lastShapeIdx = pick;
+          const radius = heroShapes[pick];
+          circleEl.style.borderRadius = radius;
+          if (heroRing) heroRing.style.borderRadius = radius;
+        };
+        applyRandomHeroShape();
+
         const positionIndicator = (idx) => {
           if (!tabsWrap || !indicator) return;
           const tab = tabsWrap.querySelector(`.ms-tab[data-slide="${idx}"]`);
@@ -632,7 +653,7 @@
               }
             }
 
-            // 3. Crossfade + parallax product image inside the circle
+            // 3. Crossfade + parallax product image inside the morphing hero frame
             const incoming = activeSlot === 'A' ? imgB : imgA;
             const outgoing = activeSlot === 'A' ? imgA : imgB;
             incoming.src = nextSlide.product.img;
@@ -642,6 +663,7 @@
             incoming.classList.add('is-active');
             outgoing.classList.remove('is-active');
             activeSlot = activeSlot === 'A' ? 'B' : 'A';
+            applyRandomHeroShape();
 
             applySlideMeta(nextIdx);
             setTimeout(finish, reducedMotion ? 20 : 820);
