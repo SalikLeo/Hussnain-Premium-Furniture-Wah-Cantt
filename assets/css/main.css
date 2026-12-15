@@ -452,7 +452,8 @@ body > main > section:first-of-type,
 
 .pill-whatsapp-btn i {
   color: var(--text-pure);
-  font-size: 1.08rem;
+  font-size: 1.32rem;
+  line-height: 1;
 }
 
 .pill-whatsapp-btn:hover i {
