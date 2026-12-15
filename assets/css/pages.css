@@ -4170,3 +4170,42 @@ a.contact-dark-val:hover {
     background: #1f4d46;
   }
 }
+
+/* ── Product Page 3-Column Trust Badges (Clean on Desktop & Mobile) ── */
+.trust-badges-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 10px !important;
+  margin-top: 4px;
+}
+
+.trust-badges-grid > div {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 14px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.trust-badges-grid > div i {
+  color: #1f4d46 !important;
+}
+
+@media (max-width: 640px) {
+  .trust-badges-grid {
+    gap: 8px !important;
+  }
+  .trust-badges-grid > div {
+    padding: 12px 6px;
+    border-radius: 10px;
+  }
+  .trust-badges-grid > div span {
+    font-size: 0.7rem !important;
+    line-height: 1.3;
+  }
+}
