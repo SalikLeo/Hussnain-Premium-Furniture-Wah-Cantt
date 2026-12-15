@@ -909,18 +909,21 @@
 }
 
 .auros-promo-banner {
-  background: var(--bg-promo-blush);
+  background: linear-gradient(135deg, #f3dcd6 0%, #e7c4ba 100%);
+  border-radius: 20px;
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  align-items: center;
-  min-height: 380px;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: stretch;
+  min-height: 420px;
   overflow: hidden;
   position: relative;
+  box-shadow: 0 18px 46px rgba(17, 17, 17, 0.08);
 }
 
 .auros-promo-media {
-  height: 100%;
-  min-height: 380px;
+  position: relative;
+  min-height: 420px;
+  max-height: 470px;
   overflow: hidden;
 }
 
@@ -928,26 +931,72 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center bottom;
   display: block;
+  transition: transform 0.65s var(--ease-out-expo);
+}
+
+.auros-promo-banner:hover .auros-promo-media img {
+  transform: scale(1.04);
 }
 
 .auros-promo-copy {
-  padding: 48px 56px;
+  padding: 44px 52px;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  text-align: center;
+  text-align: left;
   gap: 14px;
 }
 
 .auros-promo-eyebrow {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.52);
+  border: 1px solid rgba(17, 17, 17, 0.08);
   font-family: var(--font-display);
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--text-pure);
-  opacity: 0.75;
+  color: #3d2825;
+}
+
+.auros-promo-points {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auros-promo-points li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #2c1d1a;
+}
+
+.auros-promo-points i {
+  font-size: 0.72rem;
+  color: #1f4d46;
+}
+
+@media (max-width: 991px) {
+  .auros-promo-media {
+    min-height: 280px;
+    max-height: 320px;
+  }
+  .auros-promo-copy {
+    padding: 32px 26px;
+    align-items: flex-start;
+    text-align: left;
+  }
 }
 
 .auros-promo-title {
