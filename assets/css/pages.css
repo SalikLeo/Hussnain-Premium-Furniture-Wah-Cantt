@@ -3046,18 +3046,17 @@ a.blog-page-card {
   100% { clip-path: inset(0 0 0 0); }
 }
 
-/* Giant Translucent Parallax Backdrop Word */
+/* Translucent Parallax Backdrop Word — left-aligned with Shop button */
 .ms-giant-word {
-  position: absolute;
-  left: 31%;
-  top: 76%;
-  transform: translate3d(-50%, -50%, 0);
+  position: relative;
+  margin-top: 8px;
+  transform: translate3d(0, 0, 0);
   font-family: var(--font-display);
-  font-size: clamp(3rem, 6.8vw, 6.4rem);
+  font-size: clamp(2.8rem, 5.6vw, 5.2rem);
   font-weight: 800;
   letter-spacing: 0.08em;
   line-height: 0.92;
-  color: rgba(255, 255, 255, 0.44);
+  color: rgba(255, 255, 255, 0.48);
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
@@ -3067,23 +3066,23 @@ a.blog-page-card {
 
 .ms-giant-word.word-exit-left {
   opacity: 0;
-  transform: translate3d(-62%, -52%, 0);
+  transform: translate3d(-36px, 0, 0);
 }
 
 .ms-giant-word.word-exit-right {
   opacity: 0;
-  transform: translate3d(-38%, -52%, 0);
+  transform: translate3d(36px, 0, 0);
 }
 
 .ms-giant-word.word-enter-right {
   opacity: 0;
-  transform: translate3d(-36%, -52%, 0);
+  transform: translate3d(44px, 0, 0);
   transition: none;
 }
 
 .ms-giant-word.word-enter-left {
   opacity: 0;
-  transform: translate3d(-64%, -52%, 0);
+  transform: translate3d(-44px, 0, 0);
   transition: none;
 }
 
