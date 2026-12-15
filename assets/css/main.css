@@ -85,7 +85,13 @@ body {
   overflow-x: hidden;
   max-width: 100%;
   width: 100%;
-  background: #FCFBF5;
+  background-color: #f3f6f3;
+  background-image:
+    radial-gradient(ellipse 85% 55% at 10% 16%, rgba(196, 224, 218, 0.56) 0%, rgba(196, 224, 218, 0) 62%),
+    radial-gradient(ellipse 75% 50% at 90% 42%, rgba(240, 224, 198, 0.54) 0%, rgba(240, 224, 198, 0) 60%),
+    radial-gradient(ellipse 82% 56% at 22% 82%, rgba(204, 228, 223, 0.5) 0%, rgba(204, 228, 223, 0) 62%),
+    linear-gradient(160deg, #eff5f3 0%, #f8f4ec 50%, #ebf2f0 100%);
+  background-attachment: fixed;
   color: var(--text-primary);
   position: relative;
   line-height: 1.65;
@@ -2598,6 +2604,7 @@ html, body {
 @media (max-width: 768px) {
   body {
     padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    background-attachment: scroll;
   }
 
   .mobile-bottom-nav {
