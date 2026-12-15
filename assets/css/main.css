@@ -999,20 +999,45 @@ body > main > section:first-of-type,
 }
 
 @media (max-width: 991px) {
+  .product-card-wish {
+    top: 8px;
+    right: 8px;
+    width: 30px;
+    height: 30px;
+    font-size: 0.8rem;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(17, 17, 17, 0.08);
+    box-shadow: 0 3px 10px rgba(17, 17, 17, 0.08);
+  }
   .product-card-actions {
     opacity: 1;
-    transform: translate3d(-50%, 0, 0);
     pointer-events: auto;
-    bottom: 10px;
-    gap: 8px;
+    left: auto;
+    bottom: auto;
+    top: 44px;
+    right: 8px;
+    transform: none;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .product-card:hover .product-card-actions,
+  .product-card:focus-within .product-card-actions {
+    transform: none;
   }
   .product-card-action-btn,
   .product-card-add-btn,
   .product-card-qv-btn {
-    flex: 0 0 40px;
-    width: 40px;
-    height: 40px;
-    min-height: 40px;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    min-height: 30px;
+    box-shadow: 0 3px 10px rgba(17, 17, 17, 0.1);
+  }
+  .product-card-action-btn svg {
+    width: 14px;
+    height: 14px;
   }
 }
 
