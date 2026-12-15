@@ -4132,3 +4132,41 @@ a.contact-dark-val:hover {
     transform: none !important;
   }
 }
+
+/* ── Subtle Mobile Horizontal Slider Indicator for Category Pill Bars ── */
+@media (max-width: 991px) {
+  .auros-filter-tabs,
+  .shop-sidebar-list,
+  .blog-filter-bar {
+    padding-bottom: 10px !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: rgba(17, 17, 17, 0.35) rgba(17, 17, 17, 0.08) !important;
+  }
+
+  .auros-filter-tabs::-webkit-scrollbar,
+  .shop-sidebar-list::-webkit-scrollbar,
+  .blog-filter-bar::-webkit-scrollbar {
+    display: block !important;
+    height: 4px !important;
+  }
+
+  .auros-filter-tabs::-webkit-scrollbar-track,
+  .shop-sidebar-list::-webkit-scrollbar-track,
+  .blog-filter-bar::-webkit-scrollbar-track {
+    background: rgba(17, 17, 17, 0.08);
+    border-radius: 999px;
+  }
+
+  .auros-filter-tabs::-webkit-scrollbar-thumb,
+  .shop-sidebar-list::-webkit-scrollbar-thumb,
+  .blog-filter-bar::-webkit-scrollbar-thumb {
+    background: rgba(17, 17, 17, 0.38);
+    border-radius: 999px;
+  }
+
+  .auros-filter-tabs::-webkit-scrollbar-thumb:hover,
+  .shop-sidebar-list::-webkit-scrollbar-thumb:hover,
+  .blog-filter-bar::-webkit-scrollbar-thumb:hover {
+    background: #1f4d46;
+  }
+}
