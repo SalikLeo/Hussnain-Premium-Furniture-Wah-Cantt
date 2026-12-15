@@ -3031,6 +3031,60 @@ a.blog-page-card {
   width: 100%;
 }
 
+/* Scale up homepage hero proportions on wide desktop screens (100% zoom on 1920px+) */
+@media (min-width: 1600px) {
+  .ms-hero .site-container {
+    max-width: 1460px;
+  }
+  .ms-hero .auros-hero-inner {
+    gap: 64px;
+  }
+  .ms-hero .auros-hero-copy {
+    gap: 22px;
+  }
+  .ms-hero .auros-hero-title {
+    font-size: clamp(4.1rem, 4.4vw, 4.9rem);
+  }
+  .ms-hero .auros-hero-price {
+    font-size: 1.02rem;
+  }
+  .ms-hero .auros-hero-price strong {
+    font-size: 1.24rem;
+  }
+  .ms-hero .auros-hero-btn {
+    min-height: 54px;
+    padding: 14px 34px;
+    font-size: 0.9rem;
+  }
+  .ms-hero .ms-giant-word {
+    font-size: clamp(4.8rem, 5.4vw, 6.2rem);
+    margin-top: 10px;
+  }
+  .ms-hero .auros-hero-stage {
+    width: min(580px, 94%);
+  }
+  .ms-hero .ms-piece-pill {
+    padding: 12px 22px;
+  }
+  .ms-hero .ms-piece-name,
+  .ms-hero .ms-piece-price {
+    font-size: 0.92rem;
+  }
+  .ms-hero .ms-tabs-wrap {
+    gap: 34px;
+  }
+  .ms-hero .ms-tab {
+    font-size: 0.94rem;
+  }
+  .ms-hero .ms-slide-counter {
+    font-size: 0.9rem;
+  }
+  .ms-hero .ms-arrow-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+
 .ms-bg-layer {
   position: absolute;
   inset: 0;

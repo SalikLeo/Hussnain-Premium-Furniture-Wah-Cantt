@@ -10,7 +10,7 @@
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="assets/css/main.css?v=5.9">
-  <link rel="stylesheet" href="assets/css/pages.css?v=7.7">
+  <link rel="stylesheet" href="assets/css/pages.css?v=7.8">
 </head>
 <body>
 
@@ -681,33 +681,42 @@
           preloader.src = nextSlide.product.img;
         };
 
-        if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(currentIdx - 1, -1));
-        if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(currentIdx + 1, 1));
+        let autoSlideTimer = null;
+        const startAutoSlide = () => {
+          if (reducedMotion) return;
+          if (autoSlideTimer) clearInterval(autoSlideTimer);
+          autoSlideTimer = setInterval(() => {
+            if (!document.hidden) goToSlide(currentIdx + 1, 1);
+          }, 5200);
+        };
+
+        if (prevBtn) prevBtn.addEventListener('click', () => { goToSlide(currentIdx - 1, -1); startAutoSlide(); });
+        if (nextBtn) nextBtn.addEventListener('click', () => { goToSlide(currentIdx + 1, 1); startAutoSlide(); });
         if (tabsWrap) {
           tabsWrap.addEventListener('click', (e) => {
             const tab = e.target.closest('.ms-tab');
             if (!tab) return;
             const target = parseInt(tab.dataset.slide, 10);
-            if (!isNaN(target)) goToSlide(target, target > currentIdx ? 1 : -1);
+            if (!isNaN(target)) {
+              goToSlide(target, target > currentIdx ? 1 : -1);
+              startAutoSlide();
+            }
           });
         }
 
-        heroEl.addEventListener('mouseenter', () => { isPaused = true; });
-        heroEl.addEventListener('mouseleave', () => { isPaused = false; });
         heroEl.addEventListener('touchstart', (e) => {
           if (e.touches && e.touches[0]) touchStartX = e.touches[0].clientX;
         }, { passive: true });
         heroEl.addEventListener('touchend', (e) => {
           if (!e.changedTouches || !e.changedTouches[0]) return;
           const dx = e.changedTouches[0].clientX - touchStartX;
-          if (Math.abs(dx) > 45) goToSlide(dx < 0 ? currentIdx + 1 : currentIdx - 1, dx < 0 ? 1 : -1);
+          if (Math.abs(dx) > 45) {
+            goToSlide(dx < 0 ? currentIdx + 1 : currentIdx - 1, dx < 0 ? 1 : -1);
+            startAutoSlide();
+          }
         }, { passive: true });
 
-        if (!reducedMotion) {
-          setInterval(() => {
-            if (!isPaused && !document.hidden) goToSlide(currentIdx + 1, 1);
-          }, 5200);
-        }
+        startAutoSlide();
       }
     }
 
