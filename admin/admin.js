@@ -3758,11 +3758,11 @@ function handleSalesSortChange() {
 // CATEGORY MANAGEMENT DATA LAYER & ACTIONS
 // ═══════════════════════════════════════════════════════════════
 const DEFAULT_CATEGORIES = [
-  { id: 'sofas', label: 'Sofas & Lounges', shortName: 'Sofas' },
-  { id: 'dining', label: 'Dining Sets', shortName: 'Dining' },
-  { id: 'beds', label: 'Bedroom Suites', shortName: 'Beds' },
-  { id: 'tables', label: 'Coffee & Side Tables', shortName: 'Tables' },
-  { id: 'storage', label: 'Consoles & Storage', shortName: 'Storage' }
+  { id: 'sofas', label: 'Sofas & Loungers' },
+  { id: 'dining', label: 'Dining Tables & Consoles' },
+  { id: 'chairs', label: 'Chairs & Stools' },
+  { id: 'beds', label: 'Bedroom & Storage' },
+  { id: 'lighting', label: 'Lighting & Accents' }
 ];
 
 function getAdminCategories() {
@@ -3774,12 +3774,21 @@ function getAdminCategories() {
     }
   } catch (e) {}
 
-  localStorage.setItem(STORAGE_KEYS.categories, JSON.stringify(DEFAULT_CATEGORIES));
+  try {
+    localStorage.setItem(STORAGE_KEYS.categories, JSON.stringify(DEFAULT_CATEGORIES));
+  } catch (e) {}
   return DEFAULT_CATEGORIES;
 }
 
 function saveAdminCategories(cats) {
-  localStorage.setItem(STORAGE_KEYS.categories, JSON.stringify(cats));
+  try {
+    const json = JSON.stringify(cats);
+    localStorage.setItem(STORAGE_KEYS.categories, json);
+    localStorage.setItem('hpf_custom_categories', json);
+  } catch (e) {
+    showToast('Could not save categories. Browser storage may be full.', 'error');
+    return;
+  }
   renderCategoryPills();
   populateProductCategorySelect();
   renderProductsView();
@@ -3795,7 +3804,7 @@ function renderCategoryPills() {
   let html = `<button class="filter-tab ${isAll ? 'active' : ''}" onclick="filterProductsByCategory('all', this)">All</button>`;
   cats.forEach(c => {
     const isActive = activeProductCategoryFilter === c.id;
-    html += `<button class="filter-tab ${isActive ? 'active' : ''}" onclick="filterProductsByCategory('${escapeJsAttr(c.id)}', this)">${escapeHtml(c.shortName || c.label)}</button>`;
+    html += `<button class="filter-tab ${isActive ? 'active' : ''}" onclick="filterProductsByCategory('${escapeJsAttr(c.id)}', this)">${escapeHtml(c.label)}</button>`;
   });
 
   container.innerHTML = html;
@@ -3826,33 +3835,12 @@ function closeCategoryManagerModal() {
   if (modal) modal.classList.remove('open');
 }
 
-function autoSuggestCatSlug() {
-  const labelInput = document.getElementById('newCatLabelInput');
-  const shortInput = document.getElementById('newCatShortInput');
-  if (!labelInput || !shortInput) return;
-
-  if (!shortInput.dataset.touched) {
-    const parts = labelInput.value.trim().split(/\s+/);
-    shortInput.value = parts[0] || '';
-  }
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  const shortInput = document.getElementById('newCatShortInput');
-  if (shortInput) {
-    shortInput.addEventListener('input', () => {
-      shortInput.dataset.touched = 'true';
-    });
-  }
-});
-
 function handleCreateCategory(e) {
   e.preventDefault();
   const label = document.getElementById('newCatLabelInput')?.value.trim();
-  const shortName = document.getElementById('newCatShortInput')?.value.trim();
 
-  if (!label || !shortName) {
-    showToast('Please enter both category name and short pill label', 'warning');
+  if (!label) {
+    showToast('Please enter a category name', 'warning');
     return;
   }
 
@@ -3866,20 +3854,16 @@ function handleCreateCategory(e) {
 
   cats.push({
     id: slug,
-    label,
-    shortName
+    label
   });
 
   saveAdminCategories(cats);
   renderCategoryManagerList();
 
-  // Reset form
   const form = document.getElementById('addCategoryForm');
   if (form) form.reset();
-  const sInput = document.getElementById('newCatShortInput');
-  if (sInput) delete sInput.dataset.touched;
 
-  showToast(`Category "${label}" created successfully!`, 'success');
+  showToast(`Category "${label}" added and synced to storefront!`, 'success');
 }
 
 function renderCategoryManagerList() {
@@ -3908,9 +3892,8 @@ function renderCategoryManagerList() {
             <div style="font-weight: 700; color: var(--text-pure); font-size: 0.88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
               ${escapeHtml(c.label)}
             </div>
-            <div style="font-size: 0.72rem; color: var(--text-muted); display: flex; gap: 8px; align-items: center;">
-              <span style="background: #f1f5f9; padding: 1px 6px; border-radius: 4px; font-weight: 600;">Pill: ${escapeHtml(c.shortName)}</span>
-              <span>• ${prodCount} product${prodCount === 1 ? '' : 's'}</span>
+            <div style="font-size: 0.72rem; color: var(--text-muted);">
+              ${prodCount} product${prodCount === 1 ? '' : 's'}
             </div>
           </div>
         </div>
@@ -3932,14 +3915,11 @@ function editCategoryName(catId) {
   const cat = cats.find(c => c.id === catId);
   if (!cat) return;
 
-  const newLabel = prompt(`Edit full name for category "${cat.label}":`, cat.label);
+  const newLabel = prompt(`Rename category "${cat.label}":`, cat.label);
   if (!newLabel || !newLabel.trim()) return;
 
-  const newShort = prompt(`Edit filter pill short label (e.g. for button):`, cat.shortName || newLabel.trim().split(/\s+/)[0]);
-  if (!newShort || !newShort.trim()) return;
-
   cat.label = newLabel.trim();
-  cat.shortName = newShort.trim();
+  delete cat.shortName;
 
   // Also update existing products categoryLabel
   const products = getAdminProducts();
@@ -3957,7 +3937,7 @@ function editCategoryName(catId) {
 
   saveAdminCategories(cats);
   renderCategoryManagerList();
-  showToast(`Category updated to "${cat.label}"!`, 'success');
+  showToast(`Category renamed to "${cat.label}"!`, 'success');
 }
 
 function deleteCategory(catId) {

@@ -788,26 +788,55 @@ const MASTER_PRODUCTS = [
   },
 ];
 
-// Retrieve catalog products (MASTER_PRODUCTS or custom products saved in Admin)
+// Retrieve catalog categories (synced from Admin's hpf_catalog_categories)
 function getStoreCategories() {
   try {
-    const custom = localStorage.getItem('hpf_custom_categories');
+    const custom = localStorage.getItem('hpf_catalog_categories') || localStorage.getItem('hpf_custom_categories');
     if (custom) {
       const parsed = JSON.parse(custom);
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed.map(c => {
+          const def = HPF_CONFIG.categories.find(d => d.id === c.id);
+          const name = (c.label || (def && def.label) || c.id || '').trim();
+          return {
+            id: c.id,
+            label: name,
+            shortLabel: name,
+            icon: c.icon || (def && def.icon) || 'fa-couch',
+            desc: c.desc || (def && def.desc) || '',
+            image: c.image || (def && def.image) || 'assets/images/prod-sofa-walnut.png',
+          };
+        });
+      }
     }
   } catch (e) {}
   return HPF_CONFIG.categories;
 }
 
+function getCategoryLabelById(catId, fallbackLabel) {
+  const cats = getStoreCategories();
+  const match = cats.find(c => c.id === catId);
+  return (match && match.label) ? match.label : (fallbackLabel || catId || '');
+}
+
+window.addEventListener('storage', (e) => {
+  if (e.key === 'hpf_catalog_categories' || e.key === 'hpf_custom_categories' || e.key === 'hpf_custom_products') {
+    window.dispatchEvent(new CustomEvent('hpf:products-reloaded'));
+  }
+});
+
 function getCatalogProducts() {
+  const applyLiveCatLabel = (list) => list.map(p => ({
+    ...p,
+    categoryLabel: getCategoryLabelById(p.category, p.categoryLabel),
+  }));
   try {
     const ver = localStorage.getItem('hpf_catalog_version');
     const custom = localStorage.getItem('hpf_custom_products') || localStorage.getItem('revmoto_custom_products');
     if (custom && ver === 'v2') {
       const parsed = JSON.parse(custom);
       if (Array.isArray(parsed) && parsed.length > 0) {
-        return parsed.map(p => {
+        return applyLiveCatLabel(parsed.map(p => {
           const master = MASTER_PRODUCTS.find(m => m.id === p.id);
           const { badge, ...rest } = p;
           return {
@@ -817,14 +846,14 @@ function getCatalogProducts() {
             reviews: p.reviews || (master && master.reviews) || 24,
             slug: p.slug || (master && master.slug) || (p.name ? p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') : 'product'),
           };
-        });
+        }));
       }
     }
   } catch (e) {}
-  return MASTER_PRODUCTS.map(m => {
+  return applyLiveCatLabel(MASTER_PRODUCTS.map(m => {
     const { badge, ...rest } = m;
     return { ...rest, inStock: m.inStock !== false };
-  });
+  }));
 }
 
 function getProductById(id) {

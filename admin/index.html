@@ -883,7 +883,7 @@
     }
   </style>
 
-  <script src="admin.js?v=7.6"></script>
+  <script src="admin.js?v=7.7"></script>
 
   <!-- ═══ CATEGORY MANAGEMENT MODAL ═══════════════════════════════════ -->
   <div class="admin-modal-overlay" id="categoryManagerModal" onclick="if(event.target===this) closeCategoryManagerModal()">
@@ -903,15 +903,9 @@
             <i class="fas fa-plus-circle" style="color: var(--accent-blue);"></i> Add New Category
           </div>
           <form id="addCategoryForm" onsubmit="handleCreateCategory(event)">
-            <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin-bottom: 10px;">
-              <div>
-                <label style="font-size: 0.74rem; font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 4px;">Category Full Name *</label>
-                <input type="text" id="newCatLabelInput" class="admin-search-input" placeholder="e.g. Sofas &amp; Lounges" style="width: 100%;" required oninput="autoSuggestCatSlug()">
-              </div>
-              <div>
-                <label style="font-size: 0.74rem; font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 4px;">Pill Label (Short) *</label>
-                <input type="text" id="newCatShortInput" class="admin-search-input" placeholder="e.g. Sofas" style="width: 100%;" required>
-              </div>
+            <div style="margin-bottom: 10px;">
+              <label for="newCatLabelInput" style="font-size: 0.74rem; font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 4px;">Category Name *</label>
+              <input type="text" id="newCatLabelInput" class="admin-search-input" placeholder="e.g. Sofas &amp; Lounges" style="width: 100%;" required>
             </div>
             <button type="submit" class="btn-admin btn-admin-primary" style="height: 38px; width: 100%; font-weight: 700;">
               <i class="fas fa-plus"></i> Add Category
@@ -922,7 +916,7 @@
         <!-- Categories List -->
         <div style="font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;">
           <span>Active Categories (<span id="catManagerCount">0</span>)</span>
-          <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: 500; text-transform: none;">Manage pills &amp; catalog tags</span>
+          <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: 500; text-transform: none;">Synced with storefront</span>
         </div>
 
         <div id="categoryManagerList" style="display: flex; flex-direction: column; gap: 8px; max-height: 280px; overflow-y: auto;">

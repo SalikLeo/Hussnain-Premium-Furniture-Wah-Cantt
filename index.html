@@ -241,7 +241,7 @@
   </section>
 
   <!-- Scripts -->
-  <script src="assets/js/store.js?v=5.1"></script>
+  <script src="assets/js/store.js?v=5.2"></script>
   <script src="assets/js/smooth-scroll.js?v=4.7"></script>
   <script src="assets/js/user-profile.js?v=1.6"></script>
   <script src="assets/js/navbar.js?v=5.3"></script>
@@ -282,6 +282,19 @@
       grid.innerHTML = products.map(renderAurosCard).join('');
     }
 
+    function renderNewDesignTabs() {
+      const tabsEl = document.getElementById('newDesignTabs');
+      if (!tabsEl || typeof getStoreCategories !== 'function') return;
+      const cats = getStoreCategories();
+      const esc = (v) => (typeof escapeHtml === 'function' ? escapeHtml(v) : String(v || ''));
+      if (activeNewDesignCat !== 'all' && !cats.some(c => c.id === activeNewDesignCat)) {
+        activeNewDesignCat = 'all';
+      }
+      tabsEl.innerHTML =
+        `<button type="button" class="auros-filter-tab ${activeNewDesignCat === 'all' ? 'active' : ''}" data-cat="all" onclick="filterNewDesign('all', this)">All</button>` +
+        cats.map(c => `<button type="button" class="auros-filter-tab ${activeNewDesignCat === c.id ? 'active' : ''}" data-cat="${esc(c.id)}" onclick="filterNewDesign('${esc(c.id)}', this)">${esc(c.label)}</button>`).join('');
+    }
+
     function renderNewDesign(cat = activeNewDesignCat) {
       const subgrid = document.getElementById('newDesignSubgrid');
       const featLink = document.getElementById('newDesignFeatured');
@@ -295,15 +308,15 @@
         ? allProducts
         : allProducts.filter(p => p.category === cat || p.subcategory === cat);
 
-      const catMeta = {
-        all: { title: 'All', img: 'assets/images/prod-sofa-walnut.png', href: 'shop.html' },
-        sofas: { title: 'Sofas', img: 'assets/images/prod-sofa-walnut.png', href: 'shop.html?cat=sofas' },
-        dining: { title: 'Dining', img: 'assets/images/prod-dining-sheesham.png', href: 'shop.html?cat=dining' },
-        chairs: { title: 'Chairs', img: 'assets/images/hero-chair.png', href: 'shop.html?cat=chairs' },
-        lighting: { title: 'Lighting', img: 'assets/images/prod-lamp-brass.png', href: 'shop.html?cat=lighting' },
-      };
-
-      const meta = catMeta[cat] || catMeta.all;
+      const storeCats = typeof getStoreCategories === 'function' ? getStoreCategories() : [];
+      const matchedCat = storeCats.find(c => c.id === cat);
+      const meta = cat === 'all'
+        ? { title: 'All', img: 'assets/images/prod-sofa-walnut.png', href: 'shop.html' }
+        : {
+            title: (matchedCat && matchedCat.label) ? matchedCat.label : cat,
+            img: (matchedCat && matchedCat.image) ? matchedCat.image : 'assets/images/prod-sofa-walnut.png',
+            href: `shop.html?cat=${encodeURIComponent(cat)}`,
+          };
       if (featLink) featLink.href = meta.href;
       if (featImg) {
         featImg.onerror = function () { this.onerror = null; this.src = 'assets/images/prod-sofa-walnut.png'; };
@@ -327,12 +340,23 @@
 
     function updateCategoryCounts() {
       const products = getCatalogProducts();
+      const storeCats = typeof getStoreCategories === 'function' ? getStoreCategories() : [];
+      const chairsCat = storeCats.find(c => c.id === 'chairs');
+      const sofasCat = storeCats.find(c => c.id === 'sofas');
       const chairsCount = products.filter(p => p.category === 'chairs').length;
       const sofasCount = products.filter(p => p.category === 'sofas').length;
       const chairsEl = document.getElementById('catCountChairs');
       const sofasEl = document.getElementById('catCountSofas');
-      if (chairsEl && chairsCount) chairsEl.textContent = `${chairsCount} Items`;
-      if (sofasEl && sofasCount) sofasEl.textContent = `${sofasCount} Items`;
+      if (chairsEl) {
+        if (chairsCount) chairsEl.textContent = `${chairsCount} Items`;
+        const h2 = chairsEl.previousElementSibling;
+        if (h2 && chairsCat && chairsCat.label) h2.textContent = chairsCat.label;
+      }
+      if (sofasEl) {
+        if (sofasCount) sofasEl.textContent = `${sofasCount} Items`;
+        const h2 = sofasEl.previousElementSibling;
+        if (h2 && sofasCat && sofasCat.label) h2.textContent = sofasCat.label;
+      }
     }
 
     function handleHomeAdd(productId, btnEl) {
@@ -358,6 +382,7 @@
     function renderHomeProducts() {
       updateCategoryCounts();
       renderTrendingProducts();
+      renderNewDesignTabs();
       renderNewDesign(activeNewDesignCat);
     }
 
