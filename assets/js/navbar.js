@@ -304,7 +304,6 @@
               <li><a href="contact.html">Contact &amp; Custom Orders</a></li>
               <li><a href="terms.html">Delivery &amp; Terms</a></li>
               <li><a href="privacy.html">Privacy Policy</a></li>
-              <li><a href="shop.html">Browse Full Catalog</a></li>
             </ul>
           </div>
 
