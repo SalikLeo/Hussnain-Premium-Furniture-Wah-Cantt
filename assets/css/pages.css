@@ -3175,6 +3175,7 @@ a.blog-page-card {
 .ms-giant-word {
   position: relative;
   margin-top: 10px;
+  margin-left: -0.06em;
   transform: translate3d(0, 0, 0);
   font-family: var(--font-display);
   font-size: clamp(4.4rem, 8.2vw, 7.8rem);
