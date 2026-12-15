@@ -3139,11 +3139,14 @@ a.blog-page-card {
   .ms-hero {
     padding: 40px 0 30px;
   }
+  .ms-hero .auros-hero-media {
+    margin-top: 34px;
+  }
   .ms-giant-word {
-    top: 58%;
+    top: 53%;
     font-size: clamp(3.2rem, 12vw, 6.2rem);
     letter-spacing: 0.08em;
-    color: rgba(255, 255, 255, 0.32);
+    color: rgba(255, 255, 255, 0.44);
   }
   .ms-piece-pill {
     right: 50%;
