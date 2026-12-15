@@ -3691,17 +3691,18 @@ a.blog-page-card {
   align-items: stretch;
 }
 
-/* Left Dark Support Card */
+/* Left Soft Sage-Mint Support Card */
 .contact-dark-card {
-  background: linear-gradient(180deg, #162220 0%, #111918 100%);
-  color: #e6efed;
+  background: linear-gradient(155deg, #e6f2f0 0%, #d2e5e2 100%);
+  border: 1px solid rgba(31, 77, 70, 0.14);
+  color: #1c2e2c;
   border-radius: 18px;
   padding: 34px 30px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 28px;
-  box-shadow: 0 18px 44px rgba(17, 17, 17, 0.14);
+  box-shadow: 0 12px 34px rgba(17, 17, 17, 0.05);
 }
 
 .contact-dark-top {
@@ -3716,7 +3717,7 @@ a.blog-page-card {
   font-family: var(--font-display);
   font-size: 1.4rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-pure);
   margin: 0;
 }
 
@@ -3724,10 +3725,11 @@ a.blog-page-card {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 999px;
-  background: rgba(37, 211, 102, 0.16);
-  color: #7bf0a5;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(22, 163, 74, 0.22);
+  color: #15803d;
   font-size: 0.74rem;
   font-weight: 700;
 }
@@ -3736,13 +3738,13 @@ a.blog-page-card {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #25d366;
+  background: #22c55e;
 }
 
 .contact-dark-intro {
   font-size: 0.9rem;
   line-height: 1.6;
-  color: #b8c7c4;
+  color: #2f4643;
   margin: 0 0 24px;
 }
 
@@ -3757,7 +3759,7 @@ a.blog-page-card {
   align-items: flex-start;
   gap: 14px;
   padding-bottom: 18px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(31, 77, 70, 0.14);
 }
 
 .contact-dark-row:last-child {
@@ -3766,16 +3768,18 @@ a.blog-page-card {
 }
 
 .contact-dark-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: rgba(215, 232, 230, 0.12);
-  color: #d7e8e6;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(31, 77, 70, 0.1);
+  color: #1f4d46;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 1rem;
   flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(17, 17, 17, 0.04);
 }
 
 .contact-dark-label {
@@ -3784,27 +3788,27 @@ a.blog-page-card {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #9cb0ac;
+  color: #3f5854;
   margin-bottom: 3px;
 }
 
 .contact-dark-val {
   display: block;
   font-size: 0.96rem;
-  font-weight: 600;
-  color: #ffffff;
+  font-weight: 700;
+  color: var(--text-pure);
   text-decoration: none;
   word-break: break-word;
 }
 
 a.contact-dark-val:hover {
-  color: #d7e8e6;
+  color: #1f4d46;
 }
 
 .contact-dark-sub {
   display: block;
   font-size: 0.8rem;
-  color: #9cb0ac;
+  color: #3f5854;
   margin-top: 3px;
 }
 
@@ -3817,19 +3821,21 @@ a.contact-dark-val:hover {
   min-height: 48px;
   padding: 12px 20px;
   border-radius: 12px;
-  background: #25d366;
-  color: #0b2415;
+  background: #1f4d46;
+  color: #ffffff;
   font-family: var(--font-display);
   font-size: 0.84rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   text-decoration: none;
+  box-shadow: 0 8px 20px rgba(31, 77, 70, 0.22);
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .contact-dark-wa-btn:hover {
-  background: #2ee672;
+  background: #163a35;
+  color: #ffffff;
   transform: translateY(-2px);
 }
 
