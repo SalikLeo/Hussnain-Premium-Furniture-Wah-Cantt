@@ -2958,14 +2958,14 @@ a.blog-page-card {
 .ms-giant-word {
   position: absolute;
   left: 50%;
-  top: 50%;
+  top: 48%;
   transform: translate3d(-50%, -52%, 0);
   font-family: var(--font-display);
-  font-size: clamp(6rem, 19vw, 17.5rem);
+  font-size: clamp(4rem, 11.5vw, 10.5rem);
   font-weight: 800;
-  letter-spacing: 0.04em;
-  line-height: 0.9;
-  color: rgba(255, 255, 255, 0.42);
+  letter-spacing: 0.06em;
+  line-height: 0.92;
+  color: rgba(255, 255, 255, 0.36);
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
@@ -3038,6 +3038,7 @@ a.blog-page-card {
   font-weight: 700;
   color: #1f4d46;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   padding-left: 8px;
   border-left: 1px solid rgba(17, 17, 17, 0.14);
 }
@@ -3136,43 +3137,69 @@ a.blog-page-card {
 
 @media (max-width: 991px) {
   .ms-hero {
-    padding: 40px 0 28px;
+    padding: 40px 0 30px;
   }
   .ms-giant-word {
-    top: 66%;
-    font-size: clamp(4.5rem, 22vw, 9rem);
+    top: 58%;
+    font-size: clamp(3.2rem, 12vw, 6.2rem);
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.32);
   }
   .ms-piece-pill {
     right: 50%;
-    bottom: -14px;
+    bottom: -16px;
     transform: translateX(50%);
+    max-width: calc(100vw - 44px);
   }
   .ms-piece-pill:hover {
     transform: translateX(50%) translateY(-2px);
   }
   .ms-hero-controls {
-    margin-top: 34px;
+    margin-top: 38px;
     justify-content: center;
   }
 }
 
 @media (max-width: 640px) {
+  .ms-giant-word {
+    top: 54%;
+    font-size: clamp(2.4rem, 12.5vw, 3.6rem);
+    letter-spacing: 0.08em;
+  }
+  .ms-hero .rb-circular-badge {
+    top: 4px;
+    left: -6px;
+    bottom: auto;
+  }
+  .ms-hero-controls {
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 34px;
+  }
   .ms-tabs-wrap {
-    gap: 16px;
+    gap: 18px;
   }
   .ms-tab {
-    font-size: 0.74rem;
+    font-size: 0.76rem;
     letter-spacing: 0.06em;
   }
+  .ms-arrows-wrap {
+    gap: 8px;
+  }
+  .ms-arrow-btn {
+    width: 38px;
+    height: 38px;
+  }
   .ms-piece-pill {
-    padding: 8px 12px;
+    padding: 8px 13px;
     gap: 8px;
   }
   .ms-piece-name {
-    max-width: 140px;
+    max-width: 145px;
     font-size: 0.72rem;
   }
   .ms-piece-price {
     font-size: 0.72rem;
+    white-space: nowrap;
   }
 }
