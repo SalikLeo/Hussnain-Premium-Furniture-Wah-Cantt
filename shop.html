@@ -10,7 +10,7 @@
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="assets/css/main.css?v=5.8">
-  <link rel="stylesheet" href="assets/css/pages.css?v=4.9">
+  <link rel="stylesheet" href="assets/css/pages.css?v=5.6">
 </head>
 <body>
 
@@ -25,63 +25,72 @@
     </div>
   </section>
 
-  <!-- ═══ STICKY FILTER BAR ═════════════════════════════════════════ -->
-  <div class="shop-filter-bar">
-    <div class="site-container shop-filter-inner">
-      <div class="category-slider-wrapper">
-        <div class="category-pills-list" id="categoryPills">
-          <button class="cat-pill-btn active" data-category="all" onclick="filterCategory('all', this)">
-            <i class="fas fa-border-all"></i> All Pieces
-          </button>
-          <button class="cat-pill-btn" data-category="sofas" onclick="filterCategory('sofas', this)">
-            <i class="fas fa-couch"></i> Sofas
-          </button>
-          <button class="cat-pill-btn" data-category="dining" onclick="filterCategory('dining', this)">
-            <i class="fas fa-utensils"></i> Dining
-          </button>
-          <button class="cat-pill-btn" data-category="chairs" onclick="filterCategory('chairs', this)">
-            <i class="fas fa-chair"></i> Chairs &amp; Stools
-          </button>
-          <button class="cat-pill-btn" data-category="beds" onclick="filterCategory('beds', this)">
-            <i class="fas fa-bed"></i> Bedroom
-          </button>
-          <button class="cat-pill-btn" data-category="lighting" onclick="filterCategory('lighting', this)">
-            <i class="fas fa-lightbulb"></i> Lighting
-          </button>
-          <button class="cat-pill-btn" data-category="wishlist" onclick="filterCategory('wishlist', this)">
-            <i class="fas fa-heart text-cyan"></i> Saved Wishlist
-          </button>
-        </div>
-      </div>
-
-      <div class="shop-filter-sort-row">
-        <span style="font-size: 0.82rem; color: var(--text-muted); white-space: nowrap;" id="productCountLabel">
-          Showing 0 products
-        </span>
-        <select class="shop-sort-select" id="sortSelect" onchange="applySorting(this.value)">
-          <option value="featured">Sort: Featured</option>
-          <option value="price-low">Price: Low to High</option>
-          <option value="price-high">Price: High to Low</option>
-        </select>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══ CATALOG GRID ══════════════════════════════════════════════ -->
-  <section class="section">
+  <!-- ═══ SHOP SIDEBAR + CATALOG LAYOUT ════════════════════════════ -->
+  <section class="shop-catalog-section">
     <div class="site-container">
-      <div class="shop-grid" id="catalogGrid">
-        <!-- Rendered by JS -->
-      </div>
+      <div class="shop-layout-grid">
+        <!-- Left Categories Sidebar -->
+        <aside class="shop-sidebar" aria-label="Furniture Categories">
+          <div class="shop-sidebar-card">
+            <h2 class="shop-sidebar-heading">Categories</h2>
+            <div class="shop-sidebar-list" id="categoryPills">
+              <!-- Populated dynamically from getStoreCategories() -->
+            </div>
+          </div>
 
-      <!-- Empty State -->
-      <div id="shopEmptyState" style="display: none; text-align: center; padding: 80px 20px; background: var(--bg-surface); border: 1px solid var(--border-glass); border-radius: var(--radius-card); margin: 40px 0;">
-        <i class="fas fa-couch" style="font-size: 3.5rem; color: var(--text-muted); margin-bottom: 18px; display: block;"></i>
-        <h3 style="font-size: 1.5rem; margin-bottom: 8px;">No items found in this category</h3>
-        <p style="color: var(--text-secondary); max-width: 420px; margin: 0 auto 24px;">Try clearing your filter or browse our other solid wood furniture.</p>
-        <button class="btn btn-primary" onclick="filterCategory('all')">
-          Show All Furniture
-        </button>
+          <div class="shop-sidebar-help">
+            <h3>Need a Custom Size?</h3>
+            <p>We make solid sheesham &amp; walnut pieces to your exact room measurements in Chiniot.</p>
+            <a href="https://wa.me/923126641104?text=Hello%20Hussnain%20Premium%20Furniture!%20I%20would%20like%20to%20ask%20about%20a%20custom%20furniture%20size." target="_blank" rel="noopener noreferrer" class="shop-sidebar-wa">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i> Ask on WhatsApp
+            </a>
+          </div>
+        </aside>
+
+        <!-- Right Main Catalog Column -->
+        <div class="shop-main-col">
+          <!-- Top Search & Sort Toolbar -->
+          <div class="shop-toolbar">
+            <div class="shop-search-wrap">
+              <i class="fas fa-search shop-search-icon" aria-hidden="true"></i>
+              <input
+                type="search"
+                id="shopSearchInput"
+                class="shop-search-input"
+                placeholder="Search sofas, dining tables, chairs, lamps..."
+                aria-label="Search furniture"
+                oninput="handleShopSearch(this.value)"
+              >
+              <button type="button" id="shopSearchClear" class="shop-search-clear" onclick="clearShopSearch()" aria-label="Clear search" style="display: none;">
+                <i class="fas fa-times" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <div class="shop-toolbar-right">
+              <span class="shop-count-label" id="productCountLabel">Showing 0 pieces</span>
+              <select class="shop-sort-select" id="sortSelect" aria-label="Sort products" onchange="applySorting(this.value)">
+                <option value="featured">Sort: Featured</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Product Grid -->
+          <div class="shop-grid shop-grid-with-sidebar" id="catalogGrid">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Empty State -->
+          <div id="shopEmptyState" style="display: none; text-align: center; padding: 72px 20px; background: #ffffff; border: 1px solid var(--border-subtle); border-radius: 14px; margin: 16px 0;">
+            <i class="fas fa-couch" style="font-size: 3rem; color: var(--text-muted); margin-bottom: 16px; display: block;"></i>
+            <h3 style="font-size: 1.35rem; margin-bottom: 8px;">No matching furniture found</h3>
+            <p style="color: var(--text-secondary); max-width: 400px; margin: 0 auto 22px;">Try clearing your search or choosing another category.</p>
+            <button type="button" class="btn btn-primary" onclick="resetShopFilters()">
+              Show All Furniture
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -93,6 +102,7 @@
   <script>
     let activeCategory = 'all';
     let currentSort = 'featured';
+    let currentSearch = '';
 
     function renderShopCategoryPills() {
       const container = document.getElementById('categoryPills');
@@ -101,28 +111,82 @@
       const allProducts = getCatalogProducts();
       const wishlistIds = typeof getWishlist === 'function' ? getWishlist() : [];
 
-      const allBtn = `<button class="cat-pill-btn ${activeCategory === 'all' ? 'active' : ''}" data-category="all" onclick="filterCategory('all', this)"><i class="fas fa-border-all"></i> All Pieces (${allProducts.length})</button>`;
+      const allBtn = `
+        <button type="button" class="shop-sidebar-btn ${activeCategory === 'all' ? 'active' : ''}" data-category="all" onclick="filterCategory('all', this)">
+          <span class="shop-sidebar-btn-left"><i class="fas fa-border-all" aria-hidden="true"></i><span>All Pieces</span></span>
+          <span class="shop-sidebar-count">${allProducts.length}</span>
+        </button>`;
       const catBtns = cats.map(c => {
         const id = escapeHtml(c.id);
         const label = escapeHtml(c.label || c.shortLabel || c.id);
         const icon = escapeHtml(c.icon || 'fa-couch');
         const count = allProducts.filter(p => p.category === c.id).length;
         const active = activeCategory === c.id ? 'active' : '';
-        return `<button class="cat-pill-btn ${active}" data-category="${id}" onclick="filterCategory('${id}', this)"><i class="fas ${icon}"></i> ${label} (${count})</button>`;
+        return `
+          <button type="button" class="shop-sidebar-btn ${active}" data-category="${id}" onclick="filterCategory('${id}', this)">
+            <span class="shop-sidebar-btn-left"><i class="fas ${icon}" aria-hidden="true"></i><span>${label}</span></span>
+            <span class="shop-sidebar-count">${count}</span>
+          </button>`;
       }).join('');
-      const wishBtn = `<button class="cat-pill-btn ${activeCategory === 'wishlist' ? 'active' : ''}" data-category="wishlist" onclick="filterCategory('wishlist', this)"><i class="${activeCategory === 'wishlist' || wishlistIds.length > 0 ? 'fas' : 'far'} fa-heart"></i> Saved Wishlist (${wishlistIds.length})</button>`;
+      const wishBtn = `
+        <button type="button" class="shop-sidebar-btn shop-sidebar-wish ${activeCategory === 'wishlist' ? 'active' : ''}" data-category="wishlist" onclick="filterCategory('wishlist', this)">
+          <span class="shop-sidebar-btn-left"><i class="${activeCategory === 'wishlist' || wishlistIds.length > 0 ? 'fas' : 'far'} fa-heart" aria-hidden="true"></i><span>Saved Wishlist</span></span>
+          <span class="shop-sidebar-count">${wishlistIds.length}</span>
+        </button>`;
       container.innerHTML = allBtn + catBtns + wishBtn;
+    }
+
+    function handleShopSearch(val) {
+      currentSearch = String(val || '').trim().toLowerCase();
+      const clearBtn = document.getElementById('shopSearchClear');
+      if (clearBtn) clearBtn.style.display = currentSearch ? 'inline-flex' : 'none';
+      renderCatalog();
+    }
+
+    function clearShopSearch() {
+      const input = document.getElementById('shopSearchInput');
+      if (input) {
+        input.value = '';
+        input.focus();
+      }
+      handleShopSearch('');
+    }
+
+    function resetShopFilters() {
+      const input = document.getElementById('shopSearchInput');
+      if (input) input.value = '';
+      currentSearch = '';
+      const clearBtn = document.getElementById('shopSearchClear');
+      if (clearBtn) clearBtn.style.display = 'none';
+      activeCategory = 'all';
+      document.querySelectorAll('.shop-sidebar-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.category === 'all');
+      });
+      const url = new URL(window.location);
+      url.searchParams.delete('cat');
+      url.searchParams.delete('filter');
+      url.searchParams.delete('search');
+      window.history.replaceState({}, '', url);
+      renderCatalog();
     }
 
     function initCatalog() {
       const urlParams = new URLSearchParams(window.location.search);
       const catParam = urlParams.get('cat');
       const filterParam = urlParams.get('filter');
+      const searchParam = urlParams.get('search') || urlParams.get('q');
 
       if (filterParam === 'wishlist') {
         activeCategory = 'wishlist';
       } else if (catParam) {
         activeCategory = catParam;
+      }
+      if (searchParam) {
+        currentSearch = searchParam.trim().toLowerCase();
+        const input = document.getElementById('shopSearchInput');
+        if (input) input.value = searchParam.trim();
+        const clearBtn = document.getElementById('shopSearchClear');
+        if (clearBtn) clearBtn.style.display = 'inline-flex';
       }
       try {
         renderShopCategoryPills();
@@ -130,7 +194,7 @@
         console.warn('Category pills notice:', e);
       }
 
-      document.querySelectorAll('.cat-pill-btn').forEach(btn => {
+      document.querySelectorAll('.shop-sidebar-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.category === activeCategory);
       });
 
@@ -141,10 +205,10 @@
     function filterCategory(catId, btnElement) {
       if (activeCategory === catId) return;
       activeCategory = catId;
-      if (btnElement && btnElement.scrollIntoView) {
+      if (btnElement && btnElement.scrollIntoView && window.innerWidth <= 991) {
         btnElement.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
       }
-      document.querySelectorAll('.cat-pill-btn').forEach(btn => {
+      document.querySelectorAll('.shop-sidebar-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.category === catId);
       });
 
@@ -197,6 +261,13 @@
         list = list.filter(p => wishIds.has(String(p.id)));
       } else if (activeCategory !== 'all') {
         list = list.filter(p => p.subcategory === activeCategory || p.category === activeCategory);
+      }
+
+      if (currentSearch) {
+        list = list.filter(p => {
+          const hay = `${p.name || ''} ${p.categoryLabel || ''} ${p.category || ''} ${p.desc || ''} ${p.tagline || ''}`.toLowerCase();
+          return hay.includes(currentSearch);
+        });
       }
 
       if (currentSort === 'price-low') {
