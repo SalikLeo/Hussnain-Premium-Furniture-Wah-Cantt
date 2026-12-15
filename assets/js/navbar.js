@@ -105,6 +105,63 @@
       </div>
     </div>
 
+    <!-- MOBILE BOTTOM NAVIGATION BAR (Mobile Only) -->
+    <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile quick navigation">
+      <a href="index.html" class="mobile-bottom-item ${isActive('index.html')}" aria-label="Home">
+        <span class="mobile-bottom-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5"></path>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+            <path d="M9.5 21v-6h5v6"></path>
+          </svg>
+        </span>
+        <span class="mobile-bottom-label">Home</span>
+      </a>
+
+      <button type="button" class="mobile-bottom-item" onclick="handleMobileBottomSearch()" aria-label="Search">
+        <span class="mobile-bottom-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <path d="m20 20-3.8-3.8"></path>
+          </svg>
+        </span>
+        <span class="mobile-bottom-label">Search</span>
+      </button>
+
+      <a href="shop.html" class="mobile-bottom-item ${isActive('shop.html')}" aria-label="Shop">
+        <span class="mobile-bottom-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7.5" height="7.5" rx="1.2"></rect>
+            <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.2"></rect>
+            <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.2"></rect>
+            <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.2"></rect>
+          </svg>
+        </span>
+        <span class="mobile-bottom-label">Shop</span>
+      </a>
+
+      <button type="button" class="mobile-bottom-item" onclick="openUserProfileModal()" aria-label="Account">
+        <span class="mobile-bottom-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"></path>
+          </svg>
+        </span>
+        <span class="mobile-bottom-label">Account</span>
+      </button>
+
+      <button type="button" class="mobile-bottom-item" onclick="openCartDrawer()" aria-label="Cart">
+        <span class="mobile-bottom-icon mobile-bottom-cart-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8h12l1 12H5L6 8Z"></path>
+            <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+          </svg>
+          <span class="mobile-bottom-cart-badge cart-count-pill" id="mobileBottomCartBadge" style="display: none;">0</span>
+        </span>
+        <span class="mobile-bottom-label">Cart</span>
+      </button>
+    </nav>
+
     <!-- Mobile Drawer Overlay & Menu -->
     <div class="drawer-overlay" id="mobileDrawerOverlay" onclick="closeMobileDrawer()"></div>
     <div class="cart-drawer mobile-nav-drawer" id="mobileDrawer" style="left: 0; right: auto; transform: translateX(-100%); width: 280px;">
@@ -728,6 +785,18 @@
       });
     }
     if (added) closeQuickView();
+  };
+
+  window.handleMobileBottomSearch = function () {
+    const shopInput = document.getElementById('shopSearchInput');
+    if (shopInput) {
+      shopInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => shopInput.focus(), 260);
+    } else if (typeof openSearchModal === 'function') {
+      openSearchModal();
+    } else {
+      window.location.href = 'shop.html';
+    }
   };
 
   window.closeQuickView = function () {
