@@ -115,12 +115,12 @@
         </div>
         <button class="drawer-close-btn" onclick="closeMobileDrawer()" aria-label="Close Menu"><i class="fas fa-times"></i></button>
       </div>
-      <div class="cart-drawer-body">
+      <div class="cart-drawer-body" style="display: flex; flex-direction: column; padding: 14px 16px;">
         <!-- Customer Profile Quick Access inside Menu -->
-        <div style="margin-bottom: 8px; margin-top: 2px;">
-          <button class="pill-link" style="width: 100%; text-align: left; padding: 10px 14px; font-size: 0.88rem; background: rgba(17,17,17,0.04); border: 1px solid rgba(17,17,17,0.12); border-radius: 8px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;" onclick="closeMobileDrawer(); openUserProfileModal();">
+        <div style="margin-bottom: 12px;">
+          <button class="pill-link" style="width: 100%; text-align: left; padding: 10px 14px; font-size: 0.88rem; background: rgba(17,17,17,0.04); border: 1px solid rgba(17,17,17,0.12); border-radius: 10px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;" onclick="closeMobileDrawer(); openUserProfileModal();">
             <div style="display: flex; align-items: center; gap: 10px;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                 <circle cx="12" cy="7" r="4"></circle>
               </svg>
@@ -130,49 +130,26 @@
           </button>
         </div>
 
-        <!-- Quick Search Bar inside Menu -->
-        <div class="drawer-search-box" style="margin-bottom: 8px; margin-top: 2px;">
-          <button class="drawer-search-trigger" onclick="closeMobileDrawer(); openSearchModal();" aria-label="Search Catalog">
-            <i class="fas fa-search"></i>
-            <span>Search sofas, chairs, dining...</span>
-          </button>
-        </div>
-
-        <div class="mobile-menu-links" style="display: flex; flex-direction: column; gap: 5px;">
-          <a href="index.html" class="pill-link ${isActive('index.html')}" style="padding: 9px 12px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
+        <div class="mobile-menu-links" style="display: flex; flex-direction: column; gap: 4px;">
+          <a href="index.html" class="pill-link ${isActive('index.html')}" style="padding: 10px 12px; font-size: 0.9rem;" onclick="closeMobileDrawer()">
             <i class="fas fa-home" style="width: 20px;"></i> Home
           </a>
-          <a href="shop.html" class="pill-link ${isActive('shop.html')}" style="padding: 9px 12px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
-            <i class="fas fa-th-large" style="width: 20px;"></i> Shop All
+          <a href="shop.html" class="pill-link ${isActive('shop.html')}" style="padding: 10px 12px; font-size: 0.9rem;" onclick="closeMobileDrawer()">
+            <i class="fas fa-th-large" style="width: 20px;"></i> Shop
           </a>
-          <a href="shop.html?cat=sofas" class="pill-link" style="padding: 9px 12px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
-            <i class="fas fa-couch" style="width: 20px;"></i> Sofas &amp; Loungers
-          </a>
-          <a href="shop.html?cat=dining" class="pill-link" style="padding: 9px 12px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
-            <i class="fas fa-utensils" style="width: 20px;"></i> Dining &amp; Consoles
-          </a>
-          <a href="shop.html?cat=chairs" class="pill-link" style="padding: 9px 12px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
-            <i class="fas fa-chair" style="width: 20px;"></i> Chairs &amp; Stools
-          </a>
-          <a href="shop.html?cat=beds" class="pill-link" style="padding: 9px 12px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
-            <i class="fas fa-bed" style="width: 20px;"></i> Bedroom &amp; Storage
-          </a>
-          <a href="shop.html?cat=lighting" class="pill-link" style="padding: 9px 12px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
-            <i class="fas fa-lightbulb" style="width: 20px;"></i> Lighting &amp; Decor
-          </a>
-          <a href="about.html" class="pill-link ${isActive('about.html')}" style="padding: 9px 12px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
+          <a href="about.html" class="pill-link ${isActive('about.html')}" style="padding: 10px 12px; font-size: 0.9rem;" onclick="closeMobileDrawer()">
             <i class="fas fa-compass" style="width: 20px;"></i> About
           </a>
-          <a href="blog.html" class="pill-link ${isActive('blog.html')}" style="padding: 9px 12px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
+          <a href="blog.html" class="pill-link ${isActive('blog.html')}" style="padding: 10px 12px; font-size: 0.9rem;" onclick="closeMobileDrawer()">
             <i class="fas fa-book-open" style="width: 20px;"></i> Blog
           </a>
-          <a href="contact.html" class="pill-link ${isActive('contact.html')}" style="padding: 9px 12px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
+          <a href="contact.html" class="pill-link ${isActive('contact.html')}" style="padding: 10px 12px; font-size: 0.9rem;" onclick="closeMobileDrawer()">
             <i class="fas fa-headset" style="width: 20px;"></i> Contact
           </a>
         </div>
 
-        <div class="drawer-bottom-cta" style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-subtle);">
-          <a href="https://wa.me/${safeEsc(cfg.whatsapp.number)}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-full" style="height: 40px; font-size: 0.84rem;">
+        <div class="drawer-bottom-cta" style="margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border-subtle);">
+          <a href="https://wa.me/${safeEsc(cfg.whatsapp.number)}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-full" style="height: 42px; font-size: 0.84rem;">
             <i class="fab fa-whatsapp"></i> Chat On WhatsApp
           </a>
           <div class="drawer-bottom-info" style="font-size: 0.72rem; color: var(--text-muted); text-align: center; margin-top: 10px; line-height: 1.4;">
