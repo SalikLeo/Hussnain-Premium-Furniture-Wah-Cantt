@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Blog — HUSSNAIN. | Solid Wood Tips &amp; Home Guides</title>
+  <meta name="description" content="Simple guides on solid sheesham and walnut furniture, Chiniot woodworking, wood care, and decorating Pakistani homes — by Hussnain Premium Furniture, Wah Cantt.">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/main.css?v=5.8">
+  <link rel="stylesheet" href="assets/css/pages.css?v=5.2">
+</head>
+<body>
+
+  <!-- ═══ BLOG HERO ════════════════════════════════════════════════ -->
+  <section class="blog-page-hero">
+    <div class="site-container">
+      <div class="blog-page-hero-inner">
+        <span class="blog-hero-tag">HUSSNAIN. BLOG</span>
+        <h1 class="blog-page-title">Solid Wood Guides &amp; Home Ideas</h1>
+        <p class="blog-page-sub">
+          Simple, honest tips on Pakistani wood quality, room planning, and taking care of your furniture so it lasts for years.
+        </p>
+
+        <div class="blog-filter-bar" id="blogFilterBar" role="tablist" aria-label="Filter blog posts by topic">
+          <button type="button" class="cat-pill-btn active" data-topic="all" onclick="filterBlogPosts('all', this)">All Posts (9)</button>
+          <button type="button" class="cat-pill-btn" data-topic="Wood &amp; Craft" onclick="filterBlogPosts('Wood & Craft', this)">Wood &amp; Craft</button>
+          <button type="button" class="cat-pill-btn" data-topic="Home Tips" onclick="filterBlogPosts('Home Tips', this)">Home Tips</button>
+          <button type="button" class="cat-pill-btn" data-topic="Buying Guide" onclick="filterBlogPosts('Buying Guide', this)">Buying Guide</button>
+          <button type="button" class="cat-pill-btn" data-topic="Care Guide" onclick="filterBlogPosts('Care Guide', this)">Care Guide</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ BLOG POSTS GRID ══════════════════════════════════════════ -->
+  <section class="blog-page-section">
+    <div class="site-container">
+      <div class="blog-page-grid" id="blogPostsGrid">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ARTICLE READER MODAL ═════════════════════════════════════ -->
+  <div class="blog-modal-overlay" id="blogModalOverlay" onclick="if(event.target===this) closeBlogModal()" role="dialog" aria-modal="true" aria-labelledby="blogModalTitle">
+    <div class="blog-modal-card">
+      <button type="button" class="blog-modal-close" onclick="closeBlogModal()" aria-label="Close article">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+      <div class="blog-modal-hero">
+        <img id="blogModalImg" src="" alt="">
+      </div>
+      <div class="blog-modal-body">
+        <div class="blog-modal-meta" id="blogModalMeta"></div>
+        <h2 class="blog-modal-title" id="blogModalTitle"></h2>
+        <div class="blog-modal-content" id="blogModalContent"></div>
+        <div class="blog-modal-footer">
+          <a href="shop.html" class="auros-hero-btn auros-hero-btn-primary">
+            <span>Browse Furniture</span>
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <button type="button" class="auros-hero-btn auros-hero-btn-ghost" onclick="closeBlogModal()">
+            Back to All Posts
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/store.js?v=5.2"></script>
+  <script src="assets/js/smooth-scroll.js?v=4.7"></script>
+  <script src="assets/js/user-profile.js?v=1.6"></script>
+  <script src="assets/js/navbar.js?v=5.5"></script>
+  <script>
+    const BLOG_POSTS = [
+      {
+        slug: 'seasoned-sheesham-wood',
+        title: 'Seasoned Sheesham Wood: Why Drying Matters',
+        topic: 'Wood & Craft',
+        date: 'March 2026',
+        readTime: '3 min read',
+        img: 'assets/images/prod-dining-sheesham.png',
+        excerpt: 'Why properly dried Pakistani rosewood stays strong, resists bending, and makes great family dining tables.',
+        paragraphs: [
+          'Sheesham (Pakistani rosewood) is one of the strongest furniture woods in South Asia, but raw wood straight from the sawmill still holds moisture. If a workshop builds a dining table before drying the planks, the wood can shrink or crack during Islamabad and Rawalpindi summers.',
+          'At our Chiniot workshop, every batch of sheesham is air-dried and kiln-seasoned until its moisture drops to a safe level. Once seasoned, the grain settles tightly and holds its shape through both dry winters and humid monsoon months.',
+          'When buying solid wood furniture, always ask whether the timber was seasoned and check the underside of the table. Real solid sheesham feels noticeably heavy, shows continuous natural grain lines, and gets a richer warm tone over the years.'
+        ]
+      },
+      {
+        slug: 'minimalist-pakistani-living',
+        title: 'Clean & Modern Pakistani Living Rooms',
+        topic: 'Home Tips',
+        date: 'March 2026',
+        readTime: '4 min read',
+        img: 'assets/images/prod-sofa-walnut.png',
+        excerpt: 'How to pair soft bouclé fabric, warm walnut wood, and open space in modern Wah Cantt and Islamabad homes.',
+        paragraphs: [
+          'Many Pakistani drawing rooms feel crowded because bulky, heavily carved sofa sets take up almost every inch of floor space. A clean modern layout starts by leaving breathing room around your main 3-seater sofa.',
+          'Pairing warm walnut wood legs with light ivory, oat, or deep emerald fabric immediately makes a room feel brighter and bigger. Add one accent lounge chair at an angle instead of forcing a full 7-seater into a medium lounge.',
+          'Keep your coffee table low and simple, and use warm floor lamps in the corners. Good lighting brings out the natural texture of solid wood far better than harsh white tube lights.'
+        ]
+      },
+      {
+        slug: 'caring-for-solid-walnut',
+        title: 'Easy Care Guide for Solid Walnut Furniture',
+        topic: 'Care Guide',
+        date: 'February 2026',
+        readTime: '3 min read',
+        img: 'assets/images/prod-sideboard-oak.png',
+        excerpt: 'Simple weekly habits — gentle dusting, coasters, and natural beeswax — that keep matte-oiled walnut looking fresh.',
+        paragraphs: [
+          'Solid walnut and sheesham do not need expensive chemical sprays. In fact, silicone-heavy polishes from the market can leave a sticky film that traps dust.',
+          'For weekly cleaning, wipe surfaces along the wood grain with a soft, slightly damp microfiber cloth and dry immediately with a clean cotton cloth. Always use coasters under hot chai cups and cold water glasses to prevent white heat rings.',
+          'Once every six to nine months, rub a very thin coat of natural beeswax or wood oil into the surface and buff it gently. This feeds the timber and keeps the soft matte finish looking brand new.'
+        ]
+      },
+      {
+        slug: 'choosing-right-dining-table-size',
+        title: 'How to Pick the Right Dining Table Size',
+        topic: 'Buying Guide',
+        date: 'February 2026',
+        readTime: '4 min read',
+        img: 'assets/images/prod-table-marble.png',
+        excerpt: 'A quick room-measurement guide to decide between a 4-seater, 6-seater, or 8-seater dining set without crowding.',
+        paragraphs: [
+          'Before ordering a dining table, measure your dining room and subtract at least 3 feet (90 cm) from each side. That gives everyone enough space to pull out their chair comfortably and walk behind seated guests.',
+          'A standard 6-seater dining table (around 6 feet by 3.5 feet) fits nicely in most 10×12 ft dining areas. If you frequently host extended family dinners in Wah Cantt or Islamabad and have a 12×15 ft room, an 8-seater gives everyone generous elbow room.',
+          'For smaller apartments or open-plan lounges, a compact 4-seater or a round solid-wood table keeps walkways clear while still looking inviting.'
+        ]
+      },
+      {
+        slug: 'chiniot-woodwork-what-to-check',
+        title: 'What Makes Real Chiniot Woodwork Last Decades',
+        topic: 'Wood & Craft',
+        date: 'January 2026',
+        readTime: '4 min read',
+        img: 'assets/images/banner-craft.png',
+        excerpt: 'Inside traditional mortise-and-tenon wood joints and why nails and staples can never match hand-fitted timber.',
+        paragraphs: [
+          'Chiniot has been famous across Pakistan for generations of skilled carpenters. What separates true Chiniot craft from cheap factory furniture is hidden inside the frame: solid interlocking wood joints instead of weak staples or particle board.',
+          'When chair legs and bed frames are joined with traditional mortise-and-tenon joints and glued under clamps, the piece stays rock-solid even after years of daily family use and house moves.',
+          'Today we combine that exact time-tested Chiniot strength with clean, simple modern shapes — so you get heirloom durability without heavy, old-fashioned bulk.'
+        ]
+      },
+      {
+        slug: 'picking-sofa-fabric-pakistan-weather',
+        title: 'Best Sofa Fabrics for Pakistani Weather',
+        topic: 'Buying Guide',
+        date: 'January 2026',
+        readTime: '3 min read',
+        img: 'assets/images/hero-chair.png',
+        excerpt: 'Comparing breathable linen, textured bouclé, and soft velvet so your sofa stays comfortable in summer and winter.',
+        paragraphs: [
+          'In Pakistan’s warm summers, synthetic rexine and heavy plastic-backed fabrics quickly feel hot and sticky. Breathable woven fabrics make a huge difference in everyday comfort.',
+          'Natural-blend linen and textured bouclé stay cool in June while still looking rich and cozy in December. If you have young kids at home, a tight-weave performance fabric or medium-tone velvet hides everyday marks well and cleans easily with a mild foam wipe.',
+          'Always ask for high-density foam (Master Molty or equivalent) inside your seat cushions so the sofa keeps its shape instead of sagging after a few months.'
+        ]
+      },
+      {
+        slug: 'designing-calm-master-bedroom',
+        title: '5 Easy Tips for a Calm, Clutter-Free Bedroom',
+        topic: 'Home Tips',
+        date: 'January 2026',
+        readTime: '3 min read',
+        img: 'assets/images/prod-bed-chiniot.png',
+        excerpt: 'How a solid wood king bed, warm bedside lamps, and smart storage turn your bedroom into a restful space.',
+        paragraphs: [
+          'Your bed is the centerpiece of the bedroom, so start with a sturdy king or queen solid-wood frame that doesn’t creak or wobble. Warm natural wood tones immediately soften white or cream walls.',
+          'Keep bedside tables minimal — just enough room for a warm lamp, your phone, and a glass of water. Use a clean sideboard or chest of drawers to hide daily clutter like chargers, extra linens, and accessories.',
+          'Finish with breathable cotton bedding in calm neutral shades like ivory, sage, or warm sand, and let natural sunlight in during the day.'
+        ]
+      },
+      {
+        slug: 'woven-cane-and-teak-comeback',
+        title: 'Why Hand-Woven Cane & Teak Chairs Are Back',
+        topic: 'Wood & Craft',
+        date: 'December 2025',
+        readTime: '3 min read',
+        img: 'assets/images/prod-chair-cane.png',
+        excerpt: 'Light, airy, and comfortable in warm climates — why woven cane armchairs fit both modern and traditional homes.',
+        paragraphs: [
+          'Hand-woven cane paired with solid sheesham or teak has been a favorite in South Asian homes for over a century — and for good reason. The open weave lets air pass through, keeping you cool even on warm afternoons.',
+          'Visually, cane adds warmth and light texture without making a room feel heavy. A single cane lounge chair in a bedroom corner or next to a bookshelf instantly creates a cozy reading spot.',
+          'To keep cane tight and fresh, simply dust it with a soft brush and avoid placing heavy sharp objects directly on the weave.'
+        ]
+      },
+      {
+        slug: 'warm-lighting-transforms-wood',
+        title: 'How Warm Lighting Brings Solid Wood to Life',
+        topic: 'Home Tips',
+        date: 'December 2025',
+        readTime: '3 min read',
+        img: 'assets/images/prod-lamp-brass.png',
+        excerpt: 'Why switching from cool white ceiling lights to warm 2700K brass lamps makes your furniture look twice as rich.',
+        paragraphs: [
+          'You can own the finest walnut sofa and sheesham dining table, yet harsh 6500K cool-white LED bulbs will wash out the natural grain and make the room feel like an office.',
+          'Adding a brushed-brass floor lamp or warm bedside table lamp with a 2700K–3000K warm LED bulb brings out the golden-brown depth in solid wood and makes fabrics look soft and inviting in the evening.',
+          'Try layering two or three smaller warm light sources around your lounge instead of relying on a single bright overhead light.'
+        ]
+      }
+    ];
+
+    let activeBlogTopic = 'all';
+
+    function renderBlogGrid(topic = activeBlogTopic) {
+      const grid = document.getElementById('blogPostsGrid');
+      if (!grid) return;
+      const esc = (v) => (typeof escapeHtml === 'function' ? escapeHtml(v) : String(v || ''));
+      const list = topic === 'all' ? BLOG_POSTS : BLOG_POSTS.filter(p => p.topic === topic);
+
+      grid.innerHTML = list.map(post => `
+        <article class="auros-blog-card blog-page-card" onclick="openBlogModal('${esc(post.slug)}')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBlogModal('${esc(post.slug)}');}">
+          <div class="auros-blog-media">
+            <img src="${esc(post.img)}" alt="${esc(post.title)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/prod-sofa-walnut.png'">
+            <span class="blog-topic-badge">${esc(post.topic)}</span>
+          </div>
+          <div class="blog-card-body">
+            <div class="auros-blog-meta">${esc(post.date)} &bull; ${esc(post.readTime)}</div>
+            <h2 class="auros-blog-title">${esc(post.title)}</h2>
+            <p class="auros-blog-excerpt">${esc(post.excerpt)}</p>
+            <span class="auros-read-more">+ READ ARTICLE</span>
+          </div>
+        </article>
+      `).join('');
+
+      if (typeof initAppAnimations === 'function') {
+        setTimeout(initAppAnimations, 60);
+      }
+    }
+
+    function filterBlogPosts(topic, btnEl) {
+      activeBlogTopic = topic;
+      document.querySelectorAll('#blogFilterBar .cat-pill-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderBlogGrid(topic);
+    }
+
+    function openBlogModal(slug) {
+      const post = BLOG_POSTS.find(p => p.slug === slug);
+      if (!post) return;
+      const overlay = document.getElementById('blogModalOverlay');
+      const img = document.getElementById('blogModalImg');
+      const meta = document.getElementById('blogModalMeta');
+      const title = document.getElementById('blogModalTitle');
+      const content = document.getElementById('blogModalContent');
+      if (!overlay) return;
+
+      const esc = (v) => (typeof escapeHtml === 'function' ? escapeHtml(v) : String(v || ''));
+      if (img) { img.src = post.img; img.alt = post.title; }
+      if (meta) meta.textContent = `${post.topic.toUpperCase()} • ${post.date} • ${post.readTime}`;
+      if (title) title.textContent = post.title;
+      if (content) content.innerHTML = post.paragraphs.map(p => `<p>${esc(p)}</p>`).join('');
+
+      overlay.classList.add('open');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeBlogModal() {
+      const overlay = document.getElementById('blogModalOverlay');
+      if (overlay) overlay.classList.remove('open');
+      document.body.classList.remove('modal-open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeBlogModal();
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderBlogGrid('all');
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get('post');
+      if (slug && BLOG_POSTS.some(p => p.slug === slug)) {
+        openBlogModal(slug);
+      }
+    });
+  </script>
+</body>
+</html>

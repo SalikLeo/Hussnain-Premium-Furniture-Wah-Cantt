@@ -57,6 +57,7 @@
           <a href="index.html" class="pill-link ${isActive('index.html')}">Home</a>
           <a href="shop.html" class="pill-link ${isActive('shop.html')}">Shop</a>
           <a href="about.html" class="pill-link ${isActive('about.html')}">About</a>
+          <a href="blog.html" class="pill-link ${isActive('blog.html')}">Blog</a>
           <a href="contact.html" class="pill-link ${isActive('contact.html')}">Contact</a>
         </div>
 
@@ -168,6 +169,9 @@
           </a>
           <a href="about.html" class="pill-link ${isActive('about.html')}" style="padding: 9px 12px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
             <i class="fas fa-compass" style="width: 20px;"></i> About
+          </a>
+          <a href="blog.html" class="pill-link ${isActive('blog.html')}" style="padding: 9px 12px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
+            <i class="fas fa-book-open" style="width: 20px;"></i> Blog
           </a>
           <a href="contact.html" class="pill-link ${isActive('contact.html')}" style="padding: 9px 12px; font-size: 0.85rem;" onclick="closeMobileDrawer()">
             <i class="fas fa-headset" style="width: 20px;"></i> Contact
@@ -303,6 +307,7 @@
             <h4 class="footer-heading">Useful Links</h4>
             <ul class="footer-nav-list">
               <li><a href="about.html">About Us</a></li>
+              <li><a href="blog.html">Our Blog</a></li>
               <li><a href="contact.html">Contact &amp; Custom Orders</a></li>
               <li><a href="terms.html">Delivery &amp; Terms</a></li>
               <li><a href="privacy.html">Privacy Policy</a></li>
