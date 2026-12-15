@@ -1,6 +1,6 @@
 # HUSSNAIN. — Hussnain Premium Furniture
 
-A minimal, editorial e-commerce storefront for **Hussnain Premium Furniture** (Wah Cantt, Pakistan), showcasing handcrafted solid wood sofas, dining sets, lounge chairs, Chiniot beds, and architectural brass lighting.
+A minimal, editorial e-commerce storefront for **Hussnain Premium Furniture** (Wah Cantt, Pakistan), showcasing handcrafted solid wood sofas, dining sets, lounge chairs, solid wood beds, and brass lamps.
 
 ## ✨ Key Features
 
@@ -15,12 +15,12 @@ A minimal, editorial e-commerce storefront for **Hussnain Premium Furniture** (W
 
 ## 🚀 Pages Included
 
-- `index.html` — Editorial homepage with sage-mint hero, 2-column category showcase, Trending This Week grid, New Design bento filter grid, Chiniot Crafted banner, Journal, and customer testimonial.
+- `index.html` — Editorial homepage with sage-mint hero, 2-column category showcase, Trending This Week grid, New Design bento filter grid, Solid Wood Quality banner, Blog, and customer reviews carousel.
 - `shop.html` — Full furniture catalog with category filters, wishlist view, and sorting.
 - `product.html` — Single product page with image gallery, finish/size selector, dimensions guide, and care instructions.
 - `cart.html` — Shopping bag page with order overview and promo codes.
 - `checkout.html` — Checkout with contact, delivery address, and COD order confirmation.
-- `about.html` — Chiniot & Wah Cantt craftsmanship story and 4 core standards.
+- `about.html` — Wah Cantt workshop story and 4 core standards.
 - `contact.html` — Wah Cantt showroom details (`0312-6641104`, `info@hussnainpremiumfurniture.store`) and inquiry form.
 - `privacy.html` — Privacy policy.
 - `terms.html` — Terms of service.

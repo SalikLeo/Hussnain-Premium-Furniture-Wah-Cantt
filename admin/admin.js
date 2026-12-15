@@ -136,7 +136,7 @@ const REAL_BASELINE_ORDERS = [
     delivery_label: 'Standard Home Delivery (5–7 Days)',
     delivery_cost: 2500,
     items: [
-      { name: 'Chiniot Sheesham Dining Set', size: '6-Seater', qty: 1, price: 185000 }
+      { name: 'Solid Sheesham Dining Set', size: '6-Seater', qty: 1, price: 185000 }
     ],
     total_amount: 187500,
     status: 'pending',
@@ -3025,7 +3025,7 @@ function getAdminReviews() {
       orderId: 'INV-20',
       customerName: 'Ayesha Siddiqui',
       rating: 5,
-      comment: 'Chiniot Sheesham Dining Set craftsmanship is unmatched. Smooth white-glove delivery to Lahore.',
+      comment: 'Solid Sheesham Dining Set build quality is great. Smooth delivery to Islamabad.',
       date: 'Nov 4, 2026, 1:15 PM'
     },
     {
@@ -4002,7 +4002,7 @@ const DEFAULT_CATALOG_PRODUCTS = [
   },
   {
     id: 'hpf-chiniot-dining-01',
-    name: 'Chiniot Sheesham Dining Set',
+    name: 'Solid Sheesham Dining Set',
     category: 'dining',
     categoryLabel: 'Dining Sets',
     price: 185000,
@@ -4018,7 +4018,7 @@ const DEFAULT_CATALOG_PRODUCTS = [
       { size: '8-Seater', price: 235000, oldPrice: 270000 }
     ],
     img: 'assets/images/logo.png',
-    tagline: 'Seasoned Chiniot Sheesham · Brass Inlay · Velvet Dining Chairs',
+    tagline: 'Seasoned Solid Sheesham · Brass Inlay · Velvet Dining Chairs',
     desc: 'Heirloom-grade solid Sheesham wood dining table paired with ergonomic upholstered chairs finished in matte natural lacquer.'
   },
   {

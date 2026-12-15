@@ -273,7 +273,7 @@
               <span class="brand-logotype">HUSSNAIN<span>.</span></span>
             </a>
             <p class="footer-brand-desc">
-              Strong solid-wood furniture made by hand in Chiniot and delivered all over Pakistan.
+              Strong solid-wood furniture handmade in Wah Cantt and delivered all over Pakistan.
             </p>
             <div class="footer-info-item">
               <div class="footer-info-icon"><i class="fas fa-location-dot"></i></div>

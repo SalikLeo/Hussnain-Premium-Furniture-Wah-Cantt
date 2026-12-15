@@ -25,9 +25,9 @@ window.HPF_BLOG_POSTS = [
         ]
       },
       {
-        heading: 'How We Season Timber in Chiniot',
+        heading: 'How We Season Timber at Our Workshop',
         paragraphs: [
-          'At our Chiniot workshop, every batch of sheesham planks is stacked with air spacers and air-dried in the shade before moving into controlled kiln seasoning. We bring moisture down to roughly 8%–10%, which matches indoor humidity across Wah Cantt, Rawalpindi, Islamabad, and northern Punjab.',
+          'At our Wah Cantt workshop, every batch of sheesham planks is stacked with air spacers and air-dried in the shade before moving into controlled kiln seasoning. We bring moisture down to roughly 8%–10%, which matches indoor humidity across Wah Cantt, Rawalpindi, Islamabad, and northern Punjab.',
           'Once seasoned, the timber settles permanently. The wood feels denser, cuts cleaner on the lathe, and accepts natural matte oils deeply into the grain instead of sitting on top like plastic.'
         ]
       },
@@ -153,7 +153,7 @@ window.HPF_BLOG_POSTS = [
         heading: 'Choosing Between Rectangular & Round Tables',
         paragraphs: [
           'Rectangular sheesham tables fit long dining rooms best and line up neatly beside a wall sideboard or crockery unit. Round tables shine in square rooms or open-plan lounges — with no sharp corners, they feel safer around young children and make conversation easy because everyone faces the center.',
-          'Need a custom length like 6.5 ft or an extra-wide 42-inch tabletop? Because we build directly in our Chiniot workshop, we can tailor the exact dimensions to your room.'
+          'Need a custom length like 6.5 ft or an extra-wide 42-inch tabletop? Because we build directly in our own workshop, we can tailor the exact dimensions to your room.'
         ]
       }
     ],
@@ -161,28 +161,28 @@ window.HPF_BLOG_POSTS = [
   },
   {
     slug: 'chiniot-woodwork-what-to-check',
-    title: 'What Makes Real Chiniot Woodwork Last Generations',
+    title: 'What Makes Real Solid Woodwork Last Generations',
     topic: 'Wood & Craft',
     date: 'January 2026',
     readTime: '6 min read',
-    author: 'Master Ustad Workshop Notes · Chiniot',
+    author: 'Hussnain Workshop Notes · Wah Cantt',
     img: 'assets/images/banner-craft.png',
     relatedCat: 'chairs',
     relatedLabel: 'See Handcrafted Chairs',
     excerpt: 'Inside traditional mortise-and-tenon wood joints and why nails and staples can never match hand-fitted timber.',
-    intro: 'Chiniot has been the heart of Pakistani woodworking for generations. Walk into any older home in Punjab or Islamabad and you will often find a 35-year-old Chiniot dining table or bed still standing rock solid. The secret is not magic — it is patient joinery hidden inside the frame where most buyers never look.',
+    intro: 'Pakistani woodworking has been respected for generations. Walk into any older home in Punjab or Islamabad and you will often find a 35-year-old solid wood dining table or bed still standing rock solid. The secret is not magic — it is patient joinery hidden inside the frame where most buyers never look.',
     sections: [
       {
         heading: 'Solid Wood Joints vs. Nails and Staples',
         paragraphs: [
           'Fast, mass-produced furniture relies on thin metal L-brackets, staple guns, and soft engineered boards. Those pieces look fine on delivery day, but every time someone leans back in a chair or shifts a bed while cleaning, metal fasteners slowly wiggle loose inside the soft board.',
-          'Traditional Chiniot craftsmanship uses mortise-and-tenon joints: one solid timber piece is shaped into a precise tongue (tenon) that locks tightly into a matching slot (mortise) carved into the leg or rail. Glued and clamped under pressure, the joint becomes stronger than the surrounding wood.'
+          'Traditional solid woodworking uses mortise-and-tenon joints: one solid timber piece is shaped into a precise tongue (tenon) that locks tightly into a matching slot (mortise) carved into the leg or rail. Glued and clamped under pressure, the joint becomes stronger than the surrounding wood.'
         ]
       },
       {
         heading: 'Modern Shapes With Old-School Strength',
         paragraphs: [
-          'Many younger homeowners love the strength of Chiniot furniture but want cleaner, lighter lines instead of heavy traditional carvings. That is exactly why we started Hussnain Premium Furniture: combining Chiniot’s solid sheesham and walnut joinery with calm, minimalist modern proportions.',
+          'Many younger homeowners love the strength of solid wood furniture but want cleaner, lighter lines instead of heavy traditional carvings. That is exactly why we started Hussnain Premium Furniture: combining strong sheesham and walnut joinery with calm, minimalist modern proportions.',
           'Every curve on our lounge chair armrests is hand-shaped and sanded through multiple grits so the wood feels silky smooth to the touch without heavy synthetic coatings.'
         ]
       },

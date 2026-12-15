@@ -51,7 +51,7 @@ const DEFAULT_REVIEWS = [
     orderId: 'INV-12',
     customerName: 'Bilal Mahmood',
     rating: 5,
-    comment: 'Chiniot Sheesham Dining Set has gorgeous natural grain and clean matte finish. Delivery to Lahore took 6 days as promised.',
+    comment: 'Solid Sheesham Dining Set has gorgeous natural grain and clean matte finish. Delivery to Rawalpindi took 5 days as promised.',
     date: 'Nov 4, 2026, 11:40 AM',
     createdAt: new Date(Date.now() - 7200000).toISOString()
   },
