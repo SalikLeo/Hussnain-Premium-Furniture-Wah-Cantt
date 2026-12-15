@@ -616,47 +616,46 @@
   margin: 0;
 }
 
-/* Inline Filter Tabs */
+/* Inline Filter Tabs (Modern Pill Style) */
 .auros-filter-tabs {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
 .auros-filter-tab {
-  background: transparent;
-  border: none;
-  min-height: 44px;
-  padding: 6px 2px;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  min-height: 40px;
+  padding: 7px 16px;
   display: inline-flex;
   align-items: center;
   font-family: var(--font-display);
-  font-size: 0.88rem;
-  font-weight: 400;
-  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
   cursor: pointer;
   position: relative;
-  transition: color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
 }
 
-.auros-filter-tab:hover,
-.auros-filter-tab.active {
+.auros-filter-tab:hover {
+  border-color: var(--text-pure);
   color: var(--text-pure);
+  transform: translateY(-1px);
 }
 
 .auros-filter-tab.active {
-  font-weight: 500;
+  background: var(--text-pure);
+  border-color: var(--text-pure);
+  color: #ffffff;
+  font-weight: 600;
 }
 
 .auros-filter-tab.active::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1.5px;
-  background: var(--text-pure);
+  display: none;
 }
 
 /* ── Minimal 4-Column Product Grid & Cards (.auros-product-grid) ── */
@@ -809,64 +808,99 @@
 }
 
 .auros-bento-featured {
-  background: var(--bg-card);
+  background: #eaeaea;
+  border-radius: 16px;
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  padding: 40px 28px 36px;
+  justify-content: flex-end;
+  padding: 28px 30px;
   min-height: 520px;
   text-decoration: none;
   overflow: hidden;
-  transition: background-color 0.25s ease;
+  box-shadow: 0 14px 36px rgba(17, 17, 17, 0.08);
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s ease;
+}
+
+.auros-bento-featured::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(17, 17, 17, 0) 45%, rgba(17, 17, 17, 0.72) 100%);
+  z-index: 1;
+  pointer-events: none;
 }
 
 .auros-bento-featured:hover {
-  background: #efefef;
+  transform: translateY(-4px);
+  box-shadow: 0 22px 46px rgba(17, 17, 17, 0.14);
 }
 
 .auros-bento-featured-media {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  padding: 16px 0;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 
 .auros-bento-featured-media img {
-  max-height: 360px;
-  max-width: 100%;
-  width: auto;
-  object-fit: contain;
-  transition: transform 0.55s var(--ease-out-expo);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.65s var(--ease-out-expo);
 }
 
 .auros-bento-featured:hover .auros-bento-featured-media img {
-  transform: scale(1.04);
+  transform: scale(1.06);
 }
 
 .auros-bento-featured-label {
-  text-align: center;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
 }
 
 .auros-bento-featured-title {
   font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 500;
-  color: var(--text-pure);
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 6px;
 }
 
 .auros-bento-featured-count {
-  font-size: 0.8rem;
-  color: var(--text-muted);
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.auros-bento-featured:hover .auros-cat-arrow {
+  background: #1f4d46;
+  color: #ffffff;
+  transform: translateX(4px);
 }
 
 .auros-bento-subgrid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 24px;
+}
+
+.auros-bento-subgrid .auros-product-media,
+.auros-product-grid .auros-product-media {
+  border-radius: 12px;
 }
 
 /* ── Warm Blush Editorial Craft Banner (.auros-promo-banner) ── */
