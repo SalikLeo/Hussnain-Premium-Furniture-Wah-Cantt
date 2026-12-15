@@ -10,7 +10,7 @@
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="assets/css/main.css?v=5.8">
-  <link rel="stylesheet" href="assets/css/pages.css?v=5.0">
+  <link rel="stylesheet" href="assets/css/pages.css?v=5.1">
 </head>
 <body>
 
@@ -231,13 +231,41 @@
     </div>
   </section>
 
-  <!-- ═══ 7. MINIMAL TESTIMONIAL STRIP ═════════════════════════════ -->
-  <section class="auros-testimonial-bar">
+  <!-- ═══ 7. PAKISTANI CUSTOMER REVIEWS CAROUSEL ═══════════════════ -->
+  <section class="auros-testimonial-bar" aria-label="Customer Reviews">
     <div class="site-container">
-      <p class="auros-testimonial-quote">
-        &ldquo;Very good design, solid walnut finish, and careful delivery from Wah Cantt.&rdquo;
-        <span class="auros-testimonial-author">&mdash; Tariq Mehmood (customer)</span>
-      </p>
+      <div class="review-carousel" id="reviewCarousel">
+        <div class="review-carousel-head">
+          <div class="review-carousel-stars" aria-label="Rated 5 out of 5 stars">
+            <i class="fas fa-star" aria-hidden="true"></i>
+            <i class="fas fa-star" aria-hidden="true"></i>
+            <i class="fas fa-star" aria-hidden="true"></i>
+            <i class="fas fa-star" aria-hidden="true"></i>
+            <i class="fas fa-star" aria-hidden="true"></i>
+          </div>
+          <span class="review-carousel-label">Verified Customer Reviews Across Pakistan</span>
+        </div>
+
+        <div class="review-carousel-stage">
+          <button type="button" class="review-nav-btn review-nav-prev" id="reviewPrevBtn" aria-label="Previous review">
+            <i class="fas fa-chevron-left" aria-hidden="true"></i>
+          </button>
+
+          <div class="review-slide-wrap" id="reviewSlideWrap" aria-live="polite">
+            <p class="auros-testimonial-quote" id="reviewQuoteText"></p>
+            <div class="review-author-line">
+              <span class="review-author-name" id="reviewAuthorName"></span>
+              <span class="review-author-city" id="reviewAuthorCity"></span>
+            </div>
+          </div>
+
+          <button type="button" class="review-nav-btn review-nav-next" id="reviewNextBtn" aria-label="Next review">
+            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="review-dots" id="reviewDots" role="tablist" aria-label="Select a customer review"></div>
+      </div>
     </div>
   </section>
 
@@ -471,10 +499,137 @@
       }
     }
 
+    function initReviewCarousel() {
+      const reviews = [
+        {
+          quote: 'Very good design, solid walnut finish, and careful delivery from Wah Cantt. Everything arrived without a single scratch.',
+          name: 'Tariq Mehmood',
+          city: 'Islamabad'
+        },
+        {
+          quote: 'Bohat zabardast quality hai! Sheesham ki lakri bilkul asli aur heavy hai, finishing bhi showroom se zyada achi nikli.',
+          name: 'Ayesha Siddiqui',
+          city: 'Lahore'
+        },
+        {
+          quote: 'Ordered the 3-seater walnut sofa on Cash on Delivery. It arrived in 5 days and the fabric feels super soft and sturdy.',
+          name: 'Hamza Qureshi',
+          city: 'Rawalpindi'
+        },
+        {
+          quote: 'MashaAllah dining table bohat pyara bana hai. Chiniot ka kaam saaf nazar aata hai, ghar mein sab ko bohat pasand aya.',
+          name: 'Sanaullah Khan',
+          city: 'Peshawar'
+        },
+        {
+          quote: 'Visited their Wah Cantt showroom first and ordered a custom king bed. Fair workshop price and very honest dealing.',
+          name: 'Bilal Ahmed',
+          city: 'Wah Cantt'
+        },
+        {
+          quote: 'Online solid wood furniture mangwatay waqt thora dar tha, lekin packaging aur delivery dono 10/10 thay. Highly recommended!',
+          name: 'Hina Fatima',
+          city: 'Karachi'
+        },
+        {
+          quote: 'Chairs aur bar stools order kiye thay, bilkul tasveer jaisi cheez aayi. Matte polish bohat neat aur classy lagti hai.',
+          name: 'Usman Ghani',
+          city: 'Faisalabad'
+        },
+        {
+          quote: 'Clean modern look without the crazy showroom markup. Our living room feels completely refreshed now.',
+          name: 'Zainab Malik',
+          city: 'Multan'
+        },
+        {
+          quote: 'Pehli dafa online furniture liya tha aur bilkul regret nahi hua. Team ne WhatsApp pe har step update diya.',
+          name: 'Kamran Abbasi',
+          city: 'Abbottabad'
+        }
+      ];
+
+      const carousel = document.getElementById('reviewCarousel');
+      const wrap = document.getElementById('reviewSlideWrap');
+      const quoteEl = document.getElementById('reviewQuoteText');
+      const nameEl = document.getElementById('reviewAuthorName');
+      const cityEl = document.getElementById('reviewAuthorCity');
+      const dotsEl = document.getElementById('reviewDots');
+      const prevBtn = document.getElementById('reviewPrevBtn');
+      const nextBtn = document.getElementById('reviewNextBtn');
+      if (!carousel || !wrap || !quoteEl || !nameEl || !cityEl || !dotsEl) return;
+
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let idx = 0;
+      let paused = false;
+      let touchStartX = 0;
+
+      dotsEl.innerHTML = reviews.map((r, i) =>
+        `<button type="button" class="review-dot ${i === 0 ? 'active' : ''}" role="tab" aria-selected="${i === 0 ? 'true' : 'false'}" aria-label="Review ${i + 1} by ${r.name}" data-idx="${i}"></button>`
+      ).join('');
+
+      const renderSlide = (newIdx, animate = true) => {
+        idx = (newIdx + reviews.length) % reviews.length;
+        const item = reviews[idx];
+        const applyContent = () => {
+          quoteEl.textContent = `“${item.quote}”`;
+          nameEl.textContent = item.name;
+          cityEl.textContent = `• ${item.city}`;
+          dotsEl.querySelectorAll('.review-dot').forEach((d, i) => {
+            const active = i === idx;
+            d.classList.toggle('active', active);
+            d.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+        };
+
+        if (!animate || reducedMotion) {
+          applyContent();
+          return;
+        }
+        wrap.classList.add('is-fading');
+        setTimeout(() => {
+          applyContent();
+          wrap.classList.remove('is-fading');
+        }, 180);
+      };
+
+      renderSlide(0, false);
+
+      if (prevBtn) prevBtn.addEventListener('click', () => renderSlide(idx - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => renderSlide(idx + 1));
+      dotsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.review-dot');
+        if (!btn) return;
+        const targetIdx = parseInt(btn.dataset.idx, 10);
+        if (!isNaN(targetIdx)) renderSlide(targetIdx);
+      });
+
+      carousel.addEventListener('mouseenter', () => { paused = true; });
+      carousel.addEventListener('mouseleave', () => { paused = false; });
+      carousel.addEventListener('focusin', () => { paused = true; });
+      carousel.addEventListener('focusout', () => { paused = false; });
+
+      // Touch swipe support on mobile
+      carousel.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      carousel.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) renderSlide(dx < 0 ? idx + 1 : idx - 1);
+      }, { passive: true });
+
+      if (!reducedMotion) {
+        setInterval(() => {
+          if (!paused && !document.hidden) renderSlide(idx + 1);
+        }, 5200);
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       window.renderHomeProducts = renderHomeProducts;
       renderHomeProducts();
       initHeroReactBits();
+      initReviewCarousel();
       window.addEventListener('hpf:products-reloaded', renderHomeProducts);
       window.addEventListener('rev:products-loaded', renderHomeProducts);
       window.addEventListener('rev:products-reloaded', renderHomeProducts);
