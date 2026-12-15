@@ -8,26 +8,47 @@
   <link rel="icon" type="image/png" href="assets/images/logo.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="assets/css/main.css?v=5.8">
-  <link rel="stylesheet" href="assets/css/pages.css?v=5.4">
+  <link rel="stylesheet" href="assets/css/pages.css?v=7.2">
 </head>
 <body>
 
-  <!-- ═══ BLOG HERO ════════════════════════════════════════════════ -->
-  <section class="blog-page-hero">
+  <!-- ═══ BLOG HERO (Unified Editorial Band) ═══════════════════════ -->
+  <section class="page-hero-band">
     <div class="site-container">
-      <div class="blog-page-hero-inner">
-        <span class="blog-hero-tag">HUSSNAIN. BLOG</span>
-        <h1 class="blog-page-title">Solid Wood Guides &amp; Home Ideas</h1>
-        <p class="blog-page-sub">
-          Simple, honest tips on Pakistani wood quality, room planning, and taking care of your furniture so it lasts for years.
-        </p>
+      <div class="page-hero-grid">
+        <div class="page-hero-copy">
+          <h1 class="page-hero-title rb-blur-text" aria-label="Solid Wood Guides and Home Ideas">
+            <span class="rb-blur-line">
+              <span class="rb-blur-word" style="--rb-delay: 0.05s">SOLID</span>
+              <span class="rb-blur-word" style="--rb-delay: 0.14s">WOOD</span>
+            </span>
+            <span class="rb-blur-line">
+              <span class="rb-blur-word" style="--rb-delay: 0.24s">GUIDES</span>
+              <span class="rb-blur-word" style="--rb-delay: 0.34s">&amp;</span>
+              <span class="rb-blur-word" style="--rb-delay: 0.42s">IDEAS.</span>
+            </span>
+          </h1>
+          <p class="page-hero-text">
+            Simple, honest tips on Pakistani wood quality, room planning, and taking care of your furniture so it lasts for years.
+          </p>
 
-        <div class="blog-filter-bar" id="blogFilterBar" role="tablist" aria-label="Filter blog posts by topic">
-          <button type="button" class="cat-pill-btn active" data-topic="all" onclick="filterBlogPosts('all', this)">All Posts (9)</button>
-          <button type="button" class="cat-pill-btn" data-topic="Wood &amp; Craft" onclick="filterBlogPosts('Wood & Craft', this)">Wood &amp; Craft</button>
-          <button type="button" class="cat-pill-btn" data-topic="Home Tips" onclick="filterBlogPosts('Home Tips', this)">Home Tips</button>
-          <button type="button" class="cat-pill-btn" data-topic="Buying Guide" onclick="filterBlogPosts('Buying Guide', this)">Buying Guide</button>
-          <button type="button" class="cat-pill-btn" data-topic="Care Guide" onclick="filterBlogPosts('Care Guide', this)">Care Guide</button>
+          <div class="blog-filter-bar" id="blogFilterBar" role="tablist" aria-label="Filter blog posts by topic">
+            <button type="button" class="cat-pill-btn active" data-topic="all" onclick="filterBlogPosts('all', this)">All Posts (9)</button>
+            <button type="button" class="cat-pill-btn" data-topic="Wood &amp; Craft" onclick="filterBlogPosts('Wood & Craft', this)">Wood &amp; Craft</button>
+            <button type="button" class="cat-pill-btn" data-topic="Home Tips" onclick="filterBlogPosts('Home Tips', this)">Home Tips</button>
+            <button type="button" class="cat-pill-btn" data-topic="Buying Guide" onclick="filterBlogPosts('Buying Guide', this)">Buying Guide</button>
+            <button type="button" class="cat-pill-btn" data-topic="Care Guide" onclick="filterBlogPosts('Care Guide', this)">Care Guide</button>
+          </div>
+        </div>
+
+        <div class="page-hero-media">
+          <div class="page-hero-photo">
+            <img src="assets/images/prod-dining-sheesham.png" alt="Solid Wood Guides — Hussnain Blog" fetchpriority="high">
+          </div>
+          <div class="page-hero-tag">
+            <strong>9 Practical Guides</strong>
+            <span>Wood Care, Sizing &amp; Home Tips</span>
+          </div>
         </div>
       </div>
     </div>
