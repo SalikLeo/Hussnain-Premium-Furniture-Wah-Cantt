@@ -10,102 +10,163 @@
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="assets/css/main.css?v=5.8">
-  <link rel="stylesheet" href="assets/css/pages.css?v=4.9">
+  <link rel="stylesheet" href="assets/css/pages.css?v=6.9">
 </head>
 <body>
 
-  <!-- ═══ ABOUT HERO ════════════════════════════════════════════════ -->
-  <section class="section about-main-section">
+  <!-- ═══ 1. ABOUT HERO ════════════════════════════════════════════ -->
+  <section class="about-hero">
     <div class="site-container">
-      <div class="story-grid-responsive">
-        <div class="reveal-left">
-          <div class="section-badge"><i class="fas fa-couch"></i> About HUSSNAIN.</div>
-          <h1 class="section-title">SOLID WOOD.<br><span class="text-gradient-cyan">MODERN LIVING.</span></h1>
-          <p style="color: var(--text-secondary); font-size: 1.05rem; line-height: 1.8; margin-bottom: 20px;">
-            Hussnain Premium Furniture makes clean, sturdy solid wood furniture for Pakistani homes. We bring together skilled Wah Cantt woodwork and simple, modern designs.
+      <div class="about-hero-grid">
+        <div class="about-hero-copy">
+          <h1 class="about-hero-title">SOLID WOOD.<br>MODERN LIVING.</h1>
+          <p class="about-hero-text">
+            Hussnain Premium Furniture builds clean, sturdy solid-wood furniture for Pakistani homes. Based in Wah Cantt, we pair skilled local woodworking with simple, modern designs that never feel bulky or outdated.
           </p>
-          <p style="color: var(--text-secondary); font-size: 1.05rem; line-height: 1.8; margin-bottom: 30px;">
-            Based in Wah Cantt, Punjab, we work directly with experienced woodworkers using properly dried Sheesham, Walnut, Teak, and Oak. Every piece is finished by hand with natural wood oils and soft, breathable fabrics.
+          <p class="about-hero-text">
+            Every sofa, dining table, bed, and chair is made from properly dried Sheesham, Walnut, Teak, or Oak — finished by hand with natural wood oils and soft, breathable fabrics.
           </p>
-          <div style="display: flex; gap: 14px; flex-wrap: wrap;">
-            <a href="shop.html" class="btn btn-primary">
-              Explore Collection <i class="fas fa-arrow-right"></i>
+          <div class="about-hero-actions">
+            <a href="shop.html" class="auros-hero-btn auros-hero-btn-primary">
+              <span>Explore Collection</span>
+              <i class="fas fa-arrow-right" aria-hidden="true"></i>
             </a>
-            <a href="contact.html" class="btn btn-glass">
-              Visit Showroom
+            <a href="contact.html" class="auros-hero-btn auros-hero-btn-ghost">
+              Contact Us
             </a>
           </div>
         </div>
 
-        <div style="position: relative;" class="reveal-zoom">
-          <div style="border-radius: var(--radius-card); overflow: hidden; border: 1px solid var(--border-subtle); aspect-ratio: 4/3; box-shadow: var(--shadow-card-hover); background: #F7D7D2;">
-            <img src="assets/images/banner-craft.png" alt="Solid Wood Craftsmanship — Hussnain Premium Furniture" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" decoding="async">
+        <div class="about-hero-media">
+          <div class="about-hero-photo">
+            <img src="assets/images/banner-craft.png" alt="Solid Wood Craftsmanship — Hussnain Premium Furniture" fetchpriority="high">
           </div>
-          <div class="about-showroom-badge" style="position: absolute; bottom: -20px; left: 30px; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(24px); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 20px 28px; box-shadow: var(--shadow-card-hover);">
-            <div style="font-family: var(--font-display); font-size: 2.2rem; font-weight: 800; color: var(--accent-cyan); line-height: 1;">2026</div>
-            <div style="font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.12em; margin-top: 4px; font-weight: 700;">Wah Cantt Showroom</div>
+          <div class="about-floating-tag">
+            <strong>Wah Cantt, Punjab</strong>
+            <span>Direct Workshop &amp; Showroom</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══ MILESTONES ════════════════════════════════════════════════ -->
-  <section style="background: var(--bg-surface); padding: 56px 0; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+  <!-- ═══ 2. KEY FACTS STRIP ═══════════════════════════════════════ -->
+  <section class="about-stats-strip">
     <div class="site-container">
-      <div class="milestones-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
-        <div class="glass-card reveal-zoom-up stagger-1" style="padding: 24px;">
-          <div style="font-family: var(--font-display); font-size: 2.4rem; font-weight: 800; color: #111111; line-height: 1;">100%</div>
-          <div style="font-size: 0.78rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 8px;">Solid Wood</div>
+      <div class="about-stats-grid">
+        <div class="about-stat-item">
+          <div class="about-stat-num">100%</div>
+          <div class="about-stat-label">Seasoned Solid Wood</div>
         </div>
-        <div class="glass-card reveal-zoom-up stagger-2" style="padding: 24px;">
-          <div style="font-family: var(--font-display); font-size: 2.4rem; font-weight: 800; color: #111111; line-height: 1;">5</div>
-          <div style="font-size: 0.78rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 8px;">Furniture Categories</div>
+        <div class="about-stat-item">
+          <div class="about-stat-num">5–7 Days</div>
+          <div class="about-stat-label">Careful Delivery</div>
         </div>
-        <div class="glass-card reveal-zoom-up stagger-3" style="padding: 24px;">
-          <div style="font-family: var(--font-display); font-size: 2.4rem; font-weight: 800; color: #111111; line-height: 1;">COD</div>
-          <div style="font-size: 0.78rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 8px;">All-Pakistan Delivery</div>
+        <div class="about-stat-item">
+          <div class="about-stat-num">COD</div>
+          <div class="about-stat-label">Cash on Delivery</div>
         </div>
-        <div class="glass-card reveal-zoom-up stagger-4" style="padding: 24px;">
-          <div style="font-family: var(--font-display); font-size: 2.4rem; font-weight: 800; color: #111111; line-height: 1;">2 Yr</div>
-          <div style="font-size: 0.78rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 8px;">Craft Warranty</div>
+        <div class="about-stat-item">
+          <div class="about-stat-num">2 Years</div>
+          <div class="about-stat-label">Wood &amp; Joint Warranty</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══ 4 CORE PILLARS ════════════════════════════════════════════ -->
-  <section class="section" style="padding: 72px 0;">
+  <!-- ═══ 3. HOW WE BUILD (3 SIMPLE STEPS) ═════════════════════════ -->
+  <section class="about-section">
     <div class="site-container">
-      <div style="text-align: center; max-width: 600px; margin: 0 auto 44px;" class="reveal-up">
-        <div class="section-badge">Our Craft</div>
-        <h2 class="section-title">OUR 4 CORE STANDARDS</h2>
-        <p class="section-desc" style="margin: 0 auto;">Every piece we make is built with care, strong wood, and clean design.</p>
+      <div class="auros-section-header">
+        <h2 class="auros-section-title">How Every Piece Is Made</h2>
+        <p class="auros-section-sub">From drying the raw timber to delivering it safely to your doorstep.</p>
       </div>
 
-      <div class="tech-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px;">
-        <div class="glass-card reveal-zoom-up stagger-1" style="padding: 28px; border-radius: 14px; background: #ffffff; border: 1px solid var(--border-subtle);">
-          <div style="width: 44px; height: 44px; border-radius: 10px; background: #f6f6f6; color: #111111; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; margin-bottom: 16px;"><i class="fas fa-tree"></i></div>
-          <h3 style="font-size: 1.08rem; font-weight: 700; color: #111111; margin-bottom: 8px;">100% Solid Wood</h3>
-          <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; margin: 0;">We use properly dried Sheesham, Walnut, and Teak wood so your furniture stays strong in every season.</p>
+      <div class="about-steps-grid">
+        <div class="about-step-card">
+          <span class="about-step-num">01</span>
+          <h3>Seasoned Timber Selection</h3>
+          <p>We start with properly dried Sheesham, Walnut, and Teak planks so your furniture resists bending and cracking through hot summers and winters.</p>
         </div>
 
-        <div class="glass-card reveal-zoom-up stagger-2" style="padding: 28px; border-radius: 14px; background: #ffffff; border: 1px solid var(--border-subtle);">
-          <div style="width: 44px; height: 44px; border-radius: 10px; background: #f6f6f6; color: #111111; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; margin-bottom: 16px;"><i class="fas fa-hammer"></i></div>
-          <h3 style="font-size: 1.08rem; font-weight: 700; color: #111111; margin-bottom: 8px;">Strong Wood Joints</h3>
-          <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; margin: 0;">Strong interlocking wood joints made by skilled workers so your furniture stays solid and never wobbles.</p>
+        <div class="about-step-card">
+          <span class="about-step-num">02</span>
+          <h3>Hand-Fitted &amp; Oil-Finished</h3>
+          <p>Experienced craftsmen build strong interlocking wood joints, fit high-density foam seating, and finish every surface by hand with matte natural oils.</p>
         </div>
 
-        <div class="glass-card reveal-zoom-up stagger-3" style="padding: 28px; border-radius: 14px; background: #ffffff; border: 1px solid var(--border-subtle);">
-          <div style="width: 44px; height: 44px; border-radius: 10px; background: #f6f6f6; color: #111111; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; margin-bottom: 16px;"><i class="fas fa-couch"></i></div>
-          <h3 style="font-size: 1.08rem; font-weight: 700; color: #111111; margin-bottom: 8px;">Clean Natural Finishes</h3>
-          <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; margin: 0;">Smooth hand-rubbed wood oils, woven cane, and soft breathable fabrics that feel great in any room.</p>
+        <div class="about-step-card">
+          <span class="about-step-num">03</span>
+          <h3>Careful Home Delivery</h3>
+          <p>Each piece is blanket-wrapped and inspected before dispatch from Wah Cantt — delivered safely across Taxila, Islamabad, Rawalpindi, and nationwide.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 4. OUR 4 CORE STANDARDS ══════════════════════════════════ -->
+  <section class="about-section about-section-tinted">
+    <div class="site-container">
+      <div class="auros-section-header">
+        <h2 class="auros-section-title">Why Families Choose Hussnain</h2>
+        <p class="auros-section-sub">Honest materials, clean craftsmanship, and direct workshop pricing.</p>
+      </div>
+
+      <div class="about-standards-grid">
+        <div class="about-standard-card">
+          <div class="about-standard-head">
+            <i class="fas fa-tree" aria-hidden="true"></i>
+            <h3>100% Solid Wood</h3>
+          </div>
+          <p>No hollow MDF or weak chipboard frames. We use real Sheesham, Walnut, and Teak built to handle everyday family life for years.</p>
         </div>
 
-        <div class="glass-card reveal-zoom-up stagger-4" style="padding: 28px; border-radius: 14px; background: #ffffff; border: 1px solid var(--border-subtle);">
-          <div style="width: 44px; height: 44px; border-radius: 10px; background: #f6f6f6; color: #111111; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; margin-bottom: 16px;"><i class="fas fa-truck-fast"></i></div>
-          <h3 style="font-size: 1.08rem; font-weight: 700; color: #111111; margin-bottom: 8px;">Direct Workshop Prices</h3>
-          <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; margin: 0;">Delivered straight from our Wah Cantt workshop to your home anywhere in Pakistan at honest prices.</p>
+        <div class="about-standard-card">
+          <div class="about-standard-head">
+            <i class="fas fa-hammer" aria-hidden="true"></i>
+            <h3>Strong Wood Joints</h3>
+          </div>
+          <p>Interlocking wood joints glued and clamped by hand keep chairs, tables, and beds solid and wobble-free even after house moves.</p>
+        </div>
+
+        <div class="about-standard-card">
+          <div class="about-standard-head">
+            <i class="fas fa-couch" aria-hidden="true"></i>
+            <h3>Clean Natural Finishes</h3>
+          </div>
+          <p>Smooth hand-rubbed oils, woven cane, and breathable bouclé and linen fabrics that stay comfortable in Pakistani weather.</p>
+        </div>
+
+        <div class="about-standard-card">
+          <div class="about-standard-head">
+            <i class="fas fa-tag" aria-hidden="true"></i>
+            <h3>Direct Workshop Prices</h3>
+          </div>
+          <p>By selling directly from our Wah Cantt workshop without middlemen, you get showroom-grade solid wood at fair, honest prices.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 5. VISIT SHOWROOM / CUSTOM ORDER BAND ════════════════════ -->
+  <section class="about-cta-section">
+    <div class="site-container">
+      <div class="about-cta-card">
+        <div class="about-cta-copy">
+          <h2>Visit Our Wah Cantt Showroom or Order Custom Sizes</h2>
+          <p>
+            Need a specific dining table length, bed size, or fabric shade? Visit us Mon – Sat (10:00 AM – 9:00 PM) or message our team directly on WhatsApp.
+          </p>
+        </div>
+        <div class="about-cta-actions">
+          <a href="shop.html" class="auros-hero-btn auros-hero-btn-primary">
+            <span>Browse Furniture</span>
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a href="https://wa.me/923126641104?text=Hello%20Hussnain%20Premium%20Furniture!%20I%20would%20like%20to%20ask%20about%20your%20furniture." target="_blank" rel="noopener noreferrer" class="auros-hero-btn auros-hero-btn-ghost">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+            <span>WhatsApp: 0312-6641104</span>
+          </a>
         </div>
       </div>
     </div>
