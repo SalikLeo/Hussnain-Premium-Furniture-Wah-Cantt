@@ -2679,7 +2679,7 @@ a.blog-page-card {
    SHOP SIDEBAR CATEGORIES & SEARCH TOOLBAR (shop.html)
    ══════════════════════════════════════════════════════════════════════════ */
 .shop-catalog-section {
-  padding: 36px 0 72px;
+  padding: 104px 0 72px;
 }
 
 .shop-layout-grid {
@@ -2951,7 +2951,7 @@ a.blog-page-card {
 
 @media (max-width: 991px) {
   .shop-catalog-section {
-    padding: 20px 0 56px;
+    padding: 88px 0 56px;
   }
   .shop-layout-grid {
     grid-template-columns: 1fr;
