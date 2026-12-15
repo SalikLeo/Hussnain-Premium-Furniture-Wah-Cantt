@@ -3664,7 +3664,7 @@ body {
   color: #FFFFFF !important;
 }
 
-/* 4. Clean Borderless-Column Data Tables */
+/* 4. Clean Data Tables with Subtle Column Separators */
 .table-container,
 .orders-table-wrap,
 .admin-card,
@@ -3673,7 +3673,8 @@ body {
   border: 1px solid #E6E4DC !important;
   border-radius: 14px !important;
   box-shadow: 0 1px 3px rgba(17, 17, 17, 0.03) !important;
-  overflow: hidden;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .orders-table thead th,
@@ -3686,7 +3687,7 @@ table thead th {
   letter-spacing: 0.08em !important;
   border-bottom: 1px solid #E6E4DC !important;
   border-left: none !important;
-  border-right: none !important;
+  border-right: 1px solid #E8E6DE !important;
 }
 
 .orders-table tbody td,
@@ -3694,8 +3695,17 @@ table thead th {
 table tbody td {
   border-bottom: 1px solid #F0EFE9 !important;
   border-left: none !important;
-  border-right: none !important;
+  border-right: 1px solid #F0EFE9 !important;
   font-variant-numeric: tabular-nums;
+}
+
+.orders-table thead th:last-child,
+.admin-table thead th:last-child,
+table thead th:last-child,
+.orders-table tbody td:last-child,
+.admin-table tbody td:last-child,
+table tbody td:last-child {
+  border-right: none !important;
 }
 
 .orders-table tbody tr:hover td,
@@ -3752,4 +3762,157 @@ table tbody td {
   border-radius: 16px !important;
   border: 1px solid #E6E4DC !important;
   box-shadow: 0 24px 60px rgba(17, 17, 17, 0.16) !important;
+}
+
+/* 7. Full Mobile Responsiveness (<= 991px & <= 640px) */
+@media (max-width: 991px) {
+  .admin-nav-container {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    padding: 10px 14px !important;
+    height: auto !important;
+  }
+
+  .admin-header-tabs {
+    order: 3;
+    width: 100% !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    justify-content: flex-start !important;
+  }
+
+  .admin-header-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .admin-top-tab {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    min-height: 38px !important;
+    padding: 6px 12px !important;
+    font-size: 0.8rem !important;
+  }
+
+  .admin-main {
+    padding: 16px 14px 48px !important;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  .period-controls-bar,
+  .orders-toolbar,
+  .table-toolbar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    padding: 12px !important;
+  }
+
+  .filter-tabs-bar,
+  .filter-tabs-row,
+  #prodCategoryPills {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 8px !important;
+    padding-bottom: 4px !important;
+  }
+
+  .filter-tabs-bar::-webkit-scrollbar,
+  .filter-tabs-row::-webkit-scrollbar,
+  #prodCategoryPills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-tab {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+
+  .admin-search-input,
+  .search-input {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-brand-text {
+    font-size: 0.96rem !important;
+  }
+
+  .admin-signout-btn span {
+    display: none;
+  }
+
+  .admin-signout-btn,
+  .admin-icon-btn {
+    min-width: 38px !important;
+    height: 38px !important;
+    padding: 0 10px !important;
+  }
+
+  .metric-card {
+    padding: 14px !important;
+  }
+
+  .metric-value {
+    font-size: 1.3rem !important;
+  }
+
+  .metric-icon-wrap {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 0.85rem !important;
+  }
+
+  /* Prevent iOS Safari input auto-zoom */
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="search"],
+  input[type="password"],
+  input[type="date"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Stack 2-column admin forms & settings cards */
+  .upload-form-grid,
+  .settings-grid,
+  .form-row-2,
+  .modal-grid-2 {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Clean mobile modals */
+  .admin-modal-overlay {
+    padding: 10px !important;
+    align-items: flex-end !important;
+  }
+
+  .admin-modal-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 92dvh !important;
+    border-radius: 16px 16px 12px 12px !important;
+  }
+
+  .pagination-bar,
+  .orders-pagination-bar {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 12px !important;
+  }
 }
