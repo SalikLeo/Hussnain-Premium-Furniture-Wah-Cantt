@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Article — HUSSNAIN. Blog</title>
+  <meta name="description" content="Read solid wood furniture guides, care tips, and Pakistani home ideas from Hussnain Premium Furniture, Wah Cantt.">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/main.css?v=5.8">
+  <link rel="stylesheet" href="assets/css/pages.css?v=5.3">
+</head>
+<body>
+
+  <!-- ═══ ARTICLE PAGE ═════════════════════════════════════════════ -->
+  <article class="article-page" id="articlePage">
+    <header class="article-header">
+      <div class="site-container">
+        <nav class="article-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="blog.html">Blog</a>
+          <span aria-hidden="true">/</span>
+          <span id="articleCrumbTitle">Article</span>
+        </nav>
+
+        <div class="article-header-inner">
+          <span class="blog-hero-tag" id="articleTopic">WOOD &amp; CRAFT</span>
+          <h1 class="article-title" id="articleTitle">Loading article…</h1>
+          <div class="article-meta-row" id="articleMeta"></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="site-container">
+      <div class="article-hero-media">
+        <img id="articleHeroImg" src="assets/images/prod-dining-sheesham.png" alt="" fetchpriority="high">
+      </div>
+
+      <div class="article-body-wrap">
+        <p class="article-lead" id="articleLead"></p>
+
+        <div class="article-sections" id="articleSections"></div>
+
+        <aside class="article-tip-box" id="articleTipBox" style="display: none;">
+          <div class="article-tip-icon"><i class="fas fa-lightbulb" aria-hidden="true"></i></div>
+          <p id="articleTipText"></p>
+        </aside>
+
+        <div class="article-cta-strip">
+          <div>
+            <h3>Looking for solid wood furniture made to last?</h3>
+            <p>Explore our handcrafted Chiniot &amp; Wah Cantt pieces or ask about custom sizes on WhatsApp.</p>
+          </div>
+          <div class="article-cta-actions">
+            <a href="shop.html" id="articleRelatedBtn" class="auros-hero-btn auros-hero-btn-primary">
+              <span id="articleRelatedLabel">Browse Furniture</span>
+              <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a href="blog.html" class="auros-hero-btn auros-hero-btn-ghost">
+              &larr; All Blog Posts
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ═══ MORE ARTICLES ════════════════════════════════════════════ -->
+  <section class="article-more-section">
+    <div class="site-container">
+      <div class="auros-section-header">
+        <h2 class="auros-section-title">More From Our Blog</h2>
+        <p class="auros-section-sub">Keep reading practical guides on solid wood and Pakistani home interiors.</p>
+      </div>
+      <div class="blog-page-grid" id="relatedArticlesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Scripts -->
+  <script src="assets/js/store.js?v=5.2"></script>
+  <script src="assets/js/blog-data.js?v=1.0"></script>
+  <script src="assets/js/smooth-scroll.js?v=4.7"></script>
+  <script src="assets/js/user-profile.js?v=1.6"></script>
+  <script src="assets/js/navbar.js?v=5.5"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const posts = Array.isArray(window.HPF_BLOG_POSTS) ? window.HPF_BLOG_POSTS : [];
+      if (!posts.length) return;
+
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get('slug') || params.get('post');
+      const post = posts.find(p => p.slug === slug) || posts[0];
+      const esc = (v) => (typeof escapeHtml === 'function' ? escapeHtml(v) : String(v || ''));
+
+      document.title = `${post.title} — HUSSNAIN. Blog`;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc && post.excerpt) metaDesc.setAttribute('content', post.excerpt);
+
+      const crumbEl = document.getElementById('articleCrumbTitle');
+      const topicEl = document.getElementById('articleTopic');
+      const titleEl = document.getElementById('articleTitle');
+      const metaEl = document.getElementById('articleMeta');
+      const heroImg = document.getElementById('articleHeroImg');
+      const leadEl = document.getElementById('articleLead');
+      const sectionsEl = document.getElementById('articleSections');
+      const tipBox = document.getElementById('articleTipBox');
+      const tipText = document.getElementById('articleTipText');
+      const relBtn = document.getElementById('articleRelatedBtn');
+      const relLabel = document.getElementById('articleRelatedLabel');
+
+      if (crumbEl) crumbEl.textContent = post.title;
+      if (topicEl) topicEl.textContent = post.topic;
+      if (titleEl) titleEl.textContent = post.title;
+      if (metaEl) {
+        metaEl.innerHTML = `
+          <span><i class="far fa-user" aria-hidden="true"></i> ${esc(post.author || 'Hussnain Editorial')}</span>
+          <span>&bull;</span>
+          <span><i class="far fa-calendar" aria-hidden="true"></i> ${esc(post.date)}</span>
+          <span>&bull;</span>
+          <span><i class="far fa-clock" aria-hidden="true"></i> ${esc(post.readTime)}</span>
+        `;
+      }
+      if (heroImg) {
+        heroImg.src = post.img;
+        heroImg.alt = post.title;
+        heroImg.onerror = function () { this.onerror = null; this.src = 'assets/images/prod-sofa-walnut.png'; };
+      }
+      if (leadEl) leadEl.textContent = post.intro || post.excerpt;
+
+      if (sectionsEl && Array.isArray(post.sections)) {
+        sectionsEl.innerHTML = post.sections.map(sec => `
+          <section class="article-section-block">
+            <h2>${esc(sec.heading)}</h2>
+            ${(sec.paragraphs || []).map(p => `<p>${esc(p)}</p>`).join('')}
+            ${(sec.bullets && sec.bullets.length) ? `
+              <ul class="article-checklist">
+                ${sec.bullets.map(b => `<li>${esc(b)}</li>`).join('')}
+              </ul>
+            ` : ''}
+          </section>
+        `).join('');
+      }
+
+      if (post.tip && tipBox && tipText) {
+        tipText.textContent = post.tip;
+        tipBox.style.display = 'flex';
+      }
+
+      if (relBtn && post.relatedCat) {
+        relBtn.href = `shop.html?cat=${encodeURIComponent(post.relatedCat)}`;
+      }
+      if (relLabel && post.relatedLabel) {
+        relLabel.textContent = post.relatedLabel;
+      }
+
+      // Render 3 related articles
+      const relatedGrid = document.getElementById('relatedArticlesGrid');
+      if (relatedGrid) {
+        const others = posts.filter(p => p.slug !== post.slug);
+        const sameTopic = others.filter(p => p.topic === post.topic);
+        const rest = others.filter(p => p.topic !== post.topic);
+        const picked = sameTopic.concat(rest).slice(0, 3);
+
+        relatedGrid.innerHTML = picked.map(item => `
+          <a href="blog-post.html?slug=${encodeURIComponent(item.slug)}" class="auros-blog-card blog-page-card">
+            <div class="auros-blog-media">
+              <img src="${esc(item.img)}" alt="${esc(item.title)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/prod-sofa-walnut.png'">
+              <span class="blog-topic-badge">${esc(item.topic)}</span>
+            </div>
+            <div class="blog-card-body">
+              <div class="auros-blog-meta">${esc(item.date)} &bull; ${esc(item.readTime)}</div>
+              <h3 class="auros-blog-title">${esc(item.title)}</h3>
+              <p class="auros-blog-excerpt">${esc(item.excerpt)}</p>
+              <span class="auros-read-more">+ READ ARTICLE</span>
+            </div>
+          </a>
+        `).join('');
+      }
+    });
+  </script>
+</body>
+</html>
