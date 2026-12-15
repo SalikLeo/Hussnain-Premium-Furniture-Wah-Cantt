@@ -1479,7 +1479,11 @@ body > main > section:first-of-type,
   }
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 36px;
+    gap: 32px 24px;
+  }
+  .footer-col-brand,
+  .footer-cta-card {
+    grid-column: 1 / -1;
   }
 }
 
