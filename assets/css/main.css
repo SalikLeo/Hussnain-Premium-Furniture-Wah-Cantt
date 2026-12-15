@@ -846,20 +846,15 @@ body > main > section:first-of-type,
 .product-card-actions {
   position: static;
   display: flex;
-  gap: 0;
+  align-items: center;
+  gap: 8px;
   width: 100%;
-  opacity: 0;
-  max-height: 0;
-  overflow: hidden;
-  transform: none;
-  transition: opacity 0.22s ease, max-height 0.22s ease, margin-top 0.22s ease;
-}
-
-.product-card:hover .product-card-actions,
-.product-card:focus-within .product-card-actions {
+  margin-top: 12px;
   opacity: 1;
-  max-height: 48px;
-  margin-top: 8px;
+  max-height: none;
+  overflow: visible;
+  transform: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
 }
 
 .product-card-action-btn,
@@ -868,33 +863,51 @@ body > main > section:first-of-type,
   min-height: 44px;
   background: var(--text-pure);
   color: #ffffff;
-  border: none;
-  padding: 12px 14px;
+  border: 1px solid var(--text-pure);
+  border-radius: 10px;
+  padding: 10px 14px;
   font-family: var(--font-display);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  transition: background-color 0.2s ease;
+  gap: 8px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(17, 17, 17, 0.1);
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease;
 }
 
-.product-card-action-btn:hover,
+.product-card-action-btn svg,
+.product-card-add-btn svg {
+  flex-shrink: 0;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 .product-card-add-btn:hover {
-  background: #2c2c2c;
+  background: #243634;
+  border-color: #243634;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(17, 17, 17, 0.16);
+}
+
+.product-card-add-btn:hover svg {
+  transform: translateY(-1px) scale(1.06);
 }
 
 .product-card-qv-btn {
   flex: 0 0 44px;
+  width: 44px;
   min-height: 44px;
-  background: #2c2c2c;
-  color: #ffffff;
-  border: none;
-  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 0;
+  background: #ffffff;
+  color: var(--text-pure);
+  border: 1px solid rgba(17, 17, 17, 0.15);
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(17, 17, 17, 0.05);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -902,12 +915,23 @@ body > main > section:first-of-type,
 }
 
 .product-card-qv-btn:hover {
-  background: #000000;
+  background: #eaf3f2;
+  border-color: rgba(31, 77, 70, 0.32);
+  color: #1f4d46;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(17, 17, 17, 0.08);
+}
+
+.product-card-qv-btn:hover svg {
+  transform: scale(1.08);
 }
 
 .product-card-action-btn.disabled-stock-btn {
-  background: #e5e5e5 !important;
-  color: #888888 !important;
+  background: #efefef !important;
+  border-color: #e0e0e0 !important;
+  color: #777777 !important;
+  box-shadow: none !important;
+  transform: none !important;
   cursor: not-allowed !important;
 }
 
@@ -985,17 +1009,22 @@ body > main > section:first-of-type,
 
 @media (max-width: 991px) {
   .product-card-actions {
-    position: static;
-    opacity: 1;
-    max-height: 48px;
-    overflow: visible;
-    transform: none;
-    margin-top: 8px;
+    gap: 6px;
+    margin-top: 10px;
   }
-  .product-card-action-btn,
   .product-card-add-btn {
     padding: 9px 10px;
     font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    gap: 6px;
+  }
+  .product-card-qv-btn {
+    flex: 0 0 42px;
+    width: 42px;
+    min-height: 42px;
+  }
+  .product-card-add-btn {
+    min-height: 42px;
   }
 }
 
