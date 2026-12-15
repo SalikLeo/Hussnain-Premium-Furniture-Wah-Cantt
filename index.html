@@ -67,10 +67,10 @@
       <div class="auros-hero-media">
         <div class="auros-hero-stage">
           <div class="auros-hero-ring" aria-hidden="true"></div>
-          <div class="auros-hero-circle" id="heroCircleStage">
+          <a href="shop.html" class="auros-hero-circle" id="heroCircleStage" aria-label="View featured product" title="View product details">
             <img id="heroImgA" class="hero-swap-img is-active" src="assets/images/hero-chair.png" alt="Hussnain Chiato Solid Wood Lounge Chair" fetchpriority="high">
             <img id="heroImgB" class="hero-swap-img" src="assets/images/hero-chair.png" alt="" aria-hidden="true">
-          </div>
+          </a>
 
           <!-- Rotating Circular Text Stamp (React Bits CircularText-inspired) -->
           <div class="rb-circular-badge" aria-hidden="true">
@@ -456,18 +456,29 @@
         });
       }
 
-      // 3. Smooth random product image crossfade inside the hero circle
+      // 3. Smooth random product image crossfade inside the hero circle (clickable to open that product)
       const circleEl = document.getElementById('heroCircleStage');
       const imgA = document.getElementById('heroImgA');
       const imgB = document.getElementById('heroImgB');
-      if (!reducedMotion && circleEl && imgA && imgB && typeof getCatalogProducts === 'function') {
+      if (circleEl && imgA && imgB && typeof getCatalogProducts === 'function') {
         const pool = getCatalogProducts()
-          .filter(p => p && p.img)
-          .map(p => ({ src: p.img, alt: p.name || 'Hussnain Premium Furniture' }));
+          .filter(p => p && p.img && p.id)
+          .map(p => ({ id: p.id, src: p.img, alt: p.name || 'Hussnain Premium Furniture' }));
 
-        if (pool.length > 1) {
+        const setCircleLink = (item) => {
+          if (!item || !item.id) return;
+          circleEl.href = `product.html?id=${encodeURIComponent(item.id)}`;
+          circleEl.title = `View ${item.alt}`;
+          circleEl.setAttribute('aria-label', `View ${item.alt}`);
+        };
+
+        const initialSrc = imgA.getAttribute('src') || '';
+        const initialMatch = pool.find(item => item.src === initialSrc) || pool[0];
+        setCircleLink(initialMatch);
+
+        if (!reducedMotion && pool.length > 1) {
           let activeSlot = 'A';
-          let lastSrc = imgA.getAttribute('src') || '';
+          let lastSrc = initialSrc;
           let isPaused = false;
 
           circleEl.addEventListener('mouseenter', () => { isPaused = true; });
@@ -490,6 +501,7 @@
               outgoing.classList.remove('is-active');
               activeSlot = activeSlot === 'A' ? 'B' : 'A';
               lastSrc = next.src;
+              setCircleLink(next);
             };
             preloader.src = next.src;
           };
