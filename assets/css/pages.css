@@ -681,7 +681,7 @@
 .auros-product-card {
   display: flex;
   flex-direction: column;
-  background: #FCFBF5;
+  background: transparent;
   position: relative;
 }
 
