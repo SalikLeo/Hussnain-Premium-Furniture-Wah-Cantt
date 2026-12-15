@@ -3013,7 +3013,22 @@ a.blog-page-card {
    ══════════════════════════════════════════════════════════════════════════ */
 .ms-hero {
   position: relative;
-  padding: 68px 0 34px;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 96px 0 36px;
+}
+
+.ms-hero .auros-hero-inner {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+
+.ms-hero .ms-hero-controls {
+  width: 100%;
 }
 
 .ms-bg-layer {
@@ -3234,7 +3249,9 @@ a.blog-page-card {
 
 @media (max-width: 991px) {
   .ms-hero {
-    padding: 40px 0 30px;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 86px 0 28px;
   }
   .ms-hero .auros-hero-media {
     flex-direction: column;
