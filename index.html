@@ -10,23 +10,79 @@
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="assets/css/main.css?v=5.2">
-  <link rel="stylesheet" href="assets/css/pages.css?v=4.7">
+  <link rel="stylesheet" href="assets/css/pages.css?v=4.8">
 </head>
 <body>
 
-  <!-- ═══ 1. SAGE-MINT HERO ═══════════════════════════════════════ -->
+  <!-- ═══ 1. SAGE-MINT HERO (React Bits Motion) ═══════════════════ -->
   <section class="auros-hero">
+    <!-- Subtle Aurora Ambient Light (React Bits Aurora-inspired, brand sage/cream palette) -->
+    <div class="rb-aurora-bg" aria-hidden="true">
+      <span class="rb-aurora-orb rb-aurora-orb-1"></span>
+      <span class="rb-aurora-orb rb-aurora-orb-2"></span>
+    </div>
+
     <div class="site-container auros-hero-inner">
       <div class="auros-hero-copy">
-        <span class="auros-hero-eyebrow">SOLID WOOD • 2026</span>
-        <h1 class="auros-hero-title">HUSSNAIN<br>Premium Furniture</h1>
-        <div class="auros-hero-price">FROM Rs. 12,500</div>
-        <a href="shop.html" class="auros-hero-btn">Shop Now</a>
+        <span class="auros-hero-pill rb-shiny-text">
+          <span class="auros-hero-pill-dot" aria-hidden="true"></span>
+          SOLID WOOD • WAH CANTT &amp; CHINIOT
+        </span>
+
+        <h1 class="auros-hero-title rb-blur-text" aria-label="Hussnain Premium Furniture">
+          <span class="rb-blur-line">
+            <span class="rb-blur-word" style="--rb-delay: 0.06s">HUSSNAIN</span>
+          </span>
+          <span class="rb-blur-line">
+            <span class="rb-blur-word" style="--rb-delay: 0.18s">PREMIUM</span>
+            <span class="rb-blur-word" style="--rb-delay: 0.30s">FURNITURE</span>
+          </span>
+        </h1>
+
+        <p class="auros-hero-sub">
+          Strong solid sheesham and walnut furniture, made by hand in Chiniot and delivered across Pakistan.
+        </p>
+
+        <div class="auros-hero-price">
+          STARTING FROM <strong>Rs. <span id="heroCountPrice" data-target="12500">12,500</span></strong>
+        </div>
+
+        <div class="auros-hero-actions">
+          <a href="shop.html" class="auros-hero-btn auros-hero-btn-primary rb-magnet" data-magnet-strength="0.22">
+            <span>Shop Collection</span>
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a href="contact.html" class="auros-hero-btn auros-hero-btn-ghost">
+            Visit Showroom
+          </a>
+        </div>
+
+        <div class="auros-hero-trust" aria-label="Store highlights">
+          <span><i class="fas fa-check" aria-hidden="true"></i> 100% Solid Wood</span>
+          <span><i class="fas fa-truck" aria-hidden="true"></i> 5–7 Day Delivery</span>
+          <span><i class="fas fa-money-bill-wave" aria-hidden="true"></i> Cash on Delivery</span>
+        </div>
       </div>
 
       <div class="auros-hero-media">
-        <div class="auros-hero-circle">
-          <img src="assets/images/hero-chair.png" alt="Hussnain Chiato Lounge Chair" fetchpriority="high">
+        <div class="auros-hero-stage">
+          <div class="auros-hero-ring" aria-hidden="true"></div>
+          <div class="auros-hero-circle">
+            <img src="assets/images/hero-chair.png" alt="Hussnain Chiato Solid Wood Lounge Chair" fetchpriority="high">
+          </div>
+
+          <!-- Rotating Circular Text Stamp (React Bits CircularText-inspired) -->
+          <div class="rb-circular-badge" aria-hidden="true">
+            <svg viewBox="0 0 120 120" class="rb-circular-svg">
+              <defs>
+                <path id="rbCirclePath" d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" />
+              </defs>
+              <text class="rb-circular-text">
+                <textPath href="#rbCirclePath" startOffset="0%">SOLID WOOD • CHINIOT CRAFT • EST. 2026 • </textPath>
+              </text>
+            </svg>
+            <span class="rb-circular-center">H.</span>
+          </div>
         </div>
       </div>
     </div>
@@ -305,9 +361,52 @@
       renderNewDesign(activeNewDesignCat);
     }
 
+    function initHeroReactBits() {
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. React Bits CountUp for hero starting price
+      const priceEl = document.getElementById('heroCountPrice');
+      if (priceEl && !reducedMotion) {
+        const target = parseInt(priceEl.dataset.target || '12500', 10);
+        if (!isNaN(target) && target > 0) {
+          const duration = 1100;
+          const startTime = performance.now();
+          const step = (now) => {
+            const elapsed = now - startTime;
+            const progress = Math.min(1, elapsed / duration);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = Math.round(eased * target);
+            priceEl.textContent = current.toLocaleString('en-PK');
+            if (progress < 1) requestAnimationFrame(step);
+            else priceEl.textContent = target.toLocaleString('en-PK');
+          };
+          requestAnimationFrame(step);
+        }
+      }
+
+      // 2. React Bits Magnet effect for primary hero CTA (desktop pointer only)
+      if (!reducedMotion && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+        document.querySelectorAll('.rb-magnet').forEach((el) => {
+          const strength = parseFloat(el.dataset.magnetStrength || '0.22');
+          el.addEventListener('mousemove', (e) => {
+            const rect = el.getBoundingClientRect();
+            const relX = (e.clientX - (rect.left + rect.width / 2)) * strength;
+            const relY = (e.clientY - (rect.top + rect.height / 2)) * strength;
+            const clampedX = Math.max(-10, Math.min(10, relX));
+            const clampedY = Math.max(-8, Math.min(8, relY));
+            el.style.transform = `translate3d(${clampedX.toFixed(1)}px, ${clampedY.toFixed(1)}px, 0)`;
+          });
+          el.addEventListener('mouseleave', () => {
+            el.style.transform = 'translate3d(0, 0, 0)';
+          });
+        });
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       window.renderHomeProducts = renderHomeProducts;
       renderHomeProducts();
+      initHeroReactBits();
       window.addEventListener('hpf:products-reloaded', renderHomeProducts);
       window.addEventListener('rev:products-loaded', renderHomeProducts);
       window.addEventListener('rev:products-reloaded', renderHomeProducts);
