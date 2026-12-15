@@ -3776,24 +3776,20 @@ table tbody td:last-child {
   .admin-header-tabs {
     order: 3;
     width: 100% !important;
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    justify-content: flex-start !important;
-  }
-
-  .admin-header-tabs::-webkit-scrollbar {
-    display: none;
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 4px !important;
+    overflow: visible !important;
+    padding: 4px !important;
   }
 
   .admin-top-tab {
-    flex: 0 0 auto !important;
-    white-space: nowrap !important;
+    width: 100% !important;
     min-height: 38px !important;
-    padding: 6px 12px !important;
-    font-size: 0.8rem !important;
+    padding: 6px 6px !important;
+    font-size: 0.76rem !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
   }
 
   .admin-main {

@@ -2952,29 +2952,43 @@ function renderCustomersView() {
     if (filtered.length === 0) {
       mobileContainer.innerHTML = `<div style="text-align:center; padding: 30px; color: var(--text-muted);">No customers found.</div>`;
     } else {
-      mobileContainer.innerHTML = filtered.map(c => `
+      mobileContainer.innerHTML = filtered.map(c => {
+        const waPhone = c.cleanPhone ? (c.cleanPhone.startsWith('0') ? '92' + c.cleanPhone.substring(1) : c.cleanPhone) : '';
+        const waLink = waPhone ? `https://wa.me/${waPhone}` : '#';
+        const telLink = c.cleanPhone ? `tel:${c.cleanPhone}` : '#';
+        return `
         <div class="mobile-order-card">
           <div class="m-order-header">
             <div>
               <strong style="font-size: 0.95rem; color: var(--text-pure);">${escapeHtml(c.name)}</strong>
-              <div style="font-size: 0.74rem; color: var(--text-muted);">${escapeHtml(c.phone)}</div>
+              <div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 2px;">${escapeHtml(c.phone)}</div>
             </div>
-            <span class="status-badge confirmed">${c.ordersCount} Orders</span>
+            <span class="status-badge confirmed">${c.ordersCount} ${c.ordersCount === 1 ? 'Order' : 'Orders'}</span>
           </div>
           <div style="padding: 8px 0; font-size: 0.8rem; color: var(--text-secondary); border-top: 1px dashed var(--border-subtle); margin: 6px 0;">
-            ${escapeHtml(c.address)} • ${escapeHtml(c.city)}
+            ${escapeHtml(c.address)}${c.city ? ` • ${escapeHtml(c.city)}` : ''}
           </div>
-          <div class="m-order-actions">
+          <div class="m-order-actions" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
             <div>
-              <span style="font-size: 0.72rem; color: var(--text-muted); display: block;">Total Spend:</span>
+              <span style="font-size: 0.72rem; color: var(--text-muted); display: block;">Total Spend</span>
               <strong style="color: var(--accent-blue); font-size: 0.95rem;">${formatPKR(c.totalSpent)}</strong>
             </div>
-            <button class="btn-admin btn-admin-primary" style="padding: 6px 12px; font-size: 0.78rem;" onclick="viewCustomerOrders('${escapeJsAttr(c.name)}')">
-              View Orders
-            </button>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              ${c.cleanPhone ? `
+                <a href="${waLink}" target="_blank" rel="noopener" class="btn-action-icon btn-action-wa" title="WhatsApp Customer" aria-label="WhatsApp ${escapeHtml(c.name)}" style="width: 36px; height: 36px;">
+                  ${SVG_ICONS.whatsapp}
+                </a>
+                <a href="${telLink}" class="btn-action-icon btn-action-call" title="Call Customer" aria-label="Call ${escapeHtml(c.name)}" style="width: 36px; height: 36px;">
+                  ${SVG_ICONS.phone}
+                </a>
+              ` : ''}
+              <button class="btn-admin btn-admin-primary" style="padding: 8px 12px; font-size: 0.78rem; min-height: 36px;" onclick="viewCustomerOrders('${escapeJsAttr(c.name)}')">
+                View Orders
+              </button>
+            </div>
           </div>
         </div>
-      `).join('');
+      `; }).join('');
     }
   }
 }
