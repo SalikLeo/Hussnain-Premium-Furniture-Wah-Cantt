@@ -1028,13 +1028,15 @@ body > main > section:first-of-type,
     transform: none;
   }
   .product-card-action-btn,
-  .product-card-add-btn,
   .product-card-qv-btn {
     flex: 0 0 30px;
     width: 30px;
     height: 30px;
     min-height: 30px;
     box-shadow: 0 3px 10px rgba(17, 17, 17, 0.1);
+  }
+  .product-card-add-btn {
+    display: none !important;
   }
   .product-card-action-btn svg {
     width: 14px;
