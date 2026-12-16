@@ -4353,11 +4353,7 @@ table tbody td:last-child {
 }
 
 .metric-icon-wrap {
-  width: 30px !important;
-  height: 30px !important;
-  min-width: 30px !important;
-  border-radius: 8px !important;
-  font-size: 0.82rem !important;
+  display: none !important;
 }
 
 .metric-value {
