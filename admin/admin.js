@@ -883,14 +883,22 @@ function resetToCurrentPeriod() {
   showToast('Reset to current date (Today)', 'info');
 }
 
+function buildAdminYearOptions(selectedYear) {
+  const currentYear = new Date().getFullYear();
+  const minY = Math.min(2024, currentYear - 2, selectedYear - 2);
+  const maxY = Math.max(currentYear + 5, selectedYear + 2);
+  const years = [];
+  for (let y = minY; y <= maxY; y++) years.push(y);
+  return years
+    .map(y => `<option value="${y}" ${y === selectedYear ? 'selected' : ''}>${y}</option>`)
+    .join('');
+}
+
 function renderPeriodNavigator() {
   const container = document.getElementById('periodNavigatorBox');
   if (!container) return;
 
-  const currentYear = NOW.getFullYear();
-  const yearOptions = [currentYear - 2, currentYear - 1, currentYear, currentYear + 1]
-    .map(y => `<option value="${y}" ${y === periodDate.getFullYear() ? 'selected' : ''}>${y}</option>`)
-    .join('');
+  const yearOptions = buildAdminYearOptions(periodDate.getFullYear());
 
   const isCurrent = isCurrentPeriod();
   const resetCrossBtn = !isCurrent ? `
@@ -3472,10 +3480,7 @@ function renderSalesPeriodNavigator() {
   const container = document.getElementById('salesPeriodNavigatorBox') || document.getElementById('salesDateNavWrap');
   if (!container) return;
 
-  const currentYear = NOW.getFullYear();
-  const yearOptions = [currentYear - 2, currentYear - 1, currentYear, currentYear + 1]
-    .map(y => `<option value="${y}" ${y === salesPeriodDate.getFullYear() ? 'selected' : ''}>${y}</option>`)
-    .join('');
+  const yearOptions = buildAdminYearOptions(salesPeriodDate.getFullYear());
 
   const isCurrent = isSalesCurrentPeriod();
   const resetCrossBtn = !isCurrent ? `
