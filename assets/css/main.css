@@ -2367,25 +2367,25 @@ body > main > section:first-of-type,
   right: 22px;
   width: 48px;
   height: 48px;
-  border-radius: 14px;
-  background: linear-gradient(145deg, #2ee672 0%, #25d366 52%, #18b552 100%);
-  border: 2px solid rgba(255, 255, 255, 0.34);
+  border-radius: 15px;
+  background: linear-gradient(145deg, #2ce46e 0%, #25d366 55%, #16b250 100%);
+  border: none;
+  outline: none;
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0;
-  box-shadow: 0 10px 24px rgba(17, 17, 17, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  box-shadow: 0 8px 22px rgba(22, 163, 74, 0.34), 0 2px 6px rgba(17, 17, 17, 0.12);
   z-index: 960;
   text-decoration: none;
-  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, filter 0.22s ease, opacity 0.2s ease;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, opacity 0.2s ease;
 }
 
 .floating-whatsapp-btn svg {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   display: block;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.14));
 }
 
 body.modal-open .floating-whatsapp-btn {
@@ -2394,10 +2394,10 @@ body.modal-open .floating-whatsapp-btn {
 }
 
 .floating-whatsapp-btn:hover {
-  background: linear-gradient(145deg, #34ed79 0%, #22c95f 52%, #15a84b 100%);
+  background: linear-gradient(145deg, #32eb75 0%, #22c95f 55%, #14a349 100%);
   color: #ffffff;
   transform: translateY(-3px) scale(1.05);
-  box-shadow: 0 14px 30px rgba(17, 17, 17, 0.26), inset 0 1px 2px rgba(255, 255, 255, 0.55);
+  box-shadow: 0 12px 28px rgba(22, 163, 74, 0.42), 0 4px 10px rgba(17, 17, 17, 0.16);
 }
 
 @media (max-width: 768px) {
