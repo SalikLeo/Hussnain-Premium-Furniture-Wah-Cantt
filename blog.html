@@ -43,7 +43,7 @@
 
         <div class="page-hero-media">
           <div class="page-hero-photo">
-            <img src="assets/images/prod-dining-sheesham.png" alt="Solid Wood Guides — Hussnain Blog" fetchpriority="high">
+            <img src="assets/images/prod-dining-sheesham.webp" alt="Solid Wood Guides — Hussnain Blog" fetchpriority="high">
           </div>
           <div class="page-hero-tag">
             <strong>9 Practical Guides</strong>
@@ -64,11 +64,11 @@
   </section>
 
   <!-- Scripts -->
-  <script src="assets/js/store.js?v=5.4"></script>
-  <script src="assets/js/blog-data.js?v=1.1"></script>
+  <script src="assets/js/store.js?v=5.5"></script>
+  <script src="assets/js/blog-data.js?v=1.2"></script>
   <script src="assets/js/smooth-scroll.js?v=4.7"></script>
   <script src="assets/js/user-profile.js?v=2.1"></script>
-  <script src="assets/js/navbar.js?v=6.6"></script>
+  <script src="assets/js/navbar.js?v=6.7"></script>
   <script>
     let activeBlogTopic = 'all';
 
@@ -82,7 +82,7 @@
       grid.innerHTML = list.map(post => `
         <a href="blog-post.html?slug=${encodeURIComponent(post.slug)}" class="auros-blog-card blog-page-card">
           <div class="auros-blog-media">
-            <img src="${esc(post.img)}" alt="${esc(post.title)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/prod-sofa-walnut.png'">
+            <img src="${esc(post.img)}" alt="${esc(post.title)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/prod-sofa-walnut.webp'">
             <span class="blog-topic-badge">${esc(post.topic)}</span>
           </div>
           <div class="blog-card-body">

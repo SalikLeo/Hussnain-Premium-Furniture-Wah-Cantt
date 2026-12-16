@@ -688,7 +688,7 @@
 
     content.innerHTML = `
       <div class="qv-media-col" style="border-radius: var(--radius-md); overflow: hidden; background: #f6f6f6; aspect-ratio: 1; border: 1px solid var(--border-subtle);">
-        <img src="${safeEsc(product.img || 'assets/images/hero-chair.png')}" alt="${safeEsc(product.name)}" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/hero-chair.png'">
+        <img src="${safeEsc(product.img || 'assets/images/hero-chair.webp')}" alt="${safeEsc(product.name)}" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/hero-chair.webp'">
       </div>
       <div class="qv-info-col" style="display: flex; flex-direction: column; gap: 14px;">
         <span class="qv-category" style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">${safeEsc(product.categoryLabel || product.category)}</span>

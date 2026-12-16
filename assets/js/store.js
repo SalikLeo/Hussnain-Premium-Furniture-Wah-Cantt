@@ -54,7 +54,7 @@ const HPF_CONFIG = {
       shortLabel: 'Sofas',
       icon: 'fa-couch',
       desc: 'Solid walnut and hardwood sofas with soft, breathable bouclé and linen fabric.',
-      image: 'assets/images/prod-sofa-walnut.png',
+      image: 'assets/images/prod-sofa-walnut.webp',
     },
     {
       id: 'dining',
@@ -62,7 +62,7 @@ const HPF_CONFIG = {
       shortLabel: 'Dining',
       icon: 'fa-utensils',
       desc: 'Properly dried solid sheesham dining sets and travertine coffee tables made for family meals.',
-      image: 'assets/images/prod-dining-sheesham.png',
+      image: 'assets/images/prod-dining-sheesham.webp',
     },
     {
       id: 'chairs',
@@ -70,7 +70,7 @@ const HPF_CONFIG = {
       shortLabel: 'Chairs',
       icon: 'fa-chair',
       desc: 'Comfortable lounge chairs, hand-woven cane armchairs, and solid teak counter stools.',
-      image: 'assets/images/hero-chair.png',
+      image: 'assets/images/hero-chair.webp',
     },
     {
       id: 'beds',
@@ -78,7 +78,7 @@ const HPF_CONFIG = {
       shortLabel: 'Bedroom',
       icon: 'fa-bed',
       desc: 'Low-profile solid wood platform beds and fluted oak sideboards with soft-close doors.',
-      image: 'assets/images/prod-bed-chiniot.png',
+      image: 'assets/images/prod-bed-chiniot.webp',
     },
     {
       id: 'lighting',
@@ -86,7 +86,7 @@ const HPF_CONFIG = {
       shortLabel: 'Lighting',
       icon: 'fa-lightbulb',
       desc: 'Warm brushed brass and bentwood lamps to brighten up your living room or bedroom.',
-      image: 'assets/images/prod-lamp-brass.png',
+      image: 'assets/images/prod-lamp-brass.webp',
     },
   ],
 };
@@ -145,10 +145,10 @@ const MASTER_PRODUCTS = [
     oldPrice: 56000,
     rating: 5.0,
     reviews: 34,
-    img: 'assets/images/hero-chair.png',
+    img: 'assets/images/hero-chair.webp',
     images: [
-      'assets/images/hero-chair.png',
-      'assets/images/prod-chair-cane.png',
+      'assets/images/hero-chair.webp',
+      'assets/images/prod-chair-cane.webp',
     ],
     dimensions: '76 cm W × 82 cm D × 74 cm H (Seat Height: 41 cm)',
     sizes: ['Ivory Boucle / Natural Sheesham', 'Warm Oat / Dark Walnut', 'Sand Linen / Smoked Oak'],
@@ -183,10 +183,10 @@ const MASTER_PRODUCTS = [
     oldPrice: 168000,
     rating: 4.9,
     reviews: 42,
-    img: 'assets/images/prod-sofa-walnut.png',
+    img: 'assets/images/prod-sofa-walnut.webp',
     images: [
-      'assets/images/prod-sofa-walnut.png',
-      'assets/images/prod-table-marble.png',
+      'assets/images/prod-sofa-walnut.webp',
+      'assets/images/prod-table-marble.webp',
     ],
     dimensions: '218 cm W × 92 cm D × 78 cm H (Seat Depth: 60 cm)',
     sizes: ['3-Seater · Dark Walnut', '3-Seater · Natural Sheesham', 'L-Sectional · Smoked Oak'],
@@ -221,10 +221,10 @@ const MASTER_PRODUCTS = [
     oldPrice: 27000,
     rating: 4.9,
     reviews: 28,
-    img: 'assets/images/prod-stool-teak.png',
+    img: 'assets/images/prod-stool-teak.webp',
     images: [
-      'assets/images/prod-stool-teak.png',
-      'assets/images/hero-chair.png',
+      'assets/images/prod-stool-teak.webp',
+      'assets/images/hero-chair.webp',
     ],
     dimensions: '42 cm W × 40 cm D × 66 cm H (Counter Height)',
     sizes: ['Counter 66 cm · Natural Teak', 'Bar 76 cm · Dark Walnut', 'Counter 66 cm · Smoked Oak'],
@@ -259,10 +259,10 @@ const MASTER_PRODUCTS = [
     oldPrice: 190000,
     rating: 5.0,
     reviews: 25,
-    img: 'assets/images/prod-dining-sheesham.png',
+    img: 'assets/images/prod-dining-sheesham.webp',
     images: [
-      'assets/images/prod-dining-sheesham.png',
-      'assets/images/prod-chair-cane.png',
+      'assets/images/prod-dining-sheesham.webp',
+      'assets/images/prod-chair-cane.webp',
     ],
     dimensions: '190 cm L × 95 cm W × 76 cm H (6-Seater Set)',
     sizes: ['6-Seater · Natural Sheesham', '8-Seater · Dark Walnut', 'Table Only (190 cm) · Smoked Oak'],
@@ -297,10 +297,10 @@ const MASTER_PRODUCTS = [
     oldPrice: 44500,
     rating: 4.9,
     reviews: 39,
-    img: 'assets/images/prod-chair-cane.png',
+    img: 'assets/images/prod-chair-cane.webp',
     images: [
-      'assets/images/prod-chair-cane.png',
-      'assets/images/hero-chair.png',
+      'assets/images/prod-chair-cane.webp',
+      'assets/images/hero-chair.webp',
     ],
     dimensions: '64 cm W × 68 cm D × 79 cm H (Arm Height: 61 cm)',
     sizes: ['Natural Cane / Dark Walnut', 'Natural Cane / Natural Sheesham', 'Black Cane / Smoked Oak'],
@@ -335,10 +335,10 @@ const MASTER_PRODUCTS = [
     oldPrice: 155000,
     rating: 5.0,
     reviews: 21,
-    img: 'assets/images/prod-bed-chiniot.png',
+    img: 'assets/images/prod-bed-chiniot.webp',
     images: [
-      'assets/images/prod-bed-chiniot.png',
-      'assets/images/prod-sideboard-oak.png',
+      'assets/images/prod-bed-chiniot.webp',
+      'assets/images/prod-sideboard-oak.webp',
     ],
     dimensions: 'King: 198 cm W × 214 cm L × 92 cm Headboard H',
     sizes: ['King (72×78") · Natural Sheesham', 'King (72×78") · Dark Walnut', 'Queen (60×78") · Smoked Oak'],
@@ -373,10 +373,10 @@ const MASTER_PRODUCTS = [
     oldPrice: 22000,
     rating: 4.8,
     reviews: 19,
-    img: 'assets/images/prod-lamp-brass.png',
+    img: 'assets/images/prod-lamp-brass.webp',
     images: [
-      'assets/images/prod-lamp-brass.png',
-      'assets/images/prod-table-marble.png',
+      'assets/images/prod-lamp-brass.webp',
+      'assets/images/prod-table-marble.webp',
     ],
     dimensions: '32 cm Shade Ø × 48 cm H (Cord: 180 cm Braided)',
     sizes: ['Brushed Brass / Dark Walnut', 'Matte Black / Natural Sheesham', 'Brushed Brass / Smoked Oak'],
@@ -411,10 +411,10 @@ const MASTER_PRODUCTS = [
     oldPrice: 102000,
     rating: 4.9,
     reviews: 17,
-    img: 'assets/images/prod-sideboard-oak.png',
+    img: 'assets/images/prod-sideboard-oak.webp',
     images: [
-      'assets/images/prod-sideboard-oak.png',
-      'assets/images/prod-dining-sheesham.png',
+      'assets/images/prod-sideboard-oak.webp',
+      'assets/images/prod-dining-sheesham.webp',
     ],
     dimensions: '160 cm W × 45 cm D × 78 cm H',
     sizes: ['160 cm · Smoked Oak', '160 cm · Natural Sheesham', '190 cm · Dark Walnut'],
@@ -449,10 +449,10 @@ const MASTER_PRODUCTS = [
     oldPrice: 62000,
     rating: 5.0,
     reviews: 23,
-    img: 'assets/images/prod-table-marble.png',
+    img: 'assets/images/prod-table-marble.webp',
     images: [
-      'assets/images/prod-table-marble.png',
-      'assets/images/prod-sofa-walnut.png',
+      'assets/images/prod-table-marble.webp',
+      'assets/images/prod-sofa-walnut.webp',
     ],
     dimensions: '115 cm L × 65 cm W × 38 cm H',
     sizes: ['115 cm · Honed Travertine / Dark Walnut', '115 cm · Honed Travertine / Natural Sheesham', '90 cm Round · Smoked Oak'],
@@ -486,8 +486,8 @@ const MASTER_PRODUCTS = [
     oldPrice: 220000,
     badge: 'Bestseller',
     inStock: true,
-    img: 'assets/images/prod-sofa-walnut.png',
-    gallery: ['assets/images/prod-sofa-walnut.png'],
+    img: 'assets/images/prod-sofa-walnut.webp',
+    gallery: ['assets/images/prod-sofa-walnut.webp'],
     sizes: ['Left Chaise (108 in)', 'Right Chaise (108 in)'],
     tagline: 'Generous corner sectional with kiln-dried Sheesham frame',
     desc: 'Built for spacious Pakistani drawing rooms, with comfortable high-density foam cushions, soft linen fabric, and solid walnut legs.',
@@ -504,8 +504,8 @@ const MASTER_PRODUCTS = [
     oldPrice: null,
     badge: 'New',
     inStock: true,
-    img: 'assets/images/prod-sofa-walnut.png',
-    gallery: ['assets/images/prod-sofa-walnut.png'],
+    img: 'assets/images/prod-sofa-walnut.webp',
+    gallery: ['assets/images/prod-sofa-walnut.webp'],
     sizes: ['Oatmeal Linen', 'Charcoal Velvet'],
     tagline: 'Compact apartment-friendly two-seater in natural walnut',
     desc: 'Compact size for modern lounges and bedrooms, made with strong wood joints and soft, plush back pillows.',
@@ -522,8 +522,8 @@ const MASTER_PRODUCTS = [
     oldPrice: 115000,
     badge: '',
     inStock: true,
-    img: 'assets/images/hero-chair.png',
-    gallery: ['assets/images/hero-chair.png'],
+    img: 'assets/images/hero-chair.webp',
+    gallery: ['assets/images/hero-chair.webp'],
     sizes: ['Ivory Boucle', 'Warm Sand'],
     tagline: 'Clean low daybed with soft bolster pillow',
     desc: 'A handy lounge piece for living rooms or studies, upholstered in soft bouclé fabric over a solid teak base.',
@@ -540,8 +540,8 @@ const MASTER_PRODUCTS = [
     oldPrice: null,
     badge: '',
     inStock: true,
-    img: 'assets/images/prod-sofa-walnut.png',
-    gallery: ['assets/images/prod-sofa-walnut.png'],
+    img: 'assets/images/prod-sofa-walnut.webp',
+    gallery: ['assets/images/prod-sofa-walnut.webp'],
     sizes: ['Forest Moss', 'Warm Taupe'],
     tagline: 'Clean-lined 3-seater with recessed solid oak legs',
     desc: 'Comfortable seat depth and supportive back cushions make this a great everyday sofa for modern Pakistani homes.',
@@ -559,8 +559,8 @@ const MASTER_PRODUCTS = [
     oldPrice: 135000,
     badge: 'New',
     inStock: true,
-    img: 'assets/images/prod-dining-sheesham.png',
-    gallery: ['assets/images/prod-dining-sheesham.png'],
+    img: 'assets/images/prod-dining-sheesham.webp',
+    gallery: ['assets/images/prod-dining-sheesham.webp'],
     sizes: ['4-Seater (48 in)', '6-Seater (54 in)'],
     tagline: 'Round solid Sheesham dining table',
     desc: 'Round seating makes family meals easy and warm. Finished with hand-rubbed matte beeswax to show off the natural rosewood grain.',
@@ -577,8 +577,8 @@ const MASTER_PRODUCTS = [
     oldPrice: null,
     badge: '',
     inStock: true,
-    img: 'assets/images/prod-sideboard-oak.png',
-    gallery: ['assets/images/prod-sideboard-oak.png'],
+    img: 'assets/images/prod-sideboard-oak.webp',
+    gallery: ['assets/images/prod-sideboard-oak.webp'],
     sizes: ['48 in Wide', '60 in Wide'],
     tagline: 'Slim foyer console with twin soft-close drawers',
     desc: 'Designed for hallways and behind sofas, pairing warm walnut veneer with solid brass drawer pulls.',
@@ -595,8 +595,8 @@ const MASTER_PRODUCTS = [
     oldPrice: 215000,
     badge: 'Bestseller',
     inStock: true,
-    img: 'assets/images/prod-dining-sheesham.png',
-    gallery: ['assets/images/prod-dining-sheesham.png'],
+    img: 'assets/images/prod-dining-sheesham.webp',
+    gallery: ['assets/images/prod-dining-sheesham.webp'],
     sizes: ['8-Seater (84 in)', '10-Seater (96 in)'],
     tagline: 'Grand family dining table with chamfered edge profile',
     desc: 'Handmade from thick, properly dried Sheesham wood and sealed with a heat- and spill-resistant matte finish.',
@@ -614,8 +614,8 @@ const MASTER_PRODUCTS = [
     oldPrice: null,
     badge: '',
     inStock: true,
-    img: 'assets/images/prod-chair-cane.png',
-    gallery: ['assets/images/prod-chair-cane.png'],
+    img: 'assets/images/prod-chair-cane.webp',
+    gallery: ['assets/images/prod-chair-cane.webp'],
     sizes: ['Natural Ash', 'Dark Walnut'],
     tagline: 'Steam-bent backrest with upholstered linen seat',
     desc: 'Curved solid wood backrest gives comfortable support for long dinners while keeping a light, clean look.',
@@ -632,8 +632,8 @@ const MASTER_PRODUCTS = [
     oldPrice: 32000,
     badge: 'New',
     inStock: true,
-    img: 'assets/images/prod-stool-teak.png',
-    gallery: ['assets/images/prod-stool-teak.png'],
+    img: 'assets/images/prod-stool-teak.webp',
+    gallery: ['assets/images/prod-stool-teak.webp'],
     sizes: ['Counter (26 in)', 'Bar (30 in)'],
     tagline: 'Full-grain saddle leather seat on solid teak legs',
     desc: 'Built for kitchen islands and home bars with a brushed brass footrest and hand-stitched leather saddle.',
@@ -650,8 +650,8 @@ const MASTER_PRODUCTS = [
     oldPrice: null,
     badge: '',
     inStock: true,
-    img: 'assets/images/hero-chair.png',
-    gallery: ['assets/images/hero-chair.png'],
+    img: 'assets/images/hero-chair.webp',
+    gallery: ['assets/images/hero-chair.webp'],
     sizes: ['18 in Round'],
     tagline: 'Compact cylindrical footstool and extra seating',
     desc: 'Plush ivory boucle wrapped around a kiln-dried timber core with recessed walnut plinth.',
@@ -669,8 +669,8 @@ const MASTER_PRODUCTS = [
     oldPrice: null,
     badge: '',
     inStock: true,
-    img: 'assets/images/prod-sideboard-oak.png',
-    gallery: ['assets/images/prod-sideboard-oak.png'],
+    img: 'assets/images/prod-sideboard-oak.webp',
+    gallery: ['assets/images/prod-sideboard-oak.webp'],
     sizes: ['Single Drawer', 'Two Drawers'],
     tagline: 'Fluted walnut nightstand with recessed cable pass-through',
     desc: 'Clean bedside storage with soft-close drawers and a chamfered solid wood top.',
@@ -687,8 +687,8 @@ const MASTER_PRODUCTS = [
     oldPrice: 110000,
     badge: 'New',
     inStock: true,
-    img: 'assets/images/prod-sideboard-oak.png',
-    gallery: ['assets/images/prod-sideboard-oak.png'],
+    img: 'assets/images/prod-sideboard-oak.webp',
+    gallery: ['assets/images/prod-sideboard-oak.webp'],
     sizes: ['6-Drawer (56 in)'],
     tagline: 'Wide bedroom dresser with finger-pull timber fronts',
     desc: 'Plenty of bedroom storage made from properly dried oak wood with strong, smooth-sliding drawers.',
@@ -705,8 +705,8 @@ const MASTER_PRODUCTS = [
     oldPrice: null,
     badge: '',
     inStock: true,
-    img: 'assets/images/prod-bed-chiniot.png',
-    gallery: ['assets/images/prod-bed-chiniot.png'],
+    img: 'assets/images/prod-bed-chiniot.webp',
+    gallery: ['assets/images/prod-bed-chiniot.webp'],
     sizes: ['King (72 × 78 in)', 'Queen (60 × 78 in)'],
     tagline: 'Floating-effect solid Sheesham frame with linen headboard',
     desc: 'Strong traditional solid woodwork paired with a clean, low-profile modern look.',
@@ -724,8 +724,8 @@ const MASTER_PRODUCTS = [
     oldPrice: 38000,
     badge: 'Bestseller',
     inStock: true,
-    img: 'assets/images/prod-lamp-brass.png',
-    gallery: ['assets/images/prod-lamp-brass.png'],
+    img: 'assets/images/prod-lamp-brass.webp',
+    gallery: ['assets/images/prod-lamp-brass.webp'],
     sizes: ['Matte Black / Brass'],
     tagline: 'Slender standing floor lamp with warm diffused LED halo',
     desc: 'Cast-iron weighted base with a slim brushed brass stem and warm 2700K dimmable glow.',
@@ -742,8 +742,8 @@ const MASTER_PRODUCTS = [
     oldPrice: null,
     badge: 'New',
     inStock: true,
-    img: 'assets/images/banner-craft.png',
-    gallery: ['assets/images/banner-craft.png'],
+    img: 'assets/images/banner-craft.webp',
+    gallery: ['assets/images/banner-craft.webp'],
     sizes: ['16 in Shade', '22 in Shade'],
     tagline: 'Hand-layered walnut veneer pendant light',
     desc: 'Gives off a soft, glare-free warm glow over dining tables and kitchen islands.',
@@ -760,8 +760,8 @@ const MASTER_PRODUCTS = [
     oldPrice: null,
     badge: '',
     inStock: true,
-    img: 'assets/images/prod-lamp-brass.png',
-    gallery: ['assets/images/prod-lamp-brass.png'],
+    img: 'assets/images/prod-lamp-brass.webp',
+    gallery: ['assets/images/prod-lamp-brass.webp'],
     sizes: ['Single Sconce'],
     tagline: 'Minimalist bedside or hallway wall lamp',
     desc: 'Frosted opal glass globe paired with a solid turned brass backplate.',
@@ -778,8 +778,8 @@ const MASTER_PRODUCTS = [
     oldPrice: null,
     badge: '',
     inStock: true,
-    img: 'assets/images/prod-table-marble.png',
-    gallery: ['assets/images/prod-table-marble.png'],
+    img: 'assets/images/prod-table-marble.webp',
+    gallery: ['assets/images/prod-table-marble.webp'],
     sizes: ['12 in Dia'],
     tagline: 'Sculpted natural stone bowl for coffee & dining tables',
     desc: 'Hand-turned from a single block of natural travertine with a softly honed matte surface.',
@@ -804,7 +804,7 @@ function getStoreCategories() {
             shortLabel: name,
             icon: c.icon || (def && def.icon) || 'fa-couch',
             desc: c.desc || (def && def.desc) || '',
-            image: c.image || (def && def.image) || 'assets/images/prod-sofa-walnut.png',
+            image: c.image || (def && def.image) || 'assets/images/prod-sofa-walnut.webp',
           };
         });
       }
@@ -1153,7 +1153,7 @@ function animateFlyToCart(triggerEl, imgSrc) {
     });
 
     const img = document.createElement('img');
-    img.src = imgSrc || (sourceImg ? sourceImg.src : 'assets/images/prod-sofa-walnut.png');
+    img.src = imgSrc || (sourceImg ? sourceImg.src : 'assets/images/prod-sofa-walnut.webp');
     img.alt = '';
     Object.assign(img.style, {
       width: '100%',
@@ -1361,7 +1361,7 @@ function animateFlyToFloatingCart(sourceElement, imgSrc) {
 
   const flyer = document.createElement('div');
   flyer.className = 'cart-flyer';
-  flyer.innerHTML = `<img src="${escapeHtml(imgSrc || 'assets/images/hero-chair.png')}" alt="Flying to bag" onerror="this.src='assets/images/hero-chair.png'">`;
+  flyer.innerHTML = `<img src="${escapeHtml(imgSrc || 'assets/images/hero-chair.webp')}" alt="Flying to bag" onerror="this.src='assets/images/hero-chair.webp'">`;
 
   flyer.style.top = `${startRect.top + startRect.height / 2 - 28}px`;
   flyer.style.left = `${startRect.left + startRect.width / 2 - 28}px`;
@@ -1496,7 +1496,7 @@ function renderCartDrawer() {
   const itemsHtml = cart.map((item, index) => `
     <div style="display: grid; grid-template-columns: 80px 1fr; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 18px;">
       <a href="product.html?id=${encodeURIComponent(item.id)}" style="width: 80px; height: 80px; border-radius: var(--radius-md); overflow: hidden; background: #f6f6f6; border: 1px solid var(--border-subtle); display: block;">
-        <img src="${escapeHtml(item.img || item.image || 'assets/images/hero-chair.png')}" alt="${escapeHtml(item.name)}" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/hero-chair.png'">
+        <img src="${escapeHtml(item.img || item.image || 'assets/images/hero-chair.webp')}" alt="${escapeHtml(item.name)}" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/hero-chair.webp'">
       </a>
       <div style="display: flex; flex-direction: column;">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
@@ -1593,7 +1593,7 @@ function renderSearchResults(query) {
 
   resContainer.innerHTML = matches.map(p => `
     <a href="product.html?id=${encodeURIComponent(p.id)}" class="glass-card" style="display: flex; align-items: center; gap: 16px; padding: 12px 18px; margin-bottom: 8px;" onclick="closeSearchModal()">
-      <img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.name)}" style="width: 52px; height: 52px; border-radius: var(--radius-sm); object-fit: cover;" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/hero-chair.png'">
+      <img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.name)}" style="width: 52px; height: 52px; border-radius: var(--radius-sm); object-fit: cover;" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/hero-chair.webp'">
       <div style="flex: 1;">
         <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">${escapeHtml(p.categoryLabel)}</div>
         <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; color: var(--text-pure);">${escapeHtml(p.name)}</div>
@@ -1603,6 +1603,19 @@ function renderSearchResults(query) {
     </a>
   `).join('');
 }
+
+/* ── Auto-migrate legacy cached .png asset paths to optimized .webp ── */
+(function migrateCachedPngAssetsToWebp() {
+  try {
+    const LEGACY_PNG_RE = /(assets\/images\/(?:banner-craft|hero-chair|prod-bed-chiniot|prod-chair-cane|prod-dining-sheesham|prod-lamp-brass|prod-sideboard-oak|prod-sofa-walnut|prod-stool-teak|prod-table-marble))\.png/gi;
+    ['hpf_catalog_products', 'hpf_catalog_categories', 'hpf_cart', 'hpf_wishlist', 'hpf_orders'].forEach((key) => {
+      const raw = localStorage.getItem(key);
+      if (raw && LEGACY_PNG_RE.test(raw)) {
+        localStorage.setItem(key, raw.replace(LEGACY_PNG_RE, '$1.webp'));
+      }
+    });
+  } catch (e) {}
+})();
 
 /* ── DOM Init ── */
 document.addEventListener('DOMContentLoaded', () => {

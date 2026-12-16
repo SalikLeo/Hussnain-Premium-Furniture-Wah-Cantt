@@ -6,6 +6,7 @@
   <title>HUSSNAIN. — Hussnain Premium Furniture | Solid Wood &amp; Minimal Living</title>
   <meta name="description" content="Hussnain Premium Furniture in Wah Cantt. Solid walnut sofas, sheesham dining tables, lounge chairs, beds, and brass lamps.">
   <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="preload" as="image" href="assets/images/hero-chair.webp" fetchpriority="high">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -22,8 +23,8 @@
 
     <!-- Subtle Full-Hero Ambient Product Photo Backdrop (13% visibility) -->
     <div class="ms-bg-photo-wrap" aria-hidden="true">
-      <img id="msBgPhotoA" class="ms-bg-photo is-active" src="assets/images/hero-chair.png" alt="">
-      <img id="msBgPhotoB" class="ms-bg-photo" src="assets/images/hero-chair.png" alt="">
+      <img id="msBgPhotoA" class="ms-bg-photo is-active" src="assets/images/hero-chair.webp" alt="">
+      <img id="msBgPhotoB" class="ms-bg-photo" src="assets/images/hero-chair.webp" alt="">
     </div>
 
     <!-- Subtle Ambient Light Orbs -->
@@ -66,8 +67,8 @@
         <div class="ms-mobile-word" id="msMobileWord" aria-hidden="true">LOUNGE</div>
         <div class="auros-hero-stage" id="msHeroStage">
           <a href="product.html?id=hpf-chiato-chair-01" class="auros-hero-circle" id="heroCircleStage" aria-label="View Chiato Boucle Lounge Chair" title="View Chiato Boucle Lounge Chair">
-            <img id="heroImgA" class="hero-swap-img is-active" src="assets/images/hero-chair.png" alt="Chiato Boucle Lounge Chair" fetchpriority="high">
-            <img id="heroImgB" class="hero-swap-img" src="assets/images/hero-chair.png" alt="" aria-hidden="true">
+            <img id="heroImgA" class="hero-swap-img is-active" src="assets/images/hero-chair.webp" alt="Chiato Boucle Lounge Chair" fetchpriority="high">
+            <img id="heroImgB" class="hero-swap-img" src="assets/images/hero-chair.webp" alt="" aria-hidden="true">
           </a>
 
           <!-- Floating Active Product Tag -->
@@ -151,7 +152,7 @@
         <!-- Large Left Featured Card -->
         <a href="shop.html" class="auros-bento-featured" id="newDesignFeatured">
           <div class="auros-bento-featured-media">
-            <img src="assets/images/prod-sofa-walnut.png" alt="All Furniture" id="newDesignFeaturedImg" loading="lazy" decoding="async">
+            <img src="assets/images/prod-sofa-walnut.webp" alt="All Furniture" id="newDesignFeaturedImg" loading="lazy" decoding="async">
           </div>
           <div class="auros-bento-featured-label">
             <div>
@@ -175,7 +176,7 @@
     <div class="site-container">
       <div class="auros-promo-banner">
         <div class="auros-promo-media">
-          <img src="assets/images/banner-craft.png" alt="Handmade Solid Wood Furniture" loading="lazy" decoding="async">
+          <img src="assets/images/banner-craft.webp" alt="Handmade Solid Wood Furniture" loading="lazy" decoding="async">
         </div>
         <div class="auros-promo-copy">
           <span class="auros-promo-eyebrow">WAH CANTT WORKSHOP</span>
@@ -206,7 +207,7 @@
       <div class="auros-blog-grid">
         <a href="blog-post.html?slug=seasoned-sheesham-wood" class="auros-blog-card blog-page-card">
           <div class="auros-blog-media">
-            <img src="assets/images/prod-dining-sheesham.png" alt="Seasoned Sheesham Wood" loading="lazy" decoding="async">
+            <img src="assets/images/prod-dining-sheesham.webp" alt="Seasoned Sheesham Wood" loading="lazy" decoding="async">
             <span class="blog-topic-badge">Wood &amp; Craft</span>
           </div>
           <div class="blog-card-body">
@@ -219,7 +220,7 @@
 
         <a href="blog-post.html?slug=minimalist-pakistani-living" class="auros-blog-card blog-page-card">
           <div class="auros-blog-media">
-            <img src="assets/images/prod-sofa-walnut.png" alt="Clean &amp; Modern Pakistani Living Rooms" loading="lazy" decoding="async">
+            <img src="assets/images/prod-sofa-walnut.webp" alt="Clean &amp; Modern Pakistani Living Rooms" loading="lazy" decoding="async">
             <span class="blog-topic-badge">Home Tips</span>
           </div>
           <div class="blog-card-body">
@@ -232,7 +233,7 @@
 
         <a href="blog-post.html?slug=caring-for-solid-walnut" class="auros-blog-card blog-page-card">
           <div class="auros-blog-media">
-            <img src="assets/images/prod-sideboard-oak.png" alt="Caring for Solid Walnut" loading="lazy" decoding="async">
+            <img src="assets/images/prod-sideboard-oak.webp" alt="Caring for Solid Walnut" loading="lazy" decoding="async">
             <span class="blog-topic-badge">Care Guide</span>
           </div>
           <div class="blog-card-body">
@@ -292,10 +293,10 @@
   </section>
 
   <!-- Scripts -->
-  <script src="assets/js/store.js?v=5.4"></script>
+  <script src="assets/js/store.js?v=5.5"></script>
   <script src="assets/js/smooth-scroll.js?v=4.7"></script>
   <script src="assets/js/user-profile.js?v=2.1"></script>
-  <script src="assets/js/navbar.js?v=6.6"></script>
+  <script src="assets/js/navbar.js?v=6.7"></script>
   <script>
     let activeNewDesignCat = 'all';
 
@@ -309,7 +310,7 @@
         <article class="auros-product-card" data-product-id="${safeId}">
           <div class="auros-product-media">
             <a href="product.html?id=${encodeURIComponent(p.id)}" style="display:block;width:100%;height:100%;">
-              <img src="${safeImg}" alt="${safeName}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/prod-sofa-walnut.png'">
+              <img src="${safeImg}" alt="${safeName}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/prod-sofa-walnut.webp'">
             </a>
             <button type="button" class="auros-wish-btn ${wished ? 'active' : ''}" onclick="handleHomeWish('${safeId}', this)" aria-label="Save to Wishlist">
               <i class="${wished ? 'fas' : 'far'} fa-heart"></i>
@@ -362,15 +363,15 @@
       const storeCats = typeof getStoreCategories === 'function' ? getStoreCategories() : [];
       const matchedCat = storeCats.find(c => c.id === cat);
       const meta = cat === 'all'
-        ? { title: 'All', img: 'assets/images/prod-sofa-walnut.png', href: 'shop.html' }
+        ? { title: 'All', img: 'assets/images/prod-sofa-walnut.webp', href: 'shop.html' }
         : {
             title: (matchedCat && matchedCat.label) ? matchedCat.label : cat,
-            img: (matchedCat && matchedCat.image) ? matchedCat.image : 'assets/images/prod-sofa-walnut.png',
+            img: (matchedCat && matchedCat.image) ? matchedCat.image : 'assets/images/prod-sofa-walnut.webp',
             href: `shop.html?cat=${encodeURIComponent(cat)}`,
           };
       if (featLink) featLink.href = meta.href;
       if (featImg) {
-        featImg.onerror = function () { this.onerror = null; this.src = 'assets/images/prod-sofa-walnut.png'; };
+        featImg.onerror = function () { this.onerror = null; this.src = 'assets/images/prod-sofa-walnut.webp'; };
         featImg.src = (filtered[0] && cat !== 'all') ? filtered[0].img : meta.img;
         featImg.alt = meta.title;
       }
@@ -399,7 +400,7 @@
 
       const ranked = storeCats.map(cat => {
         const matches = products.filter(p => p.category === cat.id || p.subcategory === cat.id);
-        const firstImg = (matches.find(p => p.img)?.img) || cat.image || 'assets/images/prod-sofa-walnut.png';
+        const firstImg = (matches.find(p => p.img)?.img) || cat.image || 'assets/images/prod-sofa-walnut.webp';
         return {
           id: cat.id,
           label: cat.label || cat.name || cat.id,
@@ -411,7 +412,7 @@
       grid.innerHTML = ranked.map(cat => `
         <a href="shop.html?cat=${encodeURIComponent(cat.id)}" class="auros-cat-card" data-cat-id="${esc(cat.id)}">
           <div class="auros-cat-media">
-            <img src="${esc(cat.img)}" alt="${esc(cat.label)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/prod-sofa-walnut.png'">
+            <img src="${esc(cat.img)}" alt="${esc(cat.label)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/prod-sofa-walnut.webp'">
           </div>
           <div class="auros-cat-meta">
             <div>
@@ -523,22 +524,22 @@
           {
             word: 'LOUNGE',
             bg: 'linear-gradient(125deg, #d4eae6 0%, #9ec8c1 52%, #689f97 100%)',
-            product: findProd('chairs', { id: 'hpf-chiato-chair-01', name: 'Chiato Boucle Lounge Chair', price: 48500, img: 'assets/images/hero-chair.png' })
+            product: findProd('chairs', { id: 'hpf-chiato-chair-01', name: 'Chiato Boucle Lounge Chair', price: 48500, img: 'assets/images/hero-chair.webp' })
           },
           {
             word: 'SOFAS',
             bg: 'linear-gradient(125deg, #efe0cc 0%, #d2b28b 52%, #ad8356 100%)',
-            product: findProd('sofas', { id: 'hpf-miro-sofa-01', name: 'Miro 3-Seater Walnut Sofa', price: 145000, img: 'assets/images/prod-sofa-walnut.png' })
+            product: findProd('sofas', { id: 'hpf-miro-sofa-01', name: 'Miro 3-Seater Walnut Sofa', price: 145000, img: 'assets/images/prod-sofa-walnut.webp' })
           },
           {
             word: 'DINING',
             bg: 'linear-gradient(125deg, #f3d6ce 0%, #ddaa9b 52%, #be7e6e 100%)',
-            product: findProd('dining', { id: 'hpf-chiniot-dining-01', name: 'Solid Sheesham Dining Set', price: 165000, img: 'assets/images/prod-dining-sheesham.png' })
+            product: findProd('dining', { id: 'hpf-chiniot-dining-01', name: 'Solid Sheesham Dining Set', price: 165000, img: 'assets/images/prod-dining-sheesham.webp' })
           },
           {
             word: 'BEDROOM',
             bg: 'linear-gradient(125deg, #d3e5ef 0%, #9fc0d3 52%, #6f97b0 100%)',
-            product: findProd('beds', { id: 'hpf-chiniot-canopy-bed-05', name: 'Solid Wood Minimalist King Bed', price: 135000, img: 'assets/images/prod-bed-chiniot.png' })
+            product: findProd('beds', { id: 'hpf-chiniot-canopy-bed-05', name: 'Solid Wood Minimalist King Bed', price: 135000, img: 'assets/images/prod-bed-chiniot.webp' })
           }
         ];
 

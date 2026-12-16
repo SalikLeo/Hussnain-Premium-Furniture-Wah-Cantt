@@ -29,7 +29,7 @@
         <!-- Gallery Column -->
         <div class="pdp-gallery-sticky reveal-zoom">
           <div class="pdp-main-image">
-            <img src="assets/images/prod-sofa-walnut.png" alt="Hussnain Premium Furniture" id="pdpMainImg" fetchpriority="high">
+            <img src="assets/images/prod-sofa-walnut.webp" alt="Hussnain Premium Furniture" id="pdpMainImg" fetchpriority="high">
             <span class="pdp-zoom-badge" aria-hidden="true"><i class="fas fa-search-plus"></i> Hover to zoom</span>
           </div>
           <div class="pdp-thumb-strip" id="pdpThumbStrip">
@@ -173,10 +173,10 @@
     </div>
   </div>
 
-  <script src="assets/js/store.js?v=5.4"></script>
+  <script src="assets/js/store.js?v=5.5"></script>
   <script src="assets/js/smooth-scroll.js?v=4.7"></script>
   <script src="assets/js/user-profile.js?v=2.1"></script>
-  <script src="assets/js/navbar.js?v=6.6"></script>
+  <script src="assets/js/navbar.js?v=6.7"></script>
   <script>
     let currentProduct = null;
     let selectedSize = '';
@@ -247,8 +247,8 @@
       if (descEl) descEl.textContent = currentProduct.desc || '';
       const mainImgEl = document.getElementById('pdpMainImg');
       if (mainImgEl) {
-        mainImgEl.onerror = function () { this.onerror = null; this.src = 'assets/images/hero-chair.png'; };
-        mainImgEl.src = currentProduct.img || 'assets/images/hero-chair.png';
+        mainImgEl.onerror = function () { this.onerror = null; this.src = 'assets/images/hero-chair.webp'; };
+        mainImgEl.src = currentProduct.img || 'assets/images/hero-chair.webp';
         mainImgEl.alt = currentProduct.name;
       }
 
@@ -256,7 +256,7 @@
       const thumbStrip = document.getElementById('pdpThumbStrip');
       const allImgs = (currentProduct.images && currentProduct.images.length > 0)
         ? currentProduct.images
-        : (currentProduct.gallery && currentProduct.gallery.length > 0 ? currentProduct.gallery : [currentProduct.img || 'assets/images/hero-chair.png']);
+        : (currentProduct.gallery && currentProduct.gallery.length > 0 ? currentProduct.gallery : [currentProduct.img || 'assets/images/hero-chair.webp']);
 
       if (thumbStrip) {
         if (allImgs.length > 1) {
@@ -265,7 +265,7 @@
             const safeSrc = escapeHtml(src);
             return `
             <div class="pdp-thumb ${idx === 0 ? 'active' : ''}" onclick="swapPdpImage('${safeSrc}', this)">
-              <img src="${safeSrc}" alt="Thumbnail ${idx + 1}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/prod-sofa-walnut.png'">
+              <img src="${safeSrc}" alt="Thumbnail ${idx + 1}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/prod-sofa-walnut.webp'">
             </div>
           `;
           }).join('');
@@ -440,7 +440,7 @@
         <div class="product-card reveal-zoom-up stagger-${idx + 1} ${isOutOfStock ? 'is-out-of-stock' : ''}" data-product-id="${safeId}">
           <div class="product-card-media">
             <a href="product.html?id=${encodeURIComponent(p.id)}">
-              <img src="${safeImg}" alt="${safeName}" class="product-card-img" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/prod-sofa-walnut.png'">
+              <img src="${safeImg}" alt="${safeName}" class="product-card-img" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/prod-sofa-walnut.webp'">
             </a>
             ${isOutOfStock ? '<span class="stock-badge-overlay">Out of Stock</span>' : ''}
             <button class="product-card-wish ${isInWishlist(p.id) ? 'active' : ''}" onclick="handleWishToggle('${safeId}', this)" aria-label="Save to Wishlist">

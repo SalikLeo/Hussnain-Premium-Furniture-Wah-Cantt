@@ -3629,15 +3629,15 @@ function aggregateItemSales(scopedOrders) {
 
         let img = catalogProd ? catalogProd.img : '';
         if (!img) {
-          if (lowerName.includes('sofa') || lowerName.includes('couch')) img = 'assets/images/prod-sofa-walnut.png';
-          else if (lowerName.includes('dining')) img = 'assets/images/prod-dining-sheesham.png';
-          else if (lowerName.includes('table')) img = 'assets/images/prod-table-marble.png';
-          else if (lowerName.includes('stool')) img = 'assets/images/prod-stool-teak.png';
-          else if (lowerName.includes('chair') || lowerName.includes('lounge')) img = 'assets/images/prod-chair-cane.png';
-          else if (lowerName.includes('bed')) img = 'assets/images/prod-bed-chiniot.png';
-          else if (lowerName.includes('lamp') || lowerName.includes('light')) img = 'assets/images/prod-lamp-brass.png';
-          else if (lowerName.includes('sideboard') || lowerName.includes('credenza')) img = 'assets/images/prod-sideboard-oak.png';
-          else img = 'assets/images/prod-sofa-walnut.png';
+          if (lowerName.includes('sofa') || lowerName.includes('couch')) img = 'assets/images/prod-sofa-walnut.webp';
+          else if (lowerName.includes('dining')) img = 'assets/images/prod-dining-sheesham.webp';
+          else if (lowerName.includes('table')) img = 'assets/images/prod-table-marble.webp';
+          else if (lowerName.includes('stool')) img = 'assets/images/prod-stool-teak.webp';
+          else if (lowerName.includes('chair') || lowerName.includes('lounge')) img = 'assets/images/prod-chair-cane.webp';
+          else if (lowerName.includes('bed')) img = 'assets/images/prod-bed-chiniot.webp';
+          else if (lowerName.includes('lamp') || lowerName.includes('light')) img = 'assets/images/prod-lamp-brass.webp';
+          else if (lowerName.includes('sideboard') || lowerName.includes('credenza')) img = 'assets/images/prod-sideboard-oak.webp';
+          else img = 'assets/images/prod-sofa-walnut.webp';
         }
 
         const category = catalogProd ? catalogProd.categoryLabel || catalogProd.category : 'Solid Wood Furniture';
@@ -4568,7 +4568,20 @@ function loadVariantPreset(type) {
 // ── SIMPLE UPLOAD PRODUCT VIEW ──────────────────────────────────────
 let uploadedProductImages = [];
 
-function compressImageToDataUrl(file, maxDim = 1000) {
+function formatBytesCompact(bytes) {
+  if (!bytes || bytes < 1024) return `${bytes || 0} B`;
+  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function estimateDataUrlBytes(dataUrl) {
+  if (!dataUrl || typeof dataUrl !== 'string') return 0;
+  const idx = dataUrl.indexOf(',');
+  const base64 = idx >= 0 ? dataUrl.slice(idx + 1) : dataUrl;
+  return Math.round((base64.length * 3) / 4);
+}
+
+function compressImageToDataUrl(file, maxDim = 1200, maxTargetBytes = 180 * 1024) {
   return new Promise((resolve) => {
     const reader = new FileReader();
     reader.onload = (ev) => {
@@ -4581,8 +4594,42 @@ function compressImageToDataUrl(file, maxDim = 1000) {
         canvas.width = w;
         canvas.height = h;
         const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
         ctx.drawImage(img, 0, 0, w, h);
-        resolve(canvas.toDataURL('image/jpeg', 0.85));
+
+        // Prefer WebP when supported by browser, with automatic JPEG fallback
+        let mime = 'image/webp';
+        let best = canvas.toDataURL('image/webp', 0.82);
+        if (!best || !best.startsWith('data:image/webp')) {
+          mime = 'image/jpeg';
+          best = canvas.toDataURL('image/jpeg', 0.82);
+        }
+
+        // Step down quality smoothly if still larger than target byte budget
+        const qualities = [0.74, 0.66, 0.58];
+        for (const q of qualities) {
+          if (estimateDataUrlBytes(best) <= maxTargetBytes) break;
+          best = canvas.toDataURL(mime, q);
+        }
+
+        // If still large (very detailed photo), downscale slightly to 900px
+        if (estimateDataUrlBytes(best) > maxTargetBytes * 1.4 && Math.max(w, h) > 900) {
+          const s2 = 900 / Math.max(w, h);
+          canvas.width = Math.max(1, Math.round(w * s2));
+          canvas.height = Math.max(1, Math.round(h * s2));
+          const ctx2 = canvas.getContext('2d');
+          ctx2.imageSmoothingEnabled = true;
+          ctx2.imageSmoothingQuality = 'high';
+          ctx2.fillStyle = '#ffffff';
+          ctx2.fillRect(0, 0, canvas.width, canvas.height);
+          ctx2.drawImage(img, 0, 0, canvas.width, canvas.height);
+          best = canvas.toDataURL(mime, 0.72);
+        }
+
+        resolve(best);
       };
       img.onerror = () => resolve(ev.target.result);
       img.src = ev.target.result;
@@ -4594,12 +4641,21 @@ function compressImageToDataUrl(file, maxDim = 1000) {
 async function handleSimpleImageUpload(e) {
   const files = Array.from(e.target?.files || []);
   if (!files.length) return;
+  let totalBefore = 0;
+  let totalAfter = 0;
+  let count = 0;
   for (const f of files) {
     if (!f.type.startsWith('image/')) continue;
+    totalBefore += f.size || 0;
     const dataUrl = await compressImageToDataUrl(f);
+    totalAfter += estimateDataUrlBytes(dataUrl);
     uploadedProductImages.push(dataUrl);
+    count++;
   }
   renderUploadedImagePreviews();
+  if (count > 0 && typeof showAdminToast === 'function') {
+    showAdminToast(`Optimized ${count} image${count === 1 ? '' : 's'}: ${formatBytesCompact(totalBefore)} → ${formatBytesCompact(totalAfter)}`, 'success');
+  }
   e.target.value = '';
 }
 
@@ -4782,12 +4838,12 @@ function openProductModal(productId = null) {
     if (priceInput) priceInput.value = '';
     if (oldPriceInput) oldPriceInput.value = '';
     if (sizesInput) sizesInput.value = 'Natural Sheesham, Dark Walnut';
-    if (imgUrlInput) imgUrlInput.value = 'assets/images/prod-sofa-walnut.png';
+    if (imgUrlInput) imgUrlInput.value = 'assets/images/prod-sofa-walnut.webp';
     if (taglineInput) taglineInput.value = '';
     if (descInput) descInput.value = '';
 
     if (previewBox) {
-      previewBox.innerHTML = `<img src="assets/images/prod-sofa-walnut.png" alt="Preview" style="width: 100%; height: 100%; object-fit: cover;">`;
+      previewBox.innerHTML = `<img src="assets/images/prod-sofa-walnut.webp" alt="Preview" style="width: 100%; height: 100%; object-fit: cover;">`;
     }
 
     setProductPricingMode('simple');
@@ -4802,25 +4858,26 @@ function closeProductModal() {
   if (modal) modal.classList.remove('open');
 }
 
-function handleProductImageFile(e) {
+async function handleProductImageFile(e) {
   const file = e.target?.files?.[0];
-  if (!file) return;
+  if (!file || !file.type.startsWith('image/')) return;
 
-  const reader = new FileReader();
-  reader.onload = (event) => {
-    const dataUrl = event.target.result;
-    const urlInput = document.getElementById('prodImageUrlInput');
-    if (urlInput) urlInput.value = dataUrl;
-    updateProductImagePreview(dataUrl);
-  };
-  reader.readAsDataURL(file);
+  const beforeBytes = file.size || 0;
+  const dataUrl = await compressImageToDataUrl(file);
+  const afterBytes = estimateDataUrlBytes(dataUrl);
+  const urlInput = document.getElementById('prodImageUrlInput');
+  if (urlInput) urlInput.value = dataUrl;
+  updateProductImagePreview(dataUrl);
+  if (typeof showAdminToast === 'function') {
+    showAdminToast(`Image optimized: ${formatBytesCompact(beforeBytes)} → ${formatBytesCompact(afterBytes)}`, 'success');
+  }
 }
 
 function updateProductImagePreview(url) {
   const previewBox = document.getElementById('productModalImgPreview');
   if (!previewBox) return;
   if (url && url.trim()) {
-    previewBox.innerHTML = `<img src="${escapeHtml(url.trim())}" alt="Preview" onerror="this.onerror=null; this.src='assets/images/prod-sofa-walnut.png'" style="width: 100%; height: 100%; object-fit: cover;">`;
+    previewBox.innerHTML = `<img src="${escapeHtml(url.trim())}" alt="Preview" onerror="this.onerror=null; this.src='assets/images/prod-sofa-walnut.webp'" style="width: 100%; height: 100%; object-fit: cover;">`;
   } else {
     previewBox.innerHTML = `<i class="fas fa-image" style="color: var(--text-muted); font-size: 1.5rem;"></i>`;
   }
@@ -4833,7 +4890,7 @@ function handleProductFormSubmit(e) {
   const name = document.getElementById('prodNameInput')?.value.trim();
   const category = document.getElementById('prodCategorySelect')?.value || 'sofas';
     const mode = currentProductPricingMode;
-  const img = document.getElementById('prodImageUrlInput')?.value.trim() || 'assets/images/prod-sofa-walnut.png';
+  const img = document.getElementById('prodImageUrlInput')?.value.trim() || 'assets/images/prod-sofa-walnut.webp';
   const tagline = document.getElementById('prodTaglineInput')?.value.trim();
   const desc = document.getElementById('prodDescInput')?.value.trim();
 
