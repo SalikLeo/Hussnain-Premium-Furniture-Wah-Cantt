@@ -578,12 +578,33 @@
       }
     }
 
-    // 4. React Bits ClickSpark micro-burst on Add-to-Bag / Wishlist clicks
+    // 4. React Bits ClickSpark micro-burst + Tactile Ripple on buttons & hero controls
     if (!reducedMotion && !window.__rbSparkBound) {
       window.__rbSparkBound = true;
       document.addEventListener('click', (e) => {
+        // 4a. Tactile Ripple Wave on buttons, filter tabs, pills & arrows
+        const rippleBtn = e.target.closest(
+          '.btn, .auros-hero-btn, .auros-add-bar, .auros-filter-tab, .shop-sidebar-btn, .blog-filter-pill, .ms-arrow-btn, .review-nav-btn'
+        );
+        if (rippleBtn && !rippleBtn.disabled) {
+          const rect = rippleBtn.getBoundingClientRect();
+          const size = Math.max(rect.width, rect.height) * 1.45;
+          const rx = (e.clientX ? e.clientX - rect.left : rect.width / 2) - size / 2;
+          const ry = (e.clientY ? e.clientY - rect.top : rect.height / 2) - size / 2;
+          rippleBtn.classList.add('rb-ripple-host');
+          const wave = document.createElement('span');
+          wave.className = 'rb-ripple-wave';
+          wave.style.width = `${size}px`;
+          wave.style.height = `${size}px`;
+          wave.style.left = `${rx}px`;
+          wave.style.top = `${ry}px`;
+          rippleBtn.appendChild(wave);
+          setTimeout(() => wave.remove(), 540);
+        }
+
+        // 4b. React Bits ClickSpark burst on key interactive triggers
         const trigger = e.target.closest(
-          '.auros-add-bar, .product-card-action-btn, .auros-wish-btn, .product-card-wish, #pdpAddToCartBtn, .pdp-sticky-add-btn'
+          '.auros-add-bar, .product-card-action-btn, .auros-wish-btn, .product-card-wish, #pdpAddToCartBtn, .pdp-sticky-add-btn, .auros-hero-btn, .ms-arrow-btn, .ms-tab, .btn-primary'
         );
         if (!trigger) return;
         const x = e.clientX || (trigger.getBoundingClientRect().left + trigger.offsetWidth / 2);
@@ -603,8 +624,9 @@
         setTimeout(() => container.remove(), 460);
 
         // Pop cart badge on add-to-cart
-        if (!isWish) {
-          document.querySelectorAll('#navCartBadge, .cart-badge, .pill-badge').forEach((badge) => {
+        const isAddTrigger = trigger.matches('.auros-add-bar, .product-card-add-btn, #pdpAddToCartBtn, .pdp-sticky-add-btn');
+        if (isAddTrigger) {
+          document.querySelectorAll('#navCartBadge, #mobileBottomCartBadge, .cart-badge, .pill-badge').forEach((badge) => {
             badge.classList.remove('rb-badge-pop');
             void badge.offsetWidth;
             badge.classList.add('rb-badge-pop');

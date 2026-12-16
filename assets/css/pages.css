@@ -3101,6 +3101,147 @@ a.blog-page-card {
 
 .ms-hero .ms-hero-controls {
   width: 100%;
+  animation: msControlsEnter 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.56s both;
+}
+
+@keyframes msControlsEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Hero Stage smooth 3D perspective tilt + entrance polish */
+.ms-hero .auros-hero-stage {
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+}
+
+.ms-hero .auros-hero-circle:active {
+  transform: scale(0.975);
+}
+
+/* Hero Giant Backdrop Word initial load rise */
+.ms-hero .ms-giant-word {
+  animation: msWordEnter 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.44s both;
+}
+
+@keyframes msWordEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Floating Product Pill parallax + slide-change spring pop */
+.ms-hero .ms-piece-pill {
+  transform: translate3d(calc(-50% + var(--ms-px, 0px)), var(--ms-py, 0px), 0);
+  animation: msPillEnter 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+}
+
+@keyframes msPillEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 16px, 0) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+}
+
+.ms-hero .ms-piece-pill.ms-pill-pop {
+  animation: msPillSwapPop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes msPillSwapPop {
+  0% {
+    transform: translate3d(calc(-50% + var(--ms-px, 0px)), calc(var(--ms-py, 0px) + 8px), 0) scale(0.92);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(calc(-50% + var(--ms-px, 0px)), var(--ms-py, 0px), 0) scale(1);
+    opacity: 1;
+  }
+}
+
+.ms-hero .ms-piece-pill:active {
+  transform: translate3d(calc(-50% + var(--ms-px, 0px)), var(--ms-py, 0px), 0) scale(0.96);
+}
+
+/* Slide counter crisp vertical tick */
+.ms-slide-counter.ms-counter-tick {
+  display: inline-block;
+  animation: msCounterTick 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes msCounterTick {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Prev / Next arrow directional kick on click */
+.ms-arrow-btn.ms-arrow-kick-left svg {
+  animation: msArrowKickLeft 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ms-arrow-btn.ms-arrow-kick-right svg {
+  animation: msArrowKickRight 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes msArrowKickLeft {
+  0% { transform: translateX(0); }
+  40% { transform: translateX(-4px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes msArrowKickRight {
+  0% { transform: translateX(0); }
+  40% { transform: translateX(4px); }
+  100% { transform: translateX(0); }
+}
+
+/* Live 5.2s slide progress fill inside active tab underline */
+.ms-tab-indicator {
+  overflow: hidden;
+  background: rgba(17, 17, 17, 0.22) !important;
+}
+
+.ms-tab-indicator::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #111111;
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.ms-tab-indicator.is-counting::after {
+  animation: msTabProgressFill 5.2s linear forwards;
+}
+
+@keyframes msTabProgressFill {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+/* Hero tab tactile click bounce */
+.ms-tab:active {
+  transform: scale(0.94);
 }
 
 /* Scale up homepage hero proportions on wide desktop screens (100% zoom on 1920px+) */

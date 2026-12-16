@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/main.css?v=7.1">
-  <link rel="stylesheet" href="assets/css/pages.css?v=9.1">
+  <link rel="stylesheet" href="assets/css/main.css?v=7.2">
+  <link rel="stylesheet" href="assets/css/pages.css?v=9.2">
 </head>
 <body>
 
@@ -295,7 +295,7 @@
   <script src="assets/js/store.js?v=5.4"></script>
   <script src="assets/js/smooth-scroll.js?v=4.7"></script>
   <script src="assets/js/user-profile.js?v=2.1"></script>
-  <script src="assets/js/navbar.js?v=6.5"></script>
+  <script src="assets/js/navbar.js?v=6.6"></script>
   <script>
     let activeNewDesignCat = 'all';
 
@@ -577,16 +577,37 @@
           indicator.style.transform = `translate3d(${tab.offsetLeft}px, 0, 0)`;
         };
 
-        const applySlideMeta = (idx) => {
+        const restartIndicatorProgress = () => {
+          if (!indicator || reducedMotion) return;
+          indicator.classList.remove('is-counting');
+          void indicator.offsetWidth;
+          indicator.classList.add('is-counting');
+        };
+
+        const applySlideMeta = (idx, animateMeta = false) => {
           const s = slides[idx];
           const prodUrl = `product.html?id=${encodeURIComponent(s.product.id)}`;
           circleEl.href = prodUrl;
           circleEl.title = `View ${s.product.name}`;
           circleEl.setAttribute('aria-label', `View ${s.product.name}`);
-          if (piecePill) piecePill.href = prodUrl;
+          if (piecePill) {
+            piecePill.href = prodUrl;
+            if (animateMeta && !reducedMotion) {
+              piecePill.classList.remove('ms-pill-pop');
+              void piecePill.offsetWidth;
+              piecePill.classList.add('ms-pill-pop');
+            }
+          }
           if (pieceName) pieceName.textContent = s.product.name;
           if (piecePrice) piecePrice.textContent = typeof formatPrice === 'function' ? formatPrice(s.product.price) : `Rs. ${Number(s.product.price || 0).toLocaleString('en-PK')}`;
-          if (counterEl) counterEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+          if (counterEl) {
+            counterEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+            if (animateMeta && !reducedMotion) {
+              counterEl.classList.remove('ms-counter-tick');
+              void counterEl.offsetWidth;
+              counterEl.classList.add('ms-counter-tick');
+            }
+          }
           if (tabsWrap) {
             tabsWrap.querySelectorAll('.ms-tab').forEach((t, i) => {
               const isActive = i === idx;
@@ -594,6 +615,7 @@
               t.setAttribute('aria-selected', isActive ? 'true' : 'false');
             });
             positionIndicator(idx);
+            restartIndicatorProgress();
           }
         };
 
@@ -680,7 +702,7 @@
             activeSlot = activeSlot === 'A' ? 'B' : 'A';
             applyRandomHeroShape();
 
-            applySlideMeta(nextIdx);
+            applySlideMeta(nextIdx, true);
             setTimeout(finish, reducedMotion ? 20 : 820);
           };
 
@@ -697,8 +719,42 @@
           }, 5200);
         };
 
-        if (prevBtn) prevBtn.addEventListener('click', () => { goToSlide(currentIdx - 1, -1); startAutoSlide(); });
-        if (nextBtn) nextBtn.addEventListener('click', () => { goToSlide(currentIdx + 1, 1); startAutoSlide(); });
+        const kickArrow = (btn, cls) => {
+          if (!btn || reducedMotion) return;
+          btn.classList.remove('ms-arrow-kick-left', 'ms-arrow-kick-right');
+          void btn.offsetWidth;
+          btn.classList.add(cls);
+        };
+
+        if (prevBtn) prevBtn.addEventListener('click', () => { kickArrow(prevBtn, 'ms-arrow-kick-left'); goToSlide(currentIdx - 1, -1); startAutoSlide(); });
+        if (nextBtn) nextBtn.addEventListener('click', () => { kickArrow(nextBtn, 'ms-arrow-kick-right'); goToSlide(currentIdx + 1, 1); startAutoSlide(); });
+
+        // Subtle MotionSites 3D perspective tilt on hero product frame (desktop pointer only)
+        const stageEl = document.getElementById('msHeroStage');
+        if (stageEl && !reducedMotion && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+          let tiltRaf = null;
+          heroEl.addEventListener('mousemove', (e) => {
+            if (tiltRaf) return;
+            tiltRaf = requestAnimationFrame(() => {
+              tiltRaf = null;
+              const rect = heroEl.getBoundingClientRect();
+              const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+              const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+              stageEl.style.transform = `perspective(950px) rotateY(${(nx * 4.5).toFixed(2)}deg) rotateX(${(-ny * 3.8).toFixed(2)}deg)`;
+              if (piecePill) {
+                piecePill.style.setProperty('--ms-px', `${(-nx * 6).toFixed(1)}px`);
+                piecePill.style.setProperty('--ms-py', `${(-ny * 4).toFixed(1)}px`);
+              }
+            });
+          }, { passive: true });
+          heroEl.addEventListener('mouseleave', () => {
+            stageEl.style.transform = '';
+            if (piecePill) {
+              piecePill.style.setProperty('--ms-px', '0px');
+              piecePill.style.setProperty('--ms-py', '0px');
+            }
+          });
+        }
         if (tabsWrap) {
           tabsWrap.addEventListener('click', (e) => {
             const tab = e.target.closest('.ms-tab');

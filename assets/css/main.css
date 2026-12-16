@@ -2590,9 +2590,118 @@ html, body {
     transition: none !important;
   }
   .rb-scroll-progress,
-  .rb-spark-burst {
+  .rb-spark-burst,
+  .rb-ripple-wave {
     display: none !important;
   }
+  .site-header,
+  .auros-hero-btn-primary::after,
+  .btn-primary::after,
+  .btn-whatsapp::after {
+    animation: none !important;
+  }
+}
+
+/* ── Global Tactile Ripple, GlareHover Sheen & Spring Press Micro-Interactions ── */
+.site-header {
+  animation: rbNavDropIn 0.58s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes rbNavDropIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.rb-ripple-host {
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.rb-ripple-wave {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.42) 0%, rgba(17, 17, 17, 0.12) 100%);
+  transform: scale(0);
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 6;
+  animation: rbRippleExpand 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes rbRippleExpand {
+  0% {
+    transform: scale(0);
+    opacity: 0.78;
+  }
+  100% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+}
+
+/* React Bits GlareHover Sheen on Primary Buttons */
+.auros-hero-btn-primary,
+.btn-primary,
+.btn-whatsapp {
+  position: relative;
+  overflow: hidden;
+}
+
+.auros-hero-btn-primary::after,
+.btn-primary::after,
+.btn-whatsapp::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  left: -130%;
+  width: 65%;
+  height: 120%;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.24) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-18deg);
+  pointer-events: none;
+  transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.auros-hero-btn-primary:hover::after,
+.btn-primary:hover::after,
+.btn-whatsapp:hover::after {
+  left: 145%;
+}
+
+.auros-hero-btn-primary::after {
+  animation: rbPeriodicSheen 6.5s cubic-bezier(0.16, 1, 0.3, 1) infinite 1.8s;
+}
+
+@keyframes rbPeriodicSheen {
+  0%, 78% { left: -130%; }
+  100% { left: 155%; }
+}
+
+/* Crisp Spring Tactile Press Feedback Across Interactive Controls */
+.btn:active,
+.auros-hero-btn:active,
+.auros-add-bar:active,
+.product-card-action-btn:active,
+.product-card-wish:active,
+.auros-wish-btn:active,
+.pill-action-btn:active,
+.auros-filter-tab:active,
+.shop-sidebar-btn:active,
+.blog-filter-pill:active,
+.review-nav-btn:active {
+  transform: scale(0.95) !important;
+  transition-duration: 0.1s !important;
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
