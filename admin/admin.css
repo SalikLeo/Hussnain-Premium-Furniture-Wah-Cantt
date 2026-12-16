@@ -4332,3 +4332,67 @@ table tbody td:last-child {
     flex-shrink: 0 !important;
   }
 }
+
+/* ── Compact Admin Stats / Metric Cards Across All Pages ── */
+.metrics-grid {
+  gap: 12px !important;
+  margin-bottom: 14px !important;
+}
+
+.metric-card {
+  padding: 13px 16px !important;
+  border-radius: 12px !important;
+  min-height: 0 !important;
+  gap: 6px !important;
+}
+
+.metric-label {
+  margin-bottom: 4px !important;
+  font-size: 0.7rem !important;
+  gap: 8px !important;
+}
+
+.metric-icon-wrap {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  border-radius: 8px !important;
+  font-size: 0.82rem !important;
+}
+
+.metric-value {
+  font-size: 1.32rem !important;
+  line-height: 1.15 !important;
+}
+
+@media (max-width: 768px) {
+  .metrics-grid {
+    gap: 8px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .metric-card {
+    padding: 10px 11px !important;
+    border-radius: 10px !important;
+    gap: 4px !important;
+  }
+
+  .metric-label {
+    margin-bottom: 2px !important;
+    font-size: 0.62rem !important;
+    gap: 6px !important;
+  }
+
+  .metric-icon-wrap {
+    width: 26px !important;
+    height: 26px !important;
+    min-width: 26px !important;
+    border-radius: 7px !important;
+    font-size: 0.72rem !important;
+  }
+
+  .metric-value {
+    font-size: 1.06rem !important;
+    line-height: 1.15 !important;
+  }
+}
