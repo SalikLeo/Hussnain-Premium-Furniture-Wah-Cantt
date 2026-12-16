@@ -25,7 +25,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
   <!-- Admin Portal CSS -->
-  <link rel="stylesheet" href="admin.css?v=6.5">
+  <link rel="stylesheet" href="admin.css?v=6.6">
 </head>
 <body>
 
@@ -52,9 +52,6 @@
         </button>
         <button type="button" class="admin-top-tab" id="tabNavProducts" onclick="switchAdminView('products')">
           <i class="fas fa-couch"></i> <span>Products</span>
-        </button>
-        <button type="button" class="admin-top-tab" id="tabNavUpload" onclick="switchAdminView('upload')">
-          <i class="fas fa-plus-circle"></i> <span>Upload Product</span>
         </button>
         <button type="button" class="admin-top-tab" id="tabNavCustomers" onclick="switchAdminView('customers')">
           <i class="fas fa-users"></i> <span>Customers</span>
@@ -895,7 +892,7 @@
     }
   </style>
 
-  <script src="admin.js?v=8.1"></script>
+  <script src="admin.js?v=8.2"></script>
 
   <!-- ═══ CATEGORY MANAGEMENT MODAL ═══════════════════════════════════ -->
   <div class="admin-modal-overlay" id="categoryManagerModal" onclick="if(event.target===this) closeCategoryManagerModal()">

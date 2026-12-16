@@ -2772,9 +2772,10 @@ let currentAdminView = 'orders';
 function switchAdminView(viewName) {
   currentAdminView = viewName;
 
-  // Update top header tab classes
+  // Update top header tab classes (Upload lives under Products)
   document.querySelectorAll('.admin-top-tab').forEach(tab => tab.classList.remove('active'));
-  const activeTabBtn = document.getElementById('tabNav' + viewName.charAt(0).toUpperCase() + viewName.slice(1));
+  const navKey = (viewName === 'upload') ? 'products' : viewName;
+  const activeTabBtn = document.getElementById('tabNav' + navKey.charAt(0).toUpperCase() + navKey.slice(1));
   if (activeTabBtn) activeTabBtn.classList.add('active');
 
   // Show/Hide view panels
