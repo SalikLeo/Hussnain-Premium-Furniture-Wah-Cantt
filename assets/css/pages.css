@@ -4609,3 +4609,68 @@ a.contact-dark-val:hover {
     padding: 88px 0 28px;
   }
 }
+
+/* ── Fit Homepage Hero Cleanly Within 100% of Mobile Screen on Load ── */
+@media (max-width: 768px) {
+  .ms-hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    min-height: 100dvh;
+    padding: 76px 0 14px !important;
+    justify-content: space-between;
+  }
+  .ms-hero .auros-hero-inner {
+    gap: 10px !important;
+    align-content: center;
+    min-height: 0 !important;
+  }
+  .ms-hero .auros-hero-copy {
+    gap: 9px !important;
+  }
+  .ms-hero .auros-hero-title {
+    font-size: clamp(1.65rem, 7.2vw, 2.2rem) !important;
+    line-height: 1.04 !important;
+  }
+  .ms-hero .auros-hero-price {
+    font-size: 0.78rem !important;
+  }
+  .ms-hero .auros-hero-actions {
+    margin-top: 2px !important;
+  }
+  .ms-hero .auros-hero-btn {
+    min-height: 39px !important;
+    padding: 8px 14px !important;
+    font-size: 0.74rem !important;
+  }
+  .ms-hero .auros-hero-media {
+    gap: 6px !important;
+    margin-top: 2px !important;
+  }
+  .ms-mobile-word {
+    font-size: clamp(1.8rem, 8.6vw, 2.6rem) !important;
+    line-height: 0.96 !important;
+  }
+  .ms-hero .auros-hero-stage {
+    width: min(230px, 56vw, 30svh) !important;
+  }
+  .ms-piece-pill {
+    padding: 6px 12px !important;
+    bottom: -12px !important;
+  }
+  .ms-piece-name,
+  .ms-piece-price {
+    font-size: 0.72rem !important;
+  }
+  .ms-hero-controls {
+    margin-top: 16px !important;
+    padding-top: 10px !important;
+    gap: 8px !important;
+  }
+  .ms-tab {
+    padding: 5px 2px !important;
+  }
+  .ms-arrow-btn {
+    width: 34px !important;
+    height: 34px !important;
+  }
+}
