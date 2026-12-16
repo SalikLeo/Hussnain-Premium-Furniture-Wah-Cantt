@@ -357,7 +357,10 @@
         </div>
 
         <div class="footer-bottom">
-          <div>&copy; 2026 Hussnain Premium Furniture. <span class="footer-sep">&bull;</span> <strong class="footer-credit">Designed by PrimeSoft: <a href="https://wa.me/923095369472" target="_blank" rel="noopener noreferrer" style="color: #7bf0a5; text-decoration: underline;">0309-5369472</a></strong></div>
+          <div>
+            <div>&copy; 2026 Hussnain Premium Furniture.</div>
+            <div style="margin-top: 4px;"><strong class="footer-credit">Designed by PrimeSoft: <a href="https://wa.me/923095369472" target="_blank" rel="noopener noreferrer" style="color: #7bf0a5; text-decoration: underline; white-space: nowrap;">0309-5369472</a></strong></div>
+          </div>
           <div class="footer-bottom-links">
             <a href="terms.html">Terms &amp; Conditions</a>
             <span class="footer-sep">&bull;</span>
