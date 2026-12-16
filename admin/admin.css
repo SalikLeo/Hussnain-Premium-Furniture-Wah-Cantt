@@ -4238,3 +4238,45 @@ table tbody td:last-child {
     gap: 6px !important;
   }
 }
+
+/* ── Admin Login Password Visibility Toggle ── */
+.admin-password-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.admin-password-wrap .admin-login-input {
+  width: 100%;
+  padding-right: 44px;
+}
+
+.admin-password-toggle {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #6B7280;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.96rem;
+  cursor: pointer;
+  transition: color 0.16s ease, background-color 0.16s ease;
+}
+
+.admin-password-toggle:hover {
+  color: #111111;
+  background: rgba(17, 17, 17, 0.05);
+}
+
+.admin-password-toggle:focus-visible {
+  outline: 2px solid rgba(31, 77, 70, 0.4);
+  outline-offset: 1px;
+}

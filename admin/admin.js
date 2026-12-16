@@ -883,6 +883,19 @@ function resetToCurrentPeriod() {
   showToast('Reset to current date (Today)', 'info');
 }
 
+function toggleAdminPasswordVisibility() {
+  const input = document.getElementById('adminPasswordInput');
+  const btn = document.getElementById('adminPasswordToggleBtn');
+  if (!input || !btn) return;
+  const showing = input.type === 'text';
+  input.type = showing ? 'password' : 'text';
+  btn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+  btn.title = showing ? 'Show password' : 'Hide password';
+  btn.innerHTML = showing
+    ? '<i class="far fa-eye" aria-hidden="true"></i>'
+    : '<i class="far fa-eye-slash" aria-hidden="true"></i>';
+}
+
 function buildAdminYearOptions(selectedYear) {
   const currentYear = new Date().getFullYear();
   const minY = Math.min(2024, currentYear - 2, selectedYear - 2);

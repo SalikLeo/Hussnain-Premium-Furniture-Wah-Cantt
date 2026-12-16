@@ -25,7 +25,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
   <!-- Admin Portal CSS -->
-  <link rel="stylesheet" href="admin.css?v=6.6">
+  <link rel="stylesheet" href="admin.css?v=6.7">
 </head>
 <body>
 
@@ -892,7 +892,7 @@
     }
   </style>
 
-  <script src="admin.js?v=8.3"></script>
+  <script src="admin.js?v=8.4"></script>
 
   <!-- ═══ CATEGORY MANAGEMENT MODAL ═══════════════════════════════════ -->
   <div class="admin-modal-overlay" id="categoryManagerModal" onclick="if(event.target===this) closeCategoryManagerModal()">
@@ -1153,14 +1153,26 @@
 
       <form id="adminLoginForm" class="admin-login-form" onsubmit="handleAdminLogin(event)" autocomplete="off">
         <label for="adminPasswordInput" class="admin-login-label">Admin Password</label>
-        <input
-          type="password"
-          id="adminPasswordInput"
-          class="admin-login-input"
-          placeholder="Enter admin password"
-          autocomplete="current-password"
-          required
-        >
+        <div class="admin-password-wrap">
+          <input
+            type="password"
+            id="adminPasswordInput"
+            class="admin-login-input"
+            placeholder="Enter admin password"
+            autocomplete="current-password"
+            required
+          >
+          <button
+            type="button"
+            id="adminPasswordToggleBtn"
+            class="admin-password-toggle"
+            onclick="toggleAdminPasswordVisibility()"
+            aria-label="Show password"
+            title="Show password"
+          >
+            <i class="far fa-eye" aria-hidden="true"></i>
+          </button>
+        </div>
         <div class="admin-login-status" id="adminLoginStatusMsg" role="alert"></div>
         <button type="submit" id="adminLoginSubmitBtn" class="admin-login-btn">
           Sign In
