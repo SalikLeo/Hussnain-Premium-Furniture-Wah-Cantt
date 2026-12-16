@@ -903,7 +903,7 @@
 
   if (!document.querySelector('script[src*="user-profile.js"]')) {
     const userScript = document.createElement('script');
-    userScript.src = 'assets/js/user-profile.js?v=2.1';
+    userScript.src = 'assets/js/user-profile.js?v=2.2';
     document.head.appendChild(userScript);
   }
 })();

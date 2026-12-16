@@ -534,13 +534,13 @@ function injectUserProfileModal() {
         <!-- Navigation Tabs -->
         <div class="user-modal-tabs">
           <button class="user-tab-btn active" id="userTabBtnProfile" onclick="switchUserTab('profile')">
-            <i class="fas fa-id-card"></i> Profile Info
+            <i class="fas fa-id-card"></i> Profile
           </button>
           <button class="user-tab-btn" id="userTabBtnOrders" onclick="switchUserTab('orders')">
             <i class="fas fa-boxes-stacked"></i> Recent Orders <span class="tab-count-badge" id="userOrdersCountBadge">0</span>
           </button>
           <button class="user-tab-btn" id="userTabBtnReviews" onclick="switchUserTab('reviews')">
-            <i class="fas fa-star"></i> Reviews &amp; Feedback
+            <i class="fas fa-star"></i> Reviews
           </button>
         </div>
 
