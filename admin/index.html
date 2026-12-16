@@ -25,7 +25,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
   <!-- Admin Portal CSS -->
-  <link rel="stylesheet" href="admin.css?v=7.1">
+  <link rel="stylesheet" href="admin.css?v=7.2">
 </head>
 <body>
 
@@ -594,88 +594,182 @@
       </div>
     </div>
 
-    <!-- ════ SETTINGS VIEW (DELIVERY FEES, STORE STATUS, CONTACT) ═══ -->
+    <!-- ════ SETTINGS VIEW (DELIVERY FEES, CONTACT, STATUS, BACKUP) ═══ -->
     <div id="settingsView" class="admin-tab-view" style="display: none;">
-      <div style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px;">
-        
-        <!-- Delivery & Shipping Configuration Card -->
-        <div class="settings-card">
-          <div class="settings-card-header">
-            <div class="settings-card-icon" style="background: rgba(37,99,235,0.1); color: #2563eb;">
-              <i class="fas fa-truck-fast"></i>
-            </div>
-            <div>
-              <h3 style="margin: 0; font-size: 1.05rem; font-weight: 800; color: var(--text-pure);">Delivery &amp; Courier Fees</h3>
-              <div style="font-size: 0.78rem; color: var(--text-muted);">Manage standard flat delivery fees applied at checkout nationwide across Pakistan.</div>
-            </div>
-          </div>
-
-          <div class="settings-card-body">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
-              <div class="form-group">
-                <label class="form-label" for="settingDeliveryFee">Standard Flat Delivery Fee (PKR) *</label>
-                <div style="position: relative;">
-                  <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-weight: 700; color: var(--text-secondary); font-size: 0.85rem;">Rs.</span>
-                  <input type="number" id="settingDeliveryFee" class="admin-search-input" style="padding-left: 42px; width: 100%;" value="2500" min="0" step="100">
-                </div>
-                <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 4px;">Applied to all orders at checkout across Pakistan.</div>
+      <div class="settings-grid-wrap">
+        <div class="settings-grid">
+          <!-- 1. Delivery & Shipping Configuration Card -->
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <div class="settings-card-icon" style="background: rgba(37,99,235,0.1); color: #2563eb;">
+                <i class="fas fa-truck-fast"></i>
               </div>
-
-              <div class="form-group">
-                <label class="form-label" for="settingFreeDeliveryThreshold">Free Delivery Over Amount (PKR)</label>
-                <div style="position: relative;">
-                  <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-weight: 700; color: var(--text-secondary); font-size: 0.85rem;">Rs.</span>
-                  <input type="number" id="settingFreeDeliveryThreshold" class="admin-search-input" style="padding-left: 42px; width: 100%;" value="0" min="0" step="500">
-                </div>
-                <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 4px;">Set 0 to disable free delivery promotion.</div>
+              <div>
+                <h3 style="margin: 0; font-size: 1rem; font-weight: 800; color: var(--text-pure);">Delivery &amp; Courier Fees</h3>
+                <div style="font-size: 0.76rem; color: var(--text-muted);">Flat delivery fees and free-shipping threshold at checkout.</div>
               </div>
             </div>
 
-            <div class="form-group" style="margin-top: 14px;">
-              <label class="form-label" for="settingDeliveryTimeline">Delivery Timeline Label</label>
-              <input type="text" id="settingDeliveryTimeline" class="admin-search-input" style="width: 100%;" value="Standard Tracked Delivery (3–5 Days)">
+            <div class="settings-card-body">
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px;">
+                <div class="form-group">
+                  <label class="form-label" for="settingDeliveryFee">Standard Delivery Fee (PKR) *</label>
+                  <div style="position: relative;">
+                    <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-weight: 700; color: var(--text-secondary); font-size: 0.84rem;">Rs.</span>
+                    <input type="number" id="settingDeliveryFee" class="admin-search-input" style="padding-left: 42px; width: 100%;" value="2500" min="0" step="100">
+                  </div>
+                  <div style="font-size: 0.71rem; color: var(--text-muted); margin-top: 4px;">Applied to orders across Pakistan.</div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="settingFreeDeliveryThreshold">Free Delivery Over (PKR)</label>
+                  <div style="position: relative;">
+                    <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-weight: 700; color: var(--text-secondary); font-size: 0.84rem;">Rs.</span>
+                    <input type="number" id="settingFreeDeliveryThreshold" class="admin-search-input" style="padding-left: 42px; width: 100%;" value="0" min="0" step="500">
+                  </div>
+                  <div style="font-size: 0.71rem; color: var(--text-muted); margin-top: 4px;">Set 0 to disable free delivery.</div>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 14px;">
+                <label class="form-label" for="settingDeliveryTimeline">Delivery Timeline Label</label>
+                <input type="text" id="settingDeliveryTimeline" class="admin-search-input" style="width: 100%;" value="Standard Home Delivery (5–7 Days)">
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- Store Operational Status Card -->
-        <div class="settings-card">
-          <div class="settings-card-header">
-            <div class="settings-card-icon" style="background: rgba(16,185,129,0.1); color: #10b981;">
-              <i class="fas fa-store"></i>
+          <!-- 2. Showroom & Contact Details Card -->
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <div class="settings-card-icon" style="background: rgba(31,77,70,0.12); color: #1f4d46;">
+                <i class="fas fa-phone-volume"></i>
+              </div>
+              <div>
+                <h3 style="margin: 0; font-size: 1rem; font-weight: 800; color: var(--text-pure);">Showroom &amp; Contact Details</h3>
+                <div style="font-size: 0.76rem; color: var(--text-muted);">Phone, WhatsApp, email, and showroom address shown to customers.</div>
+              </div>
             </div>
-            <div>
-              <h3 style="margin: 0; font-size: 1.05rem; font-weight: 800; color: var(--text-pure);">Store Operating Status</h3>
-              <div style="font-size: 0.78rem; color: var(--text-muted);">Control whether the storefront is actively accepting new orders.</div>
+
+            <div class="settings-card-body">
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px;">
+                <div class="form-group">
+                  <label class="form-label" for="settingPhone">Display Phone Number</label>
+                  <input type="tel" id="settingPhone" class="admin-search-input" style="width: 100%;" value="0312-6641104" placeholder="0312-6641104">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="settingWhatsApp">WhatsApp Number (92...)</label>
+                  <input type="tel" id="settingWhatsApp" class="admin-search-input" style="width: 100%;" value="923126641104" placeholder="923126641104">
+                </div>
+              </div>
+
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-top: 14px;">
+                <div class="form-group">
+                  <label class="form-label" for="settingEmail">Support Email</label>
+                  <input type="email" id="settingEmail" class="admin-search-input" style="width: 100%;" value="info@hussnainpremiumfurniture.store" placeholder="info@store.com">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="settingShowroomHours">Showroom Hours</label>
+                  <input type="text" id="settingShowroomHours" class="admin-search-input" style="width: 100%;" value="Mon–Sat, 10:00 AM – 9:00 PM" placeholder="Mon–Sat, 10:00 AM – 9:00 PM">
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 14px;">
+                <label class="form-label" for="settingAddress">Showroom Address</label>
+                <input type="text" id="settingAddress" class="admin-search-input" style="width: 100%;" value="Wah Cantt, Punjab, Pakistan" placeholder="Wah Cantt, Punjab, Pakistan">
+              </div>
             </div>
           </div>
 
-          <div class="settings-card-body">
-            <div style="display: flex; gap: 16px; margin-bottom: 12px; flex-wrap: wrap;">
-              <label style="display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.86rem; cursor: pointer;">
-                <input type="radio" name="storeStatusRadio" value="open" id="storeStatusOpen" checked>
-                <span>🟢 Store Open (Accepting Orders)</span>
-              </label>
-              <label style="display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.86rem; cursor: pointer;">
-                <input type="radio" name="storeStatusRadio" value="closed" id="storeStatusClosed">
-                <span>🔴 Store Closed (Temporarily Paused)</span>
-              </label>
+          <!-- 3. Store Operational Status & Receipt Note Card -->
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <div class="settings-card-icon" style="background: rgba(16,185,129,0.1); color: #10b981;">
+                <i class="fas fa-store"></i>
+              </div>
+              <div>
+                <h3 style="margin: 0; font-size: 1rem; font-weight: 800; color: var(--text-pure);">Store Status &amp; Receipt Note</h3>
+                <div style="font-size: 0.76rem; color: var(--text-muted);">Pause incoming orders anytime or customize your receipt footer note.</div>
+              </div>
             </div>
 
-            <div class="form-group" id="closedNoticeGroup" style="display: none;">
-              <label class="form-label" for="settingClosedNotice">Closed Store Message</label>
-              <input type="text" id="settingClosedNotice" class="admin-search-input" style="width: 100%;" value="We are currently pausing new orders for inventory restocking. Resuming shortly!">
+            <div class="settings-card-body">
+              <div style="display: flex; gap: 16px; margin-bottom: 12px; flex-wrap: wrap;">
+                <label style="display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.86rem; cursor: pointer;">
+                  <input type="radio" name="storeStatusRadio" value="open" id="storeStatusOpen" checked>
+                  <span>🟢 Store Open (Accepting Orders)</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.86rem; cursor: pointer;">
+                  <input type="radio" name="storeStatusRadio" value="closed" id="storeStatusClosed">
+                  <span>🔴 Store Closed (Paused)</span>
+                </label>
+              </div>
+
+              <div class="form-group" id="closedNoticeGroup" style="display: none; margin-bottom: 12px;">
+                <label class="form-label" for="settingClosedNotice">Closed Store Message</label>
+                <input type="text" id="settingClosedNotice" class="admin-search-input" style="width: 100%;" value="We are currently pausing new orders for showroom restocking. Resuming shortly!">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="settingReceiptNote">Receipt Thank-You Footer</label>
+                <input type="text" id="settingReceiptNote" class="admin-search-input" style="width: 100%;" value="THANK YOU FOR ORDERING!" placeholder="THANK YOU FOR ORDERING!">
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Data Export & Quick Tools Card -->
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <div class="settings-card-icon" style="background: rgba(245,158,11,0.12); color: #d97706;">
+                <i class="fas fa-database"></i>
+              </div>
+              <div>
+                <h3 style="margin: 0; font-size: 1rem; font-weight: 800; color: var(--text-pure);">Data Backup &amp; Quick Tools</h3>
+                <div style="font-size: 0.76rem; color: var(--text-muted);">Export orders for Excel or download a full store backup anytime.</div>
+              </div>
+            </div>
+
+            <div class="settings-card-body">
+              <div class="settings-tools-list">
+                <button type="button" class="settings-tool-btn" onclick="exportAdminOrdersCSV()">
+                  <i class="fas fa-file-csv" style="color: #16a34a;"></i>
+                  <div>
+                    <strong>Export Orders (CSV)</strong>
+                    <span>Download all orders for Excel or accounting</span>
+                  </div>
+                  <i class="fas fa-download" style="color: #9ca3af; font-size: 0.8rem;"></i>
+                </button>
+
+                <button type="button" class="settings-tool-btn" onclick="exportAdminFullBackup()">
+                  <i class="fas fa-shield-halved" style="color: #2563eb;"></i>
+                  <div>
+                    <strong>Download Store Backup (JSON)</strong>
+                    <span>Save products, categories, orders &amp; settings</span>
+                  </div>
+                  <i class="fas fa-download" style="color: #9ca3af; font-size: 0.8rem;"></i>
+                </button>
+
+                <a href="../index.html" target="_blank" rel="noopener" class="settings-tool-btn" style="text-decoration: none;">
+                  <i class="fas fa-arrow-up-right-from-square" style="color: #1f4d46;"></i>
+                  <div>
+                    <strong>Open Live Storefront</strong>
+                    <span>Preview customer website in a new tab</span>
+                  </div>
+                  <i class="fas fa-chevron-right" style="color: #9ca3af; font-size: 0.8rem;"></i>
+                </a>
+              </div>
             </div>
           </div>
         </div>
 
         <!-- Save Button Bar -->
-        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px;">
-          <button type="button" class="btn-admin btn-admin-primary" style="height: 42px; padding: 0 24px; font-size: 0.9rem;" onclick="saveStoreSettings()">
+        <div class="settings-save-bar">
+          <span style="font-size: 0.78rem; color: var(--text-muted);">Changes apply immediately across checkout, receipts, and storefront.</span>
+          <button type="button" class="btn-admin btn-admin-primary" style="height: 42px; padding: 0 24px; font-size: 0.88rem;" onclick="saveStoreSettings()">
             <i class="fas fa-save"></i> Save Settings
           </button>
         </div>
-
       </div>
     </div>
 
@@ -892,7 +986,7 @@
     }
   </style>
 
-  <script src="admin.js?v=8.4"></script>
+  <script src="admin.js?v=8.5"></script>
 
   <!-- ═══ CATEGORY MANAGEMENT MODAL ═══════════════════════════════════ -->
   <div class="admin-modal-overlay" id="categoryManagerModal" onclick="if(event.target===this) closeCategoryManagerModal()">

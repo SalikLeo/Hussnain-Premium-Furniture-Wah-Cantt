@@ -4511,3 +4511,96 @@ table tbody td:last-child {
     gap: 8px !important;
   }
 }
+
+/* ── Expanded 2-Column Settings Tab Layout & Backup Tool Buttons ── */
+.settings-grid-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.settings-tools-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settings-tool-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid #E6E4DC;
+  background: #FAF9F5;
+  color: #111111;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+
+.settings-tool-btn:hover {
+  background: #FFFFFF;
+  border-color: #CFCBC0;
+  transform: translateY(-1px);
+}
+
+.settings-tool-btn > i:first-child {
+  font-size: 1.05rem;
+  width: 22px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.settings-tool-btn > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.settings-tool-btn strong {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #111111;
+}
+
+.settings-tool-btn span {
+  display: block;
+  font-size: 0.72rem;
+  color: #6B7280;
+  margin-top: 1px;
+}
+
+.settings-save-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  background: #FFFFFF;
+  border: 1px solid #E6E4DC;
+  border-radius: 12px;
+}
+
+@media (max-width: 900px) {
+  .settings-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .settings-save-bar {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+}

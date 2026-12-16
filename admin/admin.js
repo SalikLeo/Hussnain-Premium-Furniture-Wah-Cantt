@@ -3308,6 +3308,12 @@ function loadStoreSettings() {
     const addrEl = document.getElementById('settingAddress');
     if (addrEl) addrEl.value = settings.address || 'Wah Cantt, Punjab, Pakistan';
 
+    const hoursEl = document.getElementById('settingShowroomHours');
+    if (hoursEl) hoursEl.value = settings.showroomHours || 'Mon–Sat, 10:00 AM – 9:00 PM';
+
+    const receiptNoteEl = document.getElementById('settingReceiptNote');
+    if (receiptNoteEl) receiptNoteEl.value = settings.receiptNote || 'THANK YOU FOR ORDERING!';
+
     const isClosed = settings.isStoreClosed === true || getStorageWithFallback(STORAGE_KEYS.storeClosed, 'revmoto_store_closed') === 'true';
     const openRadio = document.getElementById('storeStatusOpen');
     const closedRadio = document.getElementById('storeStatusClosed');
@@ -3344,6 +3350,8 @@ function saveStoreSettings() {
   const whatsapp = document.getElementById('settingWhatsApp')?.value || existingSettings.whatsapp || '923126641104';
   const email = document.getElementById('settingEmail')?.value || existingSettings.email || 'info@hussnainpremiumfurniture.store';
   const address = document.getElementById('settingAddress')?.value || existingSettings.address || 'Wah Cantt, Punjab, Pakistan';
+  const showroomHours = document.getElementById('settingShowroomHours')?.value || existingSettings.showroomHours || 'Mon–Sat, 10:00 AM – 9:00 PM';
+  const receiptNote = document.getElementById('settingReceiptNote')?.value || existingSettings.receiptNote || 'THANK YOU FOR ORDERING!';
   const isStoreClosed = document.getElementById('storeStatusClosed')?.checked === true;
   const closedNotice = document.getElementById('settingClosedNotice')?.value || 'We are currently pausing new orders for showroom restocking. Resuming shortly!';
 
@@ -3355,6 +3363,8 @@ function saveStoreSettings() {
     whatsapp,
     email,
     address,
+    showroomHours,
+    receiptNote,
     isStoreClosed,
     closedNotice,
     updatedAt: new Date().toISOString()
@@ -3374,6 +3384,77 @@ function saveStoreSettings() {
     showToast('Store status set to CLOSED: Checkout will reject new orders.', 'warning');
   } else {
     showToast('Store status set to OPEN: Storefront is accepting orders.', 'success');
+  }
+}
+
+function exportAdminOrdersCSV() {
+  try {
+    const list = Array.isArray(ordersList) ? ordersList : [];
+    if (!list.length) {
+      showToast('No orders available to export.', 'info');
+      return;
+    }
+    const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const headers = ['Order ID', 'Date', 'Customer', 'Phone', 'City', 'Address', 'Items', 'Subtotal', 'Delivery', 'Total (PKR)', 'Status'];
+    const rows = list.map(o => {
+      const itemsText = Array.isArray(o.items)
+        ? o.items.map(i => `${i.name || 'Item'} (${i.size || 'Std'}) x${i.qty || 1}`).join(' | ')
+        : '';
+      return [
+        o.invoiceNumber || o.orderId || o.id || '',
+        o.created_at || o.date || '',
+        o.customer_name || o.customerName || '',
+        o.phone || '',
+        o.city || '',
+        o.address || '',
+        itemsText,
+        o.subtotal || 0,
+        o.delivery_fee ?? o.deliveryFee ?? 0,
+        o.total || 0,
+        o.status || 'Pending'
+      ].map(csvEsc).join(',');
+    });
+    const csv = '\uFEFF' + [headers.map(csvEsc).join(','), ...rows].join('\r\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `hussnain-orders-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(`Exported ${list.length} orders to CSV.`, 'success');
+  } catch (err) {
+    console.error('CSV export failed:', err);
+    showToast('Could not export orders CSV.', 'error');
+  }
+}
+
+function exportAdminFullBackup() {
+  try {
+    const backup = {
+      exportedAt: new Date().toISOString(),
+      store: 'Hussnain Premium Furniture',
+      orders: Array.isArray(ordersList) ? ordersList : [],
+      products: typeof getAdminProducts === 'function' ? getAdminProducts() : [],
+      categories: typeof getAdminCategories === 'function' ? getAdminCategories() : [],
+      reviews: typeof getAdminReviews === 'function' ? getAdminReviews() : [],
+      settings: JSON.parse(localStorage.getItem(STORAGE_KEYS.storeSettings) || '{}')
+    };
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `hussnain-store-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast('Full store backup downloaded (JSON).', 'success');
+  } catch (err) {
+    console.error('Backup export failed:', err);
+    showToast('Could not generate store backup.', 'error');
   }
 }
 
