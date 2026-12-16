@@ -2887,3 +2887,25 @@ html, body {
     bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
+
+/* ── Consistent, Clean Placeholder Typography Across Entire Storefront ── */
+input::placeholder,
+textarea::placeholder,
+.form-input::placeholder,
+.shop-search-input::placeholder,
+.user-field-input::placeholder {
+  font-size: 0.84rem !important;
+  font-weight: 400 !important;
+  color: #8b929a !important;
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  input::placeholder,
+  textarea::placeholder,
+  .form-input::placeholder,
+  .shop-search-input::placeholder,
+  .user-field-input::placeholder {
+    font-size: 0.82rem !important;
+  }
+}
