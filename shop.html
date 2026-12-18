@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/main.css?v=7.4">
-  <link rel="stylesheet" href="assets/css/pages.css?v=9.3">
+  <link rel="stylesheet" href="assets/css/main.css?v=7.5">
+  <link rel="stylesheet" href="assets/css/pages.css?v=9.7">
 </head>
 <body>
 
@@ -18,6 +18,7 @@
   <section class="shop-catalog-section">
     <div class="site-container">
       <div class="shop-page-head">
+        <span class="auros-editorial-eyebrow">WAH CANTT · EST. 2026</span>
         <h1 class="shop-page-title">Shop Furniture</h1>
         <p class="shop-page-sub">Solid wood sofas, dining tables, beds, and chairs handmade in Wah Cantt.</p>
       </div>
@@ -92,7 +93,7 @@
     </div>
   </section>
 
-  <script src="assets/js/store.js?v=5.5"></script>
+  <script src="assets/js/store.js?v=5.6"></script>
   <script src="assets/js/smooth-scroll.js?v=4.7"></script>
   <script src="assets/js/user-profile.js?v=2.2"></script>
   <script src="assets/js/navbar.js?v=6.9"></script>
@@ -293,12 +294,16 @@
         const safeId = escapeHtml(p.id);
         const safeName = escapeHtml(p.name);
         const safeImg = escapeHtml(p.img);
+        const secondaryImg = (typeof getProductSecondaryImage === 'function') ? getProductSecondaryImage(p) : '';
+        const safeSecondary = secondaryImg && secondaryImg !== p.img ? escapeHtml(secondaryImg) : '';
+        const swatches = (typeof getProductSwatches === 'function') ? getProductSwatches(p) : [];
         const safeCat = escapeHtml(p.categoryLabel || p.category);
         return `
         <div class="product-card reveal-zoom-up stagger-${(idx % 4) + 1} ${isOutOfStock ? 'is-out-of-stock' : ''}" data-product-id="${safeId}">
           <div class="product-card-media">
-            <a href="product.html?id=${encodeURIComponent(p.id)}">
+            <a href="product.html?id=${encodeURIComponent(p.id)}" style="display:block;width:100%;height:100%;position:relative;">
               <img src="${safeImg}" alt="${safeName}" class="product-card-img" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/prod-sofa-walnut.webp'">
+              ${safeSecondary ? `<img src="${safeSecondary}" alt="" aria-hidden="true" class="card-hover-secondary" loading="lazy" decoding="async">` : ''}
             </a>
             ${isOutOfStock ? '<span class="stock-badge-overlay">Out of Stock</span>' : ''}
             <button class="product-card-wish ${isInWishlist(p.id) ? 'active' : ''}" onclick="handleWishToggle('${safeId}', this)" aria-label="Save to Wishlist">
@@ -327,6 +332,13 @@
                 ${p.oldPrice ? `<span class="price-old">${formatPrice(p.oldPrice)}</span>` : ''}
               </div>
             </div>
+            ${swatches.length ? `
+              <div class="card-swatches-row" role="group" aria-label="Available finishes for ${safeName}">
+                ${swatches.map((sw, sIdx) => `
+                  <button type="button" class="card-swatch-dot ${sIdx === 0 ? 'active' : ''}" style="--swatch-bg: ${sw.color};" title="${escapeHtml(sw.name)}" aria-label="${escapeHtml(sw.name)}" onclick="selectShopSwatch(this, '${escapeHtml(sw.name)}')"></button>
+                `).join('')}
+              </div>
+            ` : ''}
           </div>
         </div>
       `; }).join('');
@@ -363,6 +375,15 @@
           btn.style.background = '';
           btn.style.color = '';
         }, 1200);
+      }
+    }
+
+    function selectShopSwatch(btn, finishName) {
+      const row = btn.closest('.card-swatches-row');
+      if (row) row.querySelectorAll('.card-swatch-dot').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (typeof showToast === 'function') {
+        showToast(`Finish selected: ${finishName}`, 'info');
       }
     }
 

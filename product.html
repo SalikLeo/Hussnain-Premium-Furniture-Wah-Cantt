@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/main.css?v=7.4">
-  <link rel="stylesheet" href="assets/css/pages.css?v=9.3">
+  <link rel="stylesheet" href="assets/css/main.css?v=7.5">
+  <link rel="stylesheet" href="assets/css/pages.css?v=9.7">
 </head>
 <body>
 
@@ -56,6 +56,17 @@
             Solid walnut frame with soft ivory bouclé cushions for comfortable, modern living rooms.
           </p>
 
+          <!-- Wood & Fabric Swatches -->
+          <div class="pdp-swatches-wrap" id="pdpSwatchesWrap">
+            <div class="pdp-swatch-header">
+              <strong>Wood &amp; Fabric Finish</strong>
+              <span class="pdp-swatch-selected" id="pdpSwatchSelectedLabel">Natural Sheesham</span>
+            </div>
+            <div class="pdp-swatches-list" id="pdpSwatchesList" role="group" aria-label="Select Wood and Fabric Finish">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
           <!-- Finish / Size Selector -->
           <div style="margin: 6px 0;">
             <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; font-weight: 600; margin-bottom: 10px;">
@@ -84,9 +95,15 @@
           </div>
 
           <!-- WhatsApp Direct Order CTA -->
-          <a href="#" id="pdpWhatsAppBtn" target="_blank" rel="noopener" class="btn btn-whatsapp btn-full" style="margin-top: 8px; margin-bottom: 18px;">
+          <a href="#" id="pdpWhatsAppBtn" target="_blank" rel="noopener" class="btn btn-whatsapp btn-full" style="margin-top: 8px; margin-bottom: 10px;">
             <i class="fab fa-whatsapp"></i> Order on WhatsApp
           </a>
+
+          <!-- Custom Dimensions / Made-to-Order Quick Quote -->
+          <button type="button" class="pdp-custom-size-btn" id="pdpCustomSizeBtn" onclick="openCustomDimModal()">
+            <i class="fas fa-ruler-combined" aria-hidden="true"></i>
+            <span>Request Custom Size on WhatsApp</span>
+          </button>
 
           <!-- Trust Badges -->
           <div class="trust-badges-grid">
@@ -122,6 +139,57 @@
       </div>
     </div>
   </section>
+
+  <!-- ═══ MADE TO ORDER / CUSTOM DIMENSIONS MODAL ══════════════════ -->
+  <div class="custom-dim-overlay" id="customDimOverlay" onclick="if(event.target===this) closeCustomDimModal()" role="dialog" aria-modal="true" aria-labelledby="customDimTitle">
+    <div class="custom-dim-modal">
+      <div class="custom-dim-header">
+        <div>
+          <span class="auros-editorial-eyebrow" style="margin-bottom: 2px;">MADE TO ORDER · WAH CANTT</span>
+          <h3 id="customDimTitle">Custom Dimensions Quote</h3>
+        </div>
+        <button type="button" class="drawer-close-btn" onclick="closeCustomDimModal()" aria-label="Close"><i class="fas fa-times"></i></button>
+      </div>
+      <form class="custom-dim-body" onsubmit="submitCustomDimQuote(event)">
+        <div class="custom-dim-field">
+          <label>Selected Piece</label>
+          <input type="text" id="customDimProduct" readonly style="font-weight: 600; background: #f2f1ec;">
+        </div>
+        <div class="custom-dim-grid">
+          <div class="custom-dim-field">
+            <label for="customDimL">Length (ft / in)</label>
+            <input type="text" id="customDimL" placeholder="e.g. 7 ft">
+          </div>
+          <div class="custom-dim-field">
+            <label for="customDimW">Width / Depth</label>
+            <input type="text" id="customDimW" placeholder="e.g. 3 ft">
+          </div>
+          <div class="custom-dim-field">
+            <label for="customDimH">Height</label>
+            <input type="text" id="customDimH" placeholder="e.g. 32 in">
+          </div>
+        </div>
+        <div class="custom-dim-field">
+          <label for="customDimFinish">Preferred Wood / Fabric Finish</label>
+          <select id="customDimFinish">
+            <option value="Natural Sheesham">Natural Sheesham</option>
+            <option value="Dark Walnut">Dark Walnut</option>
+            <option value="Smoked Oak">Smoked Oak</option>
+            <option value="Cream Bouclé">Cream Bouclé</option>
+            <option value="Emerald Velvet">Emerald Velvet</option>
+            <option value="Custom Polish / Fabric">Custom Polish / Fabric</option>
+          </select>
+        </div>
+        <div class="custom-dim-field">
+          <label for="customDimNotes">Additional Notes (Optional)</label>
+          <textarea id="customDimNotes" rows="2" placeholder="Room layout, seating count, or delivery city..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-whatsapp btn-full" style="height: 44px; font-size: 0.84rem; margin-top: 4px;">
+          <i class="fab fa-whatsapp"></i> Send Custom Quote on WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
 
   <!-- ═══ RELATED RELEASES ════════════════════════════════════════════ -->
   <section class="section" style="padding: 40px 0 90px; border-top: 1px solid var(--border-subtle); background: var(--bg-surface-subtle);">
@@ -173,7 +241,7 @@
     </div>
   </div>
 
-  <script src="assets/js/store.js?v=5.5"></script>
+  <script src="assets/js/store.js?v=5.6"></script>
   <script src="assets/js/smooth-scroll.js?v=4.7"></script>
   <script src="assets/js/user-profile.js?v=2.2"></script>
   <script src="assets/js/navbar.js?v=6.9"></script>
@@ -294,6 +362,9 @@
           <span class="size-price-tag">${formatPrice(v.price)}</span>
         </button>
       `).join('');
+
+      // Interactive Wood & Fabric Swatches
+      renderPdpSwatches(currentProduct);
 
       // Features Box
       const featuresBox = document.getElementById('pdpFeaturesList');
@@ -435,12 +506,15 @@
         const safeId = escapeHtml(p.id);
         const safeName = escapeHtml(p.name);
         const safeImg = escapeHtml(p.img);
+        const secondaryImg = (typeof getProductSecondaryImage === 'function') ? getProductSecondaryImage(p) : '';
+        const safeSecondary = secondaryImg && secondaryImg !== p.img ? escapeHtml(secondaryImg) : '';
         const safeCat = escapeHtml(p.categoryLabel || p.category);
         return `
         <div class="product-card reveal-zoom-up stagger-${idx + 1} ${isOutOfStock ? 'is-out-of-stock' : ''}" data-product-id="${safeId}">
           <div class="product-card-media">
-            <a href="product.html?id=${encodeURIComponent(p.id)}">
+            <a href="product.html?id=${encodeURIComponent(p.id)}" style="display:block;width:100%;height:100%;position:relative;">
               <img src="${safeImg}" alt="${safeName}" class="product-card-img" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/prod-sofa-walnut.webp'">
+              ${safeSecondary ? `<img src="${safeSecondary}" alt="" aria-hidden="true" class="card-hover-secondary" loading="lazy" decoding="async">` : ''}
             </a>
             ${isOutOfStock ? '<span class="stock-badge-overlay">Out of Stock</span>' : ''}
             <button class="product-card-wish ${isInWishlist(p.id) ? 'active' : ''}" onclick="handleWishToggle('${safeId}', this)" aria-label="Save to Wishlist">
@@ -656,6 +730,75 @@
           btn.style.background = '';
         }, 1600);
       }
+    }
+
+    let selectedFinishName = 'Natural Sheesham';
+
+    function renderPdpSwatches(prod) {
+      const listEl = document.getElementById('pdpSwatchesList');
+      const labelEl = document.getElementById('pdpSwatchSelectedLabel');
+      if (!listEl || typeof getProductSwatches !== 'function') return;
+      const swatches = getProductSwatches(prod);
+      if (!swatches.length) return;
+      selectedFinishName = swatches[0].name;
+      if (labelEl) labelEl.textContent = selectedFinishName;
+      listEl.innerHTML = swatches.map((sw, idx) => `
+        <button type="button" class="pdp-swatch-btn ${idx === 0 ? 'active' : ''}" onclick="selectPdpSwatch(this, '${escapeHtml(sw.name)}')">
+          <span class="pdp-swatch-circle" style="--swatch-bg: ${sw.color};"></span>
+          <span>${escapeHtml(sw.name)}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectPdpSwatch(btn, finishName) {
+      selectedFinishName = finishName;
+      const listEl = document.getElementById('pdpSwatchesList');
+      if (listEl) listEl.querySelectorAll('.pdp-swatch-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const labelEl = document.getElementById('pdpSwatchSelectedLabel');
+      if (labelEl) labelEl.textContent = finishName;
+      if (typeof updatePdpWhatsAppUrl === 'function') updatePdpWhatsAppUrl();
+    }
+
+    function openCustomDimModal() {
+      const overlay = document.getElementById('customDimOverlay');
+      if (!overlay) return;
+      const prodInput = document.getElementById('customDimProduct');
+      if (prodInput && currentProduct) prodInput.value = currentProduct.name;
+      const finishSel = document.getElementById('customDimFinish');
+      if (finishSel && selectedFinishName) {
+        const hasOpt = Array.from(finishSel.options).some(o => o.value === selectedFinishName);
+        if (hasOpt) finishSel.value = selectedFinishName;
+      }
+      overlay.classList.add('open');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeCustomDimModal() {
+      const overlay = document.getElementById('customDimOverlay');
+      if (overlay) overlay.classList.remove('open');
+      document.body.classList.remove('modal-open');
+    }
+
+    function submitCustomDimQuote(e) {
+      e.preventDefault();
+      const prodName = currentProduct ? currentProduct.name : 'Solid Wood Furniture';
+      const l = (document.getElementById('customDimL')?.value || '').trim();
+      const w = (document.getElementById('customDimW')?.value || '').trim();
+      const h = (document.getElementById('customDimH')?.value || '').trim();
+      const finish = document.getElementById('customDimFinish')?.value || selectedFinishName;
+      const notes = (document.getElementById('customDimNotes')?.value || '').trim();
+      const dims = [l ? `L: ${l}` : '', w ? `W: ${w}` : '', h ? `H: ${h}` : ''].filter(Boolean).join(', ');
+      const msg = [
+        `Hello Hussnain Premium Furniture!`,
+        `I would like a custom size quote for: *${prodName}*`,
+        dims ? `• Custom Dimensions: ${dims}` : '',
+        `• Preferred Finish: ${finish}`,
+        notes ? `• Notes: ${notes}` : ''
+      ].filter(Boolean).join('\n');
+      const waNum = (typeof getStoreConfig === 'function' && getStoreConfig().whatsapp?.number) || '923126641104';
+      window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      closeCustomDimModal();
     }
 
     function handlePdpWishlist() {

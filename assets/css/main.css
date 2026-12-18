@@ -3,7 +3,7 @@
    Auros-Inspired Studio White, Soft Sage-Mint, Warm Blush & Architectural Ink
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
 :root {
   /* Palette — Editorial Studio White & Minimal Furniture Neutrals */
@@ -36,11 +36,12 @@
   --text-secondary: #525252;
   --text-muted: #6b6b6b;
 
-  --border-glass: #ebebeb;
-  --border-subtle: #ebebeb;
-  --border-medium: #d8d8d8;
+  --border-glass: rgba(17, 17, 17, 0.075);
+  --border-subtle: rgba(17, 17, 17, 0.075);
+  --border-medium: rgba(17, 17, 17, 0.14);
   --border-glass-hover: #111111;
 
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-display: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
@@ -52,11 +53,11 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
-  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.04);
-  --shadow-card-hover: 0 10px 28px rgba(0, 0, 0, 0.08);
-  --shadow-pill: 0 4px 16px rgba(0, 0, 0, 0.06);
-  --shadow-floating: 0 10px 28px rgba(0, 0, 0, 0.1);
+  --shadow-sm: 0 2px 8px rgba(17, 17, 17, 0.035);
+  --shadow-card: 0 8px 28px rgba(17, 17, 17, 0.05);
+  --shadow-card-hover: 0 18px 42px rgba(17, 17, 17, 0.09);
+  --shadow-pill: 0 6px 22px rgba(17, 17, 17, 0.06);
+  --shadow-floating: 0 14px 34px rgba(17, 17, 17, 0.1);
 }
 
 /* ── Base Reset ── */
@@ -2908,4 +2909,316 @@ textarea::placeholder,
   .user-field-input::placeholder {
     font-size: 0.82rem !important;
   }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   LUXURY EDITORIAL POLISH: PAPER GRAIN, SERIF PAIRINGS, SWATCHES & HOVER SWAP
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. Subtle 2.6% Linen/Paper Grain Overlay across entire site */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* 2. Editorial Serif Pairing + Refined Display Weights (500–600) */
+.auros-section-title,
+.auros-section-header h2,
+.auros-promo-title,
+.shop-page-title,
+.about-sec-title,
+.about-cta-title,
+.article-title,
+.pdp-title,
+#pdpTitle {
+  font-family: var(--font-serif) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.auros-section-title,
+.auros-section-header h2 {
+  font-size: clamp(2rem, 3.4vw, 2.75rem) !important;
+  line-height: 1.12 !important;
+}
+
+.auros-promo-title {
+  font-size: clamp(2.25rem, 4vw, 3.25rem) !important;
+  line-height: 1.04 !important;
+  text-transform: none !important;
+}
+
+.auros-testimonial-quote {
+  font-family: var(--font-serif) !important;
+  font-style: italic;
+  font-weight: 500 !important;
+  font-size: clamp(1.3rem, 2.2vw, 1.72rem) !important;
+  line-height: 1.45 !important;
+}
+
+.auros-product-title,
+.product-card-title a,
+.auros-blog-title,
+.blog-card-title {
+  font-family: var(--font-serif) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+}
+
+.auros-product-title,
+.product-card-title a {
+  font-size: 1.08rem !important;
+  line-height: 1.28 !important;
+}
+
+.auros-editorial-eyebrow {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #1f4d46;
+  margin-bottom: 6px;
+}
+
+/* 3. Image-First Hover Crossfade on Product Cards (Home & Shop) */
+.card-hover-secondary {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.product-card:hover .card-hover-secondary,
+.auros-product-card:hover .card-hover-secondary {
+  opacity: 1;
+  transform: scale(1.01);
+}
+
+/* 4. Interactive Wood & Fabric Swatches (Cards & Product Page) */
+.card-swatches-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 7px;
+  flex-wrap: wrap;
+}
+
+.card-swatch-dot {
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(17, 17, 17, 0.16);
+  background: var(--swatch-bg, #8b5a2b);
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.card-swatch-dot:hover {
+  transform: scale(1.18);
+  border-color: rgba(17, 17, 17, 0.5);
+}
+
+.card-swatch-dot.active {
+  border-color: #111111;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px #111111;
+  transform: scale(1.1);
+}
+
+.pdp-swatches-wrap {
+  margin: 4px 0 6px;
+}
+
+.pdp-swatch-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  margin-bottom: 10px;
+}
+
+.pdp-swatch-header strong {
+  color: var(--text-pure);
+  font-weight: 600;
+}
+
+.pdp-swatch-selected {
+  color: #1f4d46;
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+.pdp-swatches-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pdp-swatch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: #ffffff;
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.16s ease, background-color 0.2s ease;
+}
+
+.pdp-swatch-btn:hover {
+  border-color: rgba(17, 17, 17, 0.32);
+  transform: translateY(-1px);
+}
+
+.pdp-swatch-btn.active {
+  border-color: #111111;
+  background: #faf9f5;
+  box-shadow: 0 0 0 1px #111111;
+  font-weight: 600;
+}
+
+.pdp-swatch-circle {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(17, 17, 17, 0.18);
+  flex-shrink: 0;
+  background: var(--swatch-bg, #8b5a2b);
+}
+
+/* 5. Product Page Custom Dimensions Quick-Quote Button & Modal */
+.pdp-custom-size-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 44px;
+  padding: 0 18px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(31, 77, 70, 0.28);
+  background: rgba(255, 255, 255, 0.76);
+  color: #1f4d46;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.18s ease;
+}
+
+.pdp-custom-size-btn:hover {
+  background: #1f4d46;
+  border-color: #1f4d46;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.custom-dim-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 17, 17, 0.5);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 2100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.custom-dim-overlay.open {
+  display: flex;
+}
+
+.custom-dim-modal {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(17, 17, 17, 0.2);
+  overflow: hidden;
+  animation: rbFadeUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.custom-dim-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.custom-dim-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--text-pure);
+}
+
+.custom-dim-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.custom-dim-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.custom-dim-field label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.custom-dim-field input,
+.custom-dim-field select,
+.custom-dim-field textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border-medium);
+  background: #faf9f5;
+  color: var(--text-pure);
+  font-size: 0.84rem;
+  font-family: var(--font-body);
+}
+
+.custom-dim-field input:focus,
+.custom-dim-field select:focus,
+.custom-dim-field textarea:focus {
+  outline: none;
+  border-color: #1f4d46;
+  background: #ffffff;
 }

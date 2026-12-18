@@ -1604,6 +1604,56 @@ function renderSearchResults(query) {
   `).join('');
 }
 
+/* ── Shared Wood & Fabric Swatches + Secondary Hover Image Helpers ── */
+const HPF_FINISH_SWATCHES = {
+  sheesham: { id: 'sheesham', name: 'Natural Sheesham', color: 'linear-gradient(135deg, #b87a4b 0%, #8a5228 100%)' },
+  walnut: { id: 'walnut', name: 'Dark Walnut', color: 'linear-gradient(135deg, #5c3a24 0%, #362013 100%)' },
+  oak: { id: 'oak', name: 'Smoked Oak', color: 'linear-gradient(135deg, #8c7a66 0%, #5c4e3f 100%)' },
+  boucle: { id: 'boucle', name: 'Cream Bouclé', color: 'linear-gradient(135deg, #f4efe6 0%, #ddd4c4 100%)' },
+  emerald: { id: 'emerald', name: 'Emerald Velvet', color: 'linear-gradient(135deg, #245c52 0%, #143a33 100%)' }
+};
+
+function getProductSwatches(product) {
+  if (!product) return [HPF_FINISH_SWATCHES.sheesham, HPF_FINISH_SWATCHES.walnut, HPF_FINISH_SWATCHES.oak];
+  const cat = String(product.category || '').toLowerCase();
+  if (cat.includes('sofa') || cat.includes('chair') || cat.includes('lounge')) {
+    return [
+      HPF_FINISH_SWATCHES.walnut,
+      HPF_FINISH_SWATCHES.sheesham,
+      HPF_FINISH_SWATCHES.boucle,
+      HPF_FINISH_SWATCHES.emerald
+    ];
+  }
+  if (cat.includes('bed')) {
+    return [
+      HPF_FINISH_SWATCHES.sheesham,
+      HPF_FINISH_SWATCHES.walnut,
+      HPF_FINISH_SWATCHES.oak,
+      HPF_FINISH_SWATCHES.boucle
+    ];
+  }
+  return [
+    HPF_FINISH_SWATCHES.sheesham,
+    HPF_FINISH_SWATCHES.walnut,
+    HPF_FINISH_SWATCHES.oak
+  ];
+}
+
+function getProductSecondaryImage(product) {
+  if (!product) return '';
+  const imgs = Array.isArray(product.images) && product.images.length > 1
+    ? product.images
+    : (Array.isArray(product.gallery) && product.gallery.length > 1 ? product.gallery : []);
+  const alt = imgs.find(src => src && src !== product.img);
+  if (alt) return alt;
+  const cat = String(product.category || '').toLowerCase();
+  if (cat.includes('sofa')) return 'assets/images/hero-chair.webp';
+  if (cat.includes('chair')) return 'assets/images/prod-chair-cane.webp';
+  if (cat.includes('dining')) return 'assets/images/prod-table-marble.webp';
+  if (cat.includes('bed')) return 'assets/images/prod-sideboard-oak.webp';
+  return 'assets/images/banner-craft.webp';
+}
+
 /* ── Auto-migrate legacy cached .png asset paths to optimized .webp ── */
 (function migrateCachedPngAssetsToWebp() {
   try {
