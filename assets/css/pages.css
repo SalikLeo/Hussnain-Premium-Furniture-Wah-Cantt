@@ -3307,13 +3307,16 @@ a.blog-page-card {
   z-index: 0;
 }
 
-/* Subtle Full-Hero Product Photo Backdrop (14% visibility, seamlessly feathered edges) */
+/* Subtle Full-Hero Product Photo Backdrop (16% visibility, seamlessly feathered edges + 3D parallax tilt) */
 .ms-bg-photo-wrap {
   position: absolute;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
   z-index: 1;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .ms-bg-photo {

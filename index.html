@@ -11,7 +11,7 @@
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="assets/css/main.css?v=7.5">
-  <link rel="stylesheet" href="assets/css/pages.css?v=9.8">
+  <link rel="stylesheet" href="assets/css/pages.css?v=9.9">
 </head>
 <body>
 
@@ -752,8 +752,9 @@
         if (prevBtn) prevBtn.addEventListener('click', () => { kickArrow(prevBtn, 'ms-arrow-kick-left'); goToSlide(currentIdx - 1, -1); startAutoSlide(); });
         if (nextBtn) nextBtn.addEventListener('click', () => { kickArrow(nextBtn, 'ms-arrow-kick-right'); goToSlide(currentIdx + 1, 1); startAutoSlide(); });
 
-        // Subtle MotionSites 3D perspective tilt on hero product frame (desktop pointer only)
+        // Subtle MotionSites 3D perspective tilt on hero product frame & opposing 3D depth parallax on bg photo (desktop pointer only)
         const stageEl = document.getElementById('msHeroStage');
+        const bgPhotoWrap = document.querySelector('.ms-bg-photo-wrap');
         if (stageEl && !reducedMotion && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
           let tiltRaf = null;
           heroEl.addEventListener('mousemove', (e) => {
@@ -764,6 +765,9 @@
               const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
               const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
               stageEl.style.transform = `perspective(950px) rotateY(${(nx * 4.5).toFixed(2)}deg) rotateX(${(-ny * 3.8).toFixed(2)}deg)`;
+              if (bgPhotoWrap) {
+                bgPhotoWrap.style.transform = `perspective(1200px) translate3d(${(-nx * 18).toFixed(1)}px, ${(-ny * 14).toFixed(1)}px, 0) rotateY(${(-nx * 3.8).toFixed(2)}deg) rotateX(${(ny * 3.2).toFixed(2)}deg) scale(1.03)`;
+              }
               if (piecePill) {
                 piecePill.style.setProperty('--ms-px', `${(-nx * 6).toFixed(1)}px`);
                 piecePill.style.setProperty('--ms-py', `${(-ny * 4).toFixed(1)}px`);
@@ -772,6 +776,7 @@
           }, { passive: true });
           heroEl.addEventListener('mouseleave', () => {
             stageEl.style.transform = '';
+            if (bgPhotoWrap) bgPhotoWrap.style.transform = '';
             if (piecePill) {
               piecePill.style.setProperty('--ms-px', '0px');
               piecePill.style.setProperty('--ms-py', '0px');
