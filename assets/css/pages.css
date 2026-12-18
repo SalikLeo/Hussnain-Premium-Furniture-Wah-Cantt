@@ -5365,6 +5365,15 @@ a.contact-dark-val:hover {
   color: #1f4d46;
 }
 
+.concierge-mode-btn:focus {
+  outline: none;
+}
+
+.concierge-mode-btn:focus-visible {
+  outline: 2px solid rgba(31, 77, 70, 0.35);
+  outline-offset: 2px;
+}
+
 .concierge-form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
