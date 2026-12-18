@@ -382,9 +382,6 @@
       const row = btn.closest('.card-swatches-row');
       if (row) row.querySelectorAll('.card-swatch-dot').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      if (typeof showToast === 'function') {
-        showToast(`Finish selected: ${finishName}`, 'info');
-      }
     }
 
     function handleWishToggle(productId, btnEl) {
