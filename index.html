@@ -11,7 +11,7 @@
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="assets/css/main.css?v=7.5">
-  <link rel="stylesheet" href="assets/css/pages.css?v=10.2">
+  <link rel="stylesheet" href="assets/css/pages.css?v=10.3">
 </head>
 <body>
 
@@ -170,6 +170,29 @@
           <!-- Rendered dynamically -->
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ═══ 4B. EDITORIAL "SHOP THE ROOM" LOOKBOOK HOTSPOTS ══════════ -->
+  <section class="auros-section lookbook-section" id="shopTheRoom">
+    <div class="site-container">
+      <div class="auros-section-header">
+        <span class="auros-editorial-eyebrow">CURATED LIVING · LOOKBOOK</span>
+        <h2 class="auros-section-title">Shop the Room</h2>
+        <p class="auros-section-sub">Hover or tap any numbered pin to explore each solid wood piece styled in this space.</p>
+      </div>
+
+      <div class="lookbook-stage" id="lookbookStage">
+        <img src="assets/images/prod-dining-sheesham.webp" alt="Curated Hussnain Living Room Lookbook" class="lookbook-photo" loading="lazy" decoding="async">
+        <div class="lookbook-vignette" aria-hidden="true"></div>
+        <div class="lookbook-caption" aria-hidden="true">THE WAH CANTT LIVING ROOM &middot; 3 FEATURED PIECES</div>
+
+        <!-- Hotspots populated dynamically with live catalog prices & links -->
+        <div class="lookbook-pins-layer" id="lookbookPinsLayer"></div>
+      </div>
+
+      <!-- Mobile Active Piece Card (cleanly shown below photo on <= 768px) -->
+      <div class="lookbook-mobile-bar" id="lookbookMobileBar"></div>
     </div>
   </section>
 
@@ -1082,15 +1105,156 @@
       }
     }
 
+    function initShopTheRoom() {
+      const pinsLayer = document.getElementById('lookbookPinsLayer');
+      const mobileBar = document.getElementById('lookbookMobileBar');
+      const stage = document.getElementById('lookbookStage');
+      if (!pinsLayer || !stage) return;
+
+      const catalog = typeof getCatalogProducts === 'function' ? getCatalogProducts() : [];
+      const pickProd = (cat, fallback) => {
+        const m = catalog.find(p => p && (p.id === fallback.id || p.category === cat));
+        return m ? { id: m.id, name: m.name, categoryLabel: m.categoryLabel || fallback.categoryLabel, price: m.price, img: m.img } : fallback;
+      };
+
+      const spots = [
+        {
+          num: '01',
+          x: 41,
+          y: 54,
+          align: 'right',
+          product: pickProd('sofas', {
+            id: 'hpf-miro-sofa-01',
+            name: 'Miro 3-Seater Walnut Sofa',
+            categoryLabel: 'Sofas',
+            price: 145000,
+            img: 'assets/images/prod-sofa-walnut.webp'
+          })
+        },
+        {
+          num: '02',
+          x: 54,
+          y: 69,
+          align: 'top',
+          product: pickProd('tables', {
+            id: 'hpf-marble-table-01',
+            name: 'Carrara Marble Coffee Table',
+            categoryLabel: 'Coffee & Side Tables',
+            price: 48000,
+            img: 'assets/images/prod-table-marble.webp'
+          })
+        },
+        {
+          num: '03',
+          x: 72,
+          y: 38,
+          align: 'left',
+          product: pickProd('lighting', {
+            id: 'hpf-janus-lamp-01',
+            name: 'Janus Brass & Bentwood Lamp',
+            categoryLabel: 'Lighting & Decor',
+            price: 18500,
+            img: 'assets/images/prod-lamp-brass.webp'
+          })
+        }
+      ];
+
+      const fmtPrice = (v) => typeof formatPrice === 'function' ? formatPrice(v) : `Rs. ${Number(v || 0).toLocaleString('en-PK')}`;
+
+      const renderMobileCard = (idx) => {
+        if (!mobileBar) return;
+        const s = spots[idx] || spots[0];
+        const p = s.product;
+        const url = `product.html?id=${encodeURIComponent(p.id)}`;
+        mobileBar.innerHTML = `
+          <div class="lookbook-mobile-pills" role="tablist" aria-label="Featured room pieces">
+            ${spots.map((sp, i) => `
+              <button type="button" class="lookbook-mobile-pill${i === idx ? ' active' : ''}" data-spot="${i}" role="tab" aria-selected="${i === idx ? 'true' : 'false'}">
+                <span>${sp.num}</span> ${escapeHtml(sp.product.categoryLabel || sp.product.name)}
+              </button>
+            `).join('')}
+          </div>
+          <a href="${url}" class="lookbook-mobile-card">
+            <img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.name)}" class="lookbook-mobile-thumb" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/prod-sofa-walnut.webp'">
+            <div class="lookbook-mobile-info">
+              <span class="lookbook-mini-cat">${s.num} &middot; ${escapeHtml(p.categoryLabel || 'Furniture')}</span>
+              <strong class="lookbook-mini-name">${escapeHtml(p.name)}</strong>
+              <span class="lookbook-mini-price">${fmtPrice(p.price)}</span>
+            </div>
+            <span class="lookbook-mobile-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+          </a>
+        `;
+      };
+
+      const setActiveSpot = (idx, openDesktopCard = true) => {
+        pinsLayer.querySelectorAll('.lookbook-spot').forEach((el, i) => {
+          el.classList.toggle('is-active', openDesktopCard && i === idx);
+          const btn = el.querySelector('.lookbook-pin');
+          if (btn) btn.setAttribute('aria-expanded', (openDesktopCard && i === idx) ? 'true' : 'false');
+        });
+        renderMobileCard(idx);
+      };
+
+      pinsLayer.innerHTML = spots.map((s, idx) => {
+        const p = s.product;
+        const url = `product.html?id=${encodeURIComponent(p.id)}`;
+        return `
+          <div class="lookbook-spot lookbook-align-${s.align}${idx === 0 ? ' is-active' : ''}" style="left: ${s.x}%; top: ${s.y}%;" data-spot="${idx}">
+            <button type="button" class="lookbook-pin" aria-label="View ${escapeHtml(p.name)}" aria-expanded="${idx === 0 ? 'true' : 'false'}">
+              <span class="lookbook-pin-pulse" aria-hidden="true"></span>
+              <span class="lookbook-pin-num">${s.num}</span>
+            </button>
+            <a href="${url}" class="lookbook-card">
+              <img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.name)}" class="lookbook-card-thumb" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/prod-sofa-walnut.webp'">
+              <div class="lookbook-card-meta">
+                <span class="lookbook-mini-cat">${escapeHtml(p.categoryLabel || 'Solid Wood')}</span>
+                <strong class="lookbook-mini-name">${escapeHtml(p.name)}</strong>
+                <div class="lookbook-card-foot">
+                  <span class="lookbook-mini-price">${fmtPrice(p.price)}</span>
+                  <span class="lookbook-mini-link">View <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                </div>
+              </div>
+            </a>
+          </div>
+        `;
+      }).join('');
+
+      renderMobileCard(0);
+
+      pinsLayer.addEventListener('click', (e) => {
+        const pinBtn = e.target.closest('.lookbook-pin');
+        if (!pinBtn) return;
+        const spotEl = pinBtn.closest('.lookbook-spot');
+        const idx = parseInt(spotEl?.dataset.spot || '0', 10);
+        if (!isNaN(idx)) setActiveSpot(idx, true);
+      });
+
+      pinsLayer.querySelectorAll('.lookbook-spot').forEach((spotEl, idx) => {
+        spotEl.addEventListener('mouseenter', () => {
+          if (window.innerWidth > 768) setActiveSpot(idx, true);
+        });
+      });
+
+      if (mobileBar) {
+        mobileBar.addEventListener('click', (e) => {
+          const pill = e.target.closest('.lookbook-mobile-pill');
+          if (!pill) return;
+          const idx = parseInt(pill.dataset.spot || '0', 10);
+          if (!isNaN(idx)) setActiveSpot(idx, true);
+        });
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       window.renderHomeProducts = renderHomeProducts;
       renderHomeProducts();
       initHeroReactBits();
+      initShopTheRoom();
       initReviewCarousel();
       initLiveSectionSwaps();
-      window.addEventListener('hpf:products-reloaded', renderHomeProducts);
-      window.addEventListener('rev:products-loaded', renderHomeProducts);
-      window.addEventListener('rev:products-reloaded', renderHomeProducts);
+      window.addEventListener('hpf:products-reloaded', () => { renderHomeProducts(); initShopTheRoom(); });
+      window.addEventListener('rev:products-loaded', () => { renderHomeProducts(); initShopTheRoom(); });
+      window.addEventListener('rev:products-reloaded', () => { renderHomeProducts(); initShopTheRoom(); });
     });
   </script>
 </body>
