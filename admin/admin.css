@@ -4626,3 +4626,100 @@ textarea::placeholder,
     font-size: 0.78rem !important;
   }
 }
+
+/* ── Admin Wood & Fabric Swatch Picker (Upload & Edit Product) ── */
+.admin-swatch-box {
+  background: #FAF9F5;
+  border: 1px solid #E6E4DC;
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-swatch-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.admin-swatch-count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #1F4D46;
+  background: #E6F2EE;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.admin-swatch-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.admin-swatch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px 5px 7px;
+  border-radius: 999px;
+  border: 1px solid #DFDDD5;
+  background: #FFFFFF;
+  color: #374151;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+}
+
+.admin-swatch-chip:hover {
+  border-color: #111111;
+  transform: translateY(-1px);
+}
+
+.admin-swatch-chip.is-selected {
+  border-color: #111111;
+  background: #111111;
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(17, 17, 17, 0.14);
+}
+
+.admin-swatch-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(17, 17, 17, 0.22);
+  flex-shrink: 0;
+}
+
+.admin-swatch-chip.is-selected .admin-swatch-dot {
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+.admin-swatch-check {
+  font-size: 0.65rem;
+  color: #7bf0a5;
+}
+
+.admin-custom-swatch-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #E2DFD6;
+}
+
+.admin-color-input {
+  width: 36px;
+  height: 36px;
+  padding: 2px;
+  border-radius: 8px;
+  border: 1px solid #DFDDD5;
+  background: #FFFFFF;
+  cursor: pointer;
+  flex-shrink: 0;
+}

@@ -1614,6 +1614,11 @@ const HPF_FINISH_SWATCHES = {
 };
 
 function getProductSwatches(product) {
+  if (product && Array.isArray(product.swatches) && product.swatches.length > 0) {
+    return product.swatches
+      .filter(s => s && s.name && s.color)
+      .map(s => ({ id: String(s.name).toLowerCase().replace(/[^a-z0-9]+/g, '-'), name: s.name, color: s.color }));
+  }
   if (!product) return [HPF_FINISH_SWATCHES.sheesham, HPF_FINISH_SWATCHES.walnut, HPF_FINISH_SWATCHES.oak];
   const cat = String(product.category || '').toLowerCase();
   if (cat.includes('sofa') || cat.includes('chair') || cat.includes('lounge')) {
