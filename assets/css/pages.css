@@ -5251,3 +5251,169 @@ a.contact-dark-val:hover {
     animation: none !important;
   }
 }
+
+/* ── Subtle Scroll-Parallax Depth on Craft Banner & Lookbook Photo ── */
+.auros-promo-media img.has-scroll-parallax,
+.lookbook-photo.has-scroll-parallax {
+  animation: none !important;
+  transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.09);
+  transition: transform 0.22s ease-out;
+  will-change: transform;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   LUXURY CONCIERGE / PRIVATE SHOWROOM VISIT BOOKING CARD (about & contact)
+   ══════════════════════════════════════════════════════════════════════════ */
+.concierge-section {
+  padding: 28px 0 44px;
+}
+
+.concierge-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  padding: 36px 40px;
+  box-shadow: 0 18px 46px rgba(17, 17, 17, 0.06);
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.concierge-copy h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3vw, 2.45rem);
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--text-pure);
+  margin: 0 0 12px;
+}
+
+.concierge-copy p {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin: 0 0 18px;
+}
+
+.concierge-perks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #243634;
+}
+
+.concierge-perks li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.concierge-perks i {
+  color: #1f4d46;
+  font-size: 0.78rem;
+}
+
+.concierge-form-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.concierge-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #f2f1ec;
+  border: 1px solid var(--border-subtle);
+}
+
+.concierge-mode-btn {
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 9px 10px;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.concierge-mode-btn.active {
+  background: #ffffff;
+  color: #111111;
+  border-color: rgba(17, 17, 17, 0.08);
+  box-shadow: 0 2px 8px rgba(17, 17, 17, 0.07);
+}
+
+.concierge-mode-btn.active i {
+  color: #1f4d46;
+}
+
+.concierge-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.concierge-field label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+}
+
+.concierge-field input,
+.concierge-field select {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-medium);
+  background: #faf9f5;
+  color: var(--text-pure);
+  font-size: 0.85rem;
+  font-family: var(--font-body);
+}
+
+.concierge-field input:focus,
+.concierge-field select:focus {
+  outline: none;
+  border-color: #1f4d46;
+  background: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .concierge-card {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 24px 20px;
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .concierge-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .concierge-mode-btn {
+    font-size: 0.72rem;
+    padding: 8px 6px;
+  }
+}

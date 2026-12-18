@@ -891,14 +891,161 @@
     window.addEventListener('resize', updateHeroState, { passive: true });
   }
 
+  function initPageTransitionCurtain() {
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) return;
+
+    let curtain = document.getElementById('hpfPageCurtain');
+    if (!curtain) {
+      curtain = document.createElement('div');
+      curtain.id = 'hpfPageCurtain';
+      curtain.className = 'hpf-page-curtain is-entering';
+      curtain.setAttribute('aria-hidden', 'true');
+      curtain.innerHTML = '<span class="hpf-curtain-mark">HUSSNAIN.</span>';
+      document.body.appendChild(curtain);
+    }
+
+    // Smooth ultra-fast fade-in reveal on page arrival
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        curtain.classList.remove('is-entering', 'is-leaving');
+      });
+    });
+
+    // Clear curtain cleanly if returning via bfcache (Back/Forward button)
+    window.addEventListener('pageshow', () => {
+      curtain.classList.remove('is-entering', 'is-leaving');
+    });
+
+    // Intercept internal HTML link clicks for a crisp 0.36s editorial fade-out
+    if (!window.__hpfCurtainBound) {
+      window.__hpfCurtainBound = true;
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        const link = e.target.closest('a[href]');
+        if (!link) return;
+        const href = link.getAttribute('href') || '';
+        if (
+          !href ||
+          href.startsWith('#') ||
+          href.startsWith('mailto:') ||
+          href.startsWith('tel:') ||
+          href.startsWith('javascript:') ||
+          link.target === '_blank' ||
+          link.hasAttribute('download')
+        ) return;
+
+        let dest;
+        try { dest = new URL(href, window.location.href); } catch (err) { return; }
+        if (dest.origin !== window.location.origin) return;
+        if (dest.pathname === window.location.pathname && dest.search === window.location.search) return;
+
+        e.preventDefault();
+        curtain.classList.add('is-leaving');
+        setTimeout(() => {
+          window.location.href = dest.href;
+        }, 340);
+      });
+    }
+  }
+
+  function initScrollParallax() {
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+    if (reducedMotion || !isFinePointer) return;
+
+    const targets = Array.from(document.querySelectorAll('.auros-promo-banner, .lookbook-stage'));
+    if (!targets.length) return;
+
+    let rafPending = false;
+    const updateParallax = () => {
+      rafPending = false;
+      const vh = window.innerHeight || 800;
+      targets.forEach((box) => {
+        const img = box.querySelector('.auros-promo-media img, .lookbook-photo');
+        if (!img) return;
+        const rect = box.getBoundingClientRect();
+        if (rect.bottom < -40 || rect.top > vh + 40) return;
+        const progress = (rect.top + rect.height / 2 - vh / 2) / (vh / 2 + rect.height / 2);
+        const offsetY = Math.max(-22, Math.min(22, progress * 24));
+        img.style.setProperty('--parallax-y', `${offsetY.toFixed(1)}px`);
+        img.classList.add('has-scroll-parallax');
+      });
+    };
+
+    const onScroll = () => {
+      if (!rafPending) {
+        rafPending = true;
+        requestAnimationFrame(updateParallax);
+      }
+    };
+
+    updateParallax();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+  }
+
+  // Shared Private Showroom Visit / Video Walkthrough Concierge Booking (About & Contact)
+  window.selectConciergeMode = function (btn, modeVal) {
+    const card = btn.closest('.concierge-card');
+    if (!card) return;
+    card.querySelectorAll('.concierge-mode-btn').forEach(b => {
+      b.classList.toggle('active', b === btn);
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+    });
+    const modeInput = card.querySelector('input[name="conciergeMode"]');
+    if (modeInput) modeInput.value = modeVal;
+  };
+
+  window.handleConciergeBooking = function (e) {
+    e.preventDefault();
+    const form = e.target;
+    const mode = form.querySelector('input[name="conciergeMode"]')?.value || 'Private Wah Cantt Showroom Visit';
+    const name = (form.querySelector('.concierge-name')?.value || '').trim();
+    const date = (form.querySelector('.concierge-date')?.value || '').trim();
+    const slot = (form.querySelector('.concierge-slot')?.value || 'Afternoon (2:00 PM – 5:00 PM)').trim();
+    const piece = (form.querySelector('.concierge-piece')?.value || '').trim();
+
+    if (!name) {
+      if (typeof showToast === 'function') showToast('Please enter your name to book.', 'warning');
+      return;
+    }
+
+    const lines = [
+      `Hello Hussnain Premium Furniture!`,
+      `I would like to book a *${mode}*.`,
+      `• Name: ${name}`,
+      date ? `• Preferred Date: ${date}` : '',
+      `• Time Slot: ${slot}`,
+      piece ? `• Pieces to See: ${piece}` : ''
+    ].filter(Boolean).join('\n');
+
+    const waNum = (cfg.whatsapp && cfg.whatsapp.number) || '923126641104';
+    window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(lines)}`, '_blank', 'noopener,noreferrer');
+  };
+
+  function initConciergeDateDefaults() {
+    const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+    document.querySelectorAll('.concierge-date').forEach((inp) => {
+      if (!inp.min) inp.min = new Date().toISOString().slice(0, 10);
+      if (!inp.value) inp.value = tomorrow;
+    });
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
       renderMobileMenuTopCategories();
       initMobileBottomNavHeroToggle();
+      initPageTransitionCurtain();
+      initScrollParallax();
+      initConciergeDateDefaults();
     });
   } else {
     renderMobileMenuTopCategories();
     initMobileBottomNavHeroToggle();
+    initPageTransitionCurtain();
+    initScrollParallax();
+    initConciergeDateDefaults();
   }
   window.addEventListener('hpf:products-reloaded', renderMobileMenuTopCategories);
   window.addEventListener('rev:products-loaded', renderMobileMenuTopCategories);

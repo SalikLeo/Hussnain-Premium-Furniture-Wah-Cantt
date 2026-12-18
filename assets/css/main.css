@@ -3222,3 +3222,32 @@ body::before {
   border-color: #1f4d46;
   background: #ffffff;
 }
+
+/* 6. Crisp 0.38s Editorial Page-Transition Curtain */
+.hpf-page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: linear-gradient(155deg, #e7f1ee 0%, #f5efe5 55%, #e2edea 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hpf-page-curtain.is-entering,
+.hpf-page-curtain.is-leaving {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hpf-curtain-mark {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  color: #1f4d46;
+  opacity: 0.72;
+}
