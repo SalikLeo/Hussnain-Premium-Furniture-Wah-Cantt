@@ -3150,6 +3150,104 @@ a.blog-page-card {
   animation: msWordOutLeft 0.25s cubic-bezier(0.4, 0, 1, 1) forwards !important;
 }
 
+/* ── 6 Randomized Luxury Kinetic Typography Modes (React Bits + MotionSites) ── */
+.ms-giant-word,
+.ms-mobile-word {
+  perspective: 750px;
+}
+
+.ms-ch-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  line-height: 1.04;
+}
+
+.ms-ch {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+/* Crisp Soft Exit before incoming kinetic reveal */
+.ms-kw-exit {
+  animation: msKwExit 0.22s cubic-bezier(0.4, 0, 1, 1) forwards !important;
+}
+
+@keyframes msKwExit {
+  0% { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0) scale(1); }
+  100% { opacity: 0; filter: blur(6px); transform: translate3d(0, -10px, 0) scale(0.97); }
+}
+
+/* Mode 1: SplitText Editorial Mask Rise */
+.ms-kw-split-rise .ms-ch {
+  animation: msKwSplitRise 0.62s cubic-bezier(0.16, 1, 0.3, 1) var(--ch-delay, 0ms) both;
+}
+
+@keyframes msKwSplitRise {
+  0% { opacity: 0; transform: translate3d(0, 115%, 0) skewY(6deg); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) skewY(0deg); }
+}
+
+/* Mode 2: 3D Architectural Perspective Flip-In */
+.ms-kw-flip-3d .ms-ch {
+  transform-origin: 50% 65% -18px;
+  animation: msKwFlip3D 0.68s cubic-bezier(0.16, 1, 0.3, 1) var(--ch-delay, 0ms) both;
+}
+
+@keyframes msKwFlip3D {
+  0% { opacity: 0; filter: blur(4px); transform: rotateX(-86deg) translate3d(0, 18px, 0); }
+  100% { opacity: 1; filter: blur(0); transform: rotateX(0deg) translate3d(0, 0, 0); }
+}
+
+/* Mode 3: BlurText + Luxury Tracking Contraction */
+.ms-kw-blur-expand {
+  animation: msKwTrackSettle 0.78s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ms-kw-blur-expand .ms-ch {
+  animation: msKwBlurChar 0.65s cubic-bezier(0.16, 1, 0.3, 1) var(--ch-delay, 0ms) both;
+}
+
+@keyframes msKwTrackSettle {
+  0% { letter-spacing: 0.22em; }
+  100% { letter-spacing: 0.05em; }
+}
+
+@keyframes msKwBlurChar {
+  0% { opacity: 0; filter: blur(14px); transform: translate3d(0, 12px, 0) scale(1.12); }
+  100% { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* Mode 4: Center-Out Kinetic Bloom */
+.ms-kw-center-bloom .ms-ch {
+  animation: msKwCenterBloom 0.62s cubic-bezier(0.34, 1.45, 0.64, 1) var(--ch-delay, 0ms) both;
+}
+
+@keyframes msKwCenterBloom {
+  0% { opacity: 0; filter: blur(6px); transform: translate3d(0, 18px, 0) scale(0.68); }
+  100% { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* Mode 5: Editorial Curtain Wipe Reveal */
+.ms-kw-curtain-wipe {
+  animation: msKwCurtainWipe 0.72s cubic-bezier(0.16, 1, 0.3, 1) both !important;
+}
+
+@keyframes msKwCurtainWipe {
+  0% { opacity: 0.2; clip-path: inset(0 100% 0 0); transform: translate3d(-14px, 0, 0) scale(1.06); }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* Mode 6: DecryptedText Subtle Focus Lock */
+.ms-kw-decrypt {
+  animation: msKwDecryptGlow 0.55s ease both !important;
+}
+
+@keyframes msKwDecryptGlow {
+  0% { opacity: 0.35; letter-spacing: 0.1em; }
+  100% { opacity: 1; letter-spacing: 0.05em; }
+}
+
 .ms-word-anim-out-right {
   animation: msWordOutRight 0.25s cubic-bezier(0.4, 0, 1, 1) forwards !important;
 }

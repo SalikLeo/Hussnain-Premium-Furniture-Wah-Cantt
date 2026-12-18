@@ -11,7 +11,7 @@
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="assets/css/main.css?v=7.5">
-  <link rel="stylesheet" href="assets/css/pages.css?v=10.0">
+  <link rel="stylesheet" href="assets/css/pages.css?v=10.1">
 </head>
 <body>
 
@@ -676,26 +676,84 @@
               bgBase.style.background = nextSlide.bg;
             }
 
-            // 2. Smooth Blur + Directional Glide backdrop word swap (desktop + mobile)
-            const animateWordSwap = (el) => {
+            // 2. Randomized Luxury Kinetic Typography Swaps (React Bits + MotionSites inspired)
+            const wordModes = ['split-rise', 'flip-3d', 'decrypt', 'blur-expand', 'center-bloom', 'curtain-wipe'];
+            const pickWordMode = () => {
+              const pool = wordModes.filter(m => m !== heroEl._lastWordMode);
+              const chosen = pool[Math.floor(Math.random() * pool.length)];
+              heroEl._lastWordMode = chosen;
+              return chosen;
+            };
+            const chosenWordMode = pickWordMode();
+
+            const renderKineticWord = (el, word, mode) => {
               if (!el) return;
+              clearTimeout(el._wordTimer);
+              clearInterval(el._decryptInterval);
               if (reducedMotion) {
-                el.textContent = nextSlide.word;
+                el.textContent = word;
                 return;
               }
-              el.classList.remove('word-exit-left', 'word-exit-right', 'word-enter-left', 'word-enter-right', 'ms-word-anim-in-right', 'ms-word-anim-in-left', 'ms-word-anim-out-left', 'ms-word-anim-out-right');
+
+              // Graceful quick exit of current word
+              el.classList.remove(
+                'ms-kw-exit', 'ms-kw-split-rise', 'ms-kw-flip-3d',
+                'ms-kw-blur-expand', 'ms-kw-center-bloom', 'ms-kw-curtain-wipe', 'ms-kw-decrypt'
+              );
               void el.offsetWidth;
-              el.classList.add(direction >= 0 ? 'ms-word-anim-out-left' : 'ms-word-anim-out-right');
-              clearTimeout(el._wordTimer);
+              el.classList.add('ms-kw-exit');
+
               el._wordTimer = setTimeout(() => {
-                el.textContent = nextSlide.word;
-                el.classList.remove('ms-word-anim-out-left', 'ms-word-anim-out-right');
+                el.classList.remove('ms-kw-exit');
+                const chars = Array.from(word);
+
+                if (mode === 'decrypt') {
+                  // React Bits DecryptedText: sequential character lock-in
+                  const glyphPool = 'ABCDEFGHJKLMNPRSTUVWXYZ';
+                  let frame = 0;
+                  const totalFrames = chars.length * 3 + 6;
+                  el.classList.add('ms-kw-decrypt');
+                  el._decryptInterval = setInterval(() => {
+                    frame++;
+                    const lockedCount = Math.floor(frame / 3);
+                    el.textContent = chars.map((ch, idx) => {
+                      if (idx < lockedCount || ch === ' ') return ch;
+                      return glyphPool[Math.floor(Math.random() * glyphPool.length)];
+                    }).join('');
+                    if (frame >= totalFrames) {
+                      clearInterval(el._decryptInterval);
+                      el.textContent = word;
+                    }
+                  }, 36);
+                  return;
+                }
+
+                if (mode === 'curtain-wipe') {
+                  el.textContent = word;
+                  void el.offsetWidth;
+                  el.classList.add('ms-kw-curtain-wipe');
+                  return;
+                }
+
+                const mid = (chars.length - 1) / 2;
+                el.innerHTML = chars.map((ch, i) => {
+                  const delayMs = mode === 'center-bloom'
+                    ? Math.round(Math.abs(i - mid) * 58)
+                    : i * 44;
+                  const safeCh = ch === ' ' ? '&nbsp;' : ch;
+                  if (mode === 'split-rise') {
+                    return `<span class="ms-ch-mask"><span class="ms-ch" style="--ch-delay:${delayMs}ms">${safeCh}</span></span>`;
+                  }
+                  return `<span class="ms-ch" style="--ch-delay:${delayMs}ms">${safeCh}</span>`;
+                }).join('');
+
                 void el.offsetWidth;
-                el.classList.add(direction >= 0 ? 'ms-word-anim-in-right' : 'ms-word-anim-in-left');
-              }, 240);
+                el.classList.add(`ms-kw-${mode}`);
+              }, 220);
             };
-            animateWordSwap(giantWord);
-            animateWordSwap(mobileWord);
+
+            renderKineticWord(giantWord, nextSlide.word, chosenWordMode);
+            renderKineticWord(mobileWord, nextSlide.word, chosenWordMode);
 
             // 3. Crossfade + parallax product image inside the morphing hero frame & full-hero ambient backdrop
             const incoming = activeSlot === 'A' ? imgB : imgA;
