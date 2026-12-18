@@ -3151,20 +3151,42 @@ a.blog-page-card {
 }
 
 /* ── 6 Randomized Luxury Kinetic Typography Modes (React Bits + MotionSites) ── */
-.ms-giant-word,
+.ms-giant-word {
+  perspective: 750px;
+  height: 1.08em;
+  line-height: 1.08 !important;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
 .ms-mobile-word {
   perspective: 750px;
+  height: 1.08em;
+  line-height: 1.08 !important;
+  flex-shrink: 0;
+}
+
+@media (max-width: 991px) {
+  .ms-mobile-word {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 .ms-ch-mask {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  height: 1.08em;
+  line-height: 1.08;
   overflow: hidden;
-  vertical-align: bottom;
-  line-height: 1.04;
+  vertical-align: middle;
 }
 
 .ms-ch {
   display: inline-block;
+  line-height: 1;
   will-change: transform, opacity, filter;
 }
 
@@ -3635,6 +3657,16 @@ a.blog-page-card {
 .ms-tab:hover,
 .ms-tab.active {
   color: var(--text-pure);
+}
+
+.ms-tab:focus {
+  outline: none;
+}
+
+.ms-tab:focus-visible {
+  outline: 2px solid rgba(17, 17, 17, 0.35);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 .ms-tab-indicator {
