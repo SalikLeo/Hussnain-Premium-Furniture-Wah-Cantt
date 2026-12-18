@@ -3127,20 +3127,59 @@ a.blog-page-card {
   transform: scale(0.975);
 }
 
-/* Hero Giant Backdrop Word initial load rise */
+/* Hero Giant Backdrop Word initial load rise + smooth Blur-Glide slide swap */
 .ms-hero .ms-giant-word {
-  animation: msWordEnter 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.44s both;
+  animation: msWordEnter 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.44s 1 backwards;
+  will-change: transform, opacity, filter;
 }
 
 @keyframes msWordEnter {
   0% {
     opacity: 0;
+    filter: blur(10px);
     transform: translate3d(0, 22px, 0) scale(0.97);
   }
   100% {
     opacity: 1;
+    filter: blur(0);
     transform: translate3d(0, 0, 0) scale(1);
   }
+}
+
+.ms-word-anim-out-left {
+  animation: msWordOutLeft 0.25s cubic-bezier(0.4, 0, 1, 1) forwards !important;
+}
+
+.ms-word-anim-out-right {
+  animation: msWordOutRight 0.25s cubic-bezier(0.4, 0, 1, 1) forwards !important;
+}
+
+.ms-word-anim-in-right {
+  animation: msWordInRight 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+
+.ms-word-anim-in-left {
+  animation: msWordInLeft 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+
+@keyframes msWordOutLeft {
+  0% { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0) scale(1); }
+  100% { opacity: 0; filter: blur(8px); transform: translate3d(-28px, 0, 0) scale(0.97); }
+}
+
+@keyframes msWordOutRight {
+  0% { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0) scale(1); }
+  100% { opacity: 0; filter: blur(8px); transform: translate3d(28px, 0, 0) scale(0.97); }
+}
+
+@keyframes msWordInRight {
+  0% { opacity: 0; filter: blur(10px); transform: translate3d(34px, 0, 0) scale(0.97); }
+  100% { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes msWordInLeft {
+  0% { opacity: 0; filter: blur(10px); transform: translate3d(-34px, 0, 0) scale(0.97); }
+  100% { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0) scale(1); }
 }
 
 /* Floating Product Pill parallax + slide-change spring pop */

@@ -11,7 +11,7 @@
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="assets/css/main.css?v=7.5">
-  <link rel="stylesheet" href="assets/css/pages.css?v=9.9">
+  <link rel="stylesheet" href="assets/css/pages.css?v=10.0">
 </head>
 <body>
 
@@ -679,32 +679,26 @@
               bgBase.style.background = nextSlide.bg;
             }
 
-            // 2. Parallax backdrop word swap (desktop + mobile above-image word)
-            if (giantWord) {
-              if (!reducedMotion) {
-                giantWord.classList.add(direction >= 0 ? 'word-exit-left' : 'word-exit-right');
-                setTimeout(() => {
-                  giantWord.textContent = nextSlide.word;
-                  giantWord.classList.remove('word-exit-left', 'word-exit-right');
-                  giantWord.classList.add(direction >= 0 ? 'word-enter-right' : 'word-enter-left');
-                  void giantWord.offsetWidth;
-                  giantWord.classList.remove('word-enter-right', 'word-enter-left');
-                }, 240);
-              } else {
-                giantWord.textContent = nextSlide.word;
+            // 2. Smooth Blur + Directional Glide backdrop word swap (desktop + mobile)
+            const animateWordSwap = (el) => {
+              if (!el) return;
+              if (reducedMotion) {
+                el.textContent = nextSlide.word;
+                return;
               }
-            }
-            if (mobileWord) {
-              if (!reducedMotion) {
-                mobileWord.style.opacity = '0';
-                setTimeout(() => {
-                  mobileWord.textContent = nextSlide.word;
-                  mobileWord.style.opacity = '1';
-                }, 200);
-              } else {
-                mobileWord.textContent = nextSlide.word;
-              }
-            }
+              el.classList.remove('word-exit-left', 'word-exit-right', 'word-enter-left', 'word-enter-right', 'ms-word-anim-in-right', 'ms-word-anim-in-left', 'ms-word-anim-out-left', 'ms-word-anim-out-right');
+              void el.offsetWidth;
+              el.classList.add(direction >= 0 ? 'ms-word-anim-out-left' : 'ms-word-anim-out-right');
+              clearTimeout(el._wordTimer);
+              el._wordTimer = setTimeout(() => {
+                el.textContent = nextSlide.word;
+                el.classList.remove('ms-word-anim-out-left', 'ms-word-anim-out-right');
+                void el.offsetWidth;
+                el.classList.add(direction >= 0 ? 'ms-word-anim-in-right' : 'ms-word-anim-in-left');
+              }, 240);
+            };
+            animateWordSwap(giantWord);
+            animateWordSwap(mobileWord);
 
             // 3. Crossfade + parallax product image inside the morphing hero frame & full-hero ambient backdrop
             const incoming = activeSlot === 'A' ? imgB : imgA;
