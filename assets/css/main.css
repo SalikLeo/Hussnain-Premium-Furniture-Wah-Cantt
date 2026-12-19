@@ -2963,8 +2963,6 @@ body::before {
   line-height: 1.45 !important;
 }
 
-.auros-product-title,
-.product-card-title a,
 .auros-blog-title,
 .blog-card-title {
   font-family: var(--font-serif) !important;
@@ -2974,16 +2972,17 @@ body::before {
 
 .auros-product-title,
 .product-card-title a {
-  font-size: 1.24rem !important;
-  font-weight: 700 !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.98rem !important;
+  font-weight: 600 !important;
   color: #111111 !important;
-  line-height: 1.22 !important;
+  line-height: 1.35 !important;
 }
 
 @media (max-width: 640px) {
   .auros-product-title,
   .product-card-title a {
-    font-size: 1.08rem !important;
+    font-size: 0.9rem !important;
   }
 }
 
