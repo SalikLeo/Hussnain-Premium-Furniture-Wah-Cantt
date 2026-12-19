@@ -2617,16 +2617,38 @@ html, body {
 }
 
 @media (max-width: 768px) {
-  /* Prevent iOS Safari auto-zoom when focusing inputs */
+  /* Keep mobile form controls proportional and crisp (no bloated 16px dropdowns) */
   input[type="text"],
   input[type="email"],
   input[type="tel"],
   input[type="number"],
   input[type="search"],
   input[type="password"],
-  select,
   textarea {
-    font-size: 16px !important;
+    font-size: 0.88rem;
+  }
+
+  select {
+    font-size: 0.84rem;
+  }
+
+  .search-modal-header {
+    padding: 13px 16px;
+  }
+
+  .search-input-wrap input {
+    font-size: 0.92rem;
+  }
+
+  .custom-dim-grid {
+    gap: 8px;
+  }
+
+  .custom-dim-field input,
+  .custom-dim-field select,
+  .custom-dim-field textarea {
+    font-size: 0.82rem;
+    padding: 8px 10px;
   }
 
   /* Snappier, lighter scroll reveals on phones */
