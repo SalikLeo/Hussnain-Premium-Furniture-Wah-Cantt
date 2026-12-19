@@ -2817,7 +2817,6 @@ function switchAdminView(viewName) {
   } else if (viewName === 'upload') {
     populateUploadCategorySelect();
     renderUploadedImagePreviews();
-    renderAdminSwatchPicker('upload');
   } else if (viewName === 'customers') {
     renderCustomersView();
   } else if (viewName === 'reviews') {
@@ -4798,104 +4797,13 @@ function addUploadSizeRow() {
   box.appendChild(row);
 }
 
-// ── ADMIN WOOD & FABRIC SWATCH PICKER (UPLOAD & EDIT MODAL) ────────
-const ADMIN_SWATCH_PRESETS = [
-  { name: 'Natural Sheesham', color: '#9c6234' },
-  { name: 'Dark Walnut', color: '#472b19' },
-  { name: 'Smoked Oak', color: '#756452' },
-  { name: 'Teak Honey', color: '#b57b3c' },
-  { name: 'Matte Black', color: '#1c1c1e' },
-  { name: 'Cream Bouclé', color: '#eae2d4' },
-  { name: 'Emerald Velvet', color: '#1d4f46' },
-  { name: 'Warm Beige Linen', color: '#d5c7b2' },
-  { name: 'Charcoal Grey', color: '#4b5056' },
-  { name: 'Royal Navy', color: '#1e3557' }
-];
-
-let uploadSelectedSwatches = [];
-let modalSelectedSwatches = [];
-
-function getSwatchListRef(context) {
-  return context === 'modal' ? modalSelectedSwatches : uploadSelectedSwatches;
-}
-
-function setSwatchListRef(context, list) {
-  if (context === 'modal') modalSelectedSwatches = list;
-  else uploadSelectedSwatches = list;
-}
-
-function renderAdminSwatchPicker(context) {
-  const container = document.getElementById(context === 'modal' ? 'modalSwatchesPicker' : 'upSwatchesPicker');
-  const countEl = document.getElementById(context === 'modal' ? 'modalSwatchCount' : 'upSwatchCount');
-  if (!container) return;
-
-  const selected = getSwatchListRef(context);
-  if (countEl) countEl.textContent = `${selected.length} selected`;
-
-  // Combine presets + any custom colors already selected
-  const customOnly = selected.filter(s => !ADMIN_SWATCH_PRESETS.some(p => p.name.toLowerCase() === String(s.name).toLowerCase()));
-  const allOptions = [...ADMIN_SWATCH_PRESETS, ...customOnly];
-
-  container.innerHTML = allOptions.map((sw) => {
-    const isSelected = selected.some(s => String(s.name).toLowerCase() === String(sw.name).toLowerCase());
-    return `
-      <button
-        type="button"
-        class="admin-swatch-chip${isSelected ? ' is-selected' : ''}"
-        onclick="toggleAdminSwatch('${context}', '${escapeJsAttr(sw.name)}', '${escapeJsAttr(sw.color)}')"
-        title="${escapeHtml(sw.name)}"
-      >
-        <span class="admin-swatch-dot" style="background: ${escapeHtml(sw.color)};"></span>
-        <span>${escapeHtml(sw.name)}</span>
-        ${isSelected ? '<i class="fas fa-check admin-swatch-check" aria-hidden="true"></i>' : ''}
-      </button>
-    `;
-  }).join('');
-}
-
-function toggleAdminSwatch(context, name, color) {
-  const list = [...getSwatchListRef(context)];
-  const idx = list.findIndex(s => String(s.name).toLowerCase() === String(name).toLowerCase());
-  if (idx >= 0) {
-    list.splice(idx, 1);
-  } else {
-    list.push({ name, color });
-  }
-  setSwatchListRef(context, list);
-  renderAdminSwatchPicker(context);
-}
-
-function addCustomAdminSwatch(context) {
-  const colorEl = document.getElementById(context === 'modal' ? 'modalCustomSwatchColor' : 'upCustomSwatchColor');
-  const nameEl = document.getElementById(context === 'modal' ? 'modalCustomSwatchName' : 'upCustomSwatchName');
-  const name = (nameEl?.value || '').trim();
-  const color = (colorEl?.value || '#8b5a2b').trim();
-  if (!name) {
-    showToast('Enter a color name first (e.g. Mustard Velvet).', 'warning');
-    nameEl?.focus();
-    return;
-  }
-  const list = [...getSwatchListRef(context)];
-  const existing = list.findIndex(s => String(s.name).toLowerCase() === name.toLowerCase());
-  if (existing >= 0) {
-    list[existing] = { name, color };
-  } else {
-    list.push({ name, color });
-  }
-  setSwatchListRef(context, list);
-  if (nameEl) nameEl.value = '';
-  renderAdminSwatchPicker(context);
-}
-
 function resetSimpleUploadForm() {
   const form = document.getElementById('simpleUploadForm');
   if (form) form.reset();
   const extraBox = document.getElementById('upExtraSizesContainer');
   if (extraBox) extraBox.innerHTML = '';
   uploadedProductImages = [];
-  uploadSelectedSwatches = [];
   renderUploadedImagePreviews();
-  renderAdminSwatchPicker('upload');
 }
 
 function populateUploadCategorySelect() {
@@ -4950,7 +4858,6 @@ function handleSimpleProductUpload(e) {
     sizes: allVariants.map(v => v.size),
     pricingMode: isVariable ? 'variable' : 'simple',
     variants: isVariable ? allVariants : [],
-    swatches: uploadSelectedSwatches.length ? [...uploadSelectedSwatches] : [],
     img: uploadedProductImages[0],
     gallery: [...uploadedProductImages],
     tagline: '',
@@ -5022,8 +4929,6 @@ function openProductModal(productId = null) {
         renderVariantRows([]);
       }
     }
-    modalSelectedSwatches = Array.isArray(prod.swatches) ? prod.swatches.map(s => ({ name: s.name, color: s.color })) : [];
-    renderAdminSwatchPicker('modal');
   } else {
     if (titleEl) titleEl.textContent = 'Add New Product to Catalog';
     if (idInput) idInput.value = '';
@@ -5043,8 +4948,6 @@ function openProductModal(productId = null) {
 
     setProductPricingMode('simple');
     renderVariantRows([]);
-    modalSelectedSwatches = [];
-    renderAdminSwatchPicker('modal');
   }
 
   modal.classList.add('open');
@@ -5145,7 +5048,6 @@ function handleProductFormSubmit(e) {
         isVariable,
         sizes,
         variants,
-        swatches: isVariable ? [...modalSelectedSwatches] : (Array.isArray(existing.swatches) ? existing.swatches : []),
         img,
         tagline,
         desc
@@ -5169,7 +5071,6 @@ function handleProductFormSubmit(e) {
       isVariable,
       sizes,
       variants,
-      swatches: isVariable ? [...modalSelectedSwatches] : [],
       img,
       images: [img],
       tagline: tagline || 'Handcrafted Solid Wood · Hussnain Premium Furniture',

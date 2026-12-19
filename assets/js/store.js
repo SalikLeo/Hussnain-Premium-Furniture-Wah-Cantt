@@ -1604,46 +1604,7 @@ function renderSearchResults(query) {
   `).join('');
 }
 
-/* ── Shared Wood & Fabric Swatches + Secondary Hover Image Helpers ── */
-const HPF_FINISH_SWATCHES = {
-  sheesham: { id: 'sheesham', name: 'Natural Sheesham', color: 'linear-gradient(135deg, #b87a4b 0%, #8a5228 100%)' },
-  walnut: { id: 'walnut', name: 'Dark Walnut', color: 'linear-gradient(135deg, #5c3a24 0%, #362013 100%)' },
-  oak: { id: 'oak', name: 'Smoked Oak', color: 'linear-gradient(135deg, #8c7a66 0%, #5c4e3f 100%)' },
-  boucle: { id: 'boucle', name: 'Cream Bouclé', color: 'linear-gradient(135deg, #f4efe6 0%, #ddd4c4 100%)' },
-  emerald: { id: 'emerald', name: 'Emerald Velvet', color: 'linear-gradient(135deg, #245c52 0%, #143a33 100%)' }
-};
-
-function getProductSwatches(product) {
-  if (product && Array.isArray(product.swatches) && product.swatches.length > 0) {
-    return product.swatches
-      .filter(s => s && s.name && s.color)
-      .map(s => ({ id: String(s.name).toLowerCase().replace(/[^a-z0-9]+/g, '-'), name: s.name, color: s.color }));
-  }
-  if (!product) return [HPF_FINISH_SWATCHES.sheesham, HPF_FINISH_SWATCHES.walnut, HPF_FINISH_SWATCHES.oak];
-  const cat = String(product.category || '').toLowerCase();
-  if (cat.includes('sofa') || cat.includes('chair') || cat.includes('lounge')) {
-    return [
-      HPF_FINISH_SWATCHES.walnut,
-      HPF_FINISH_SWATCHES.sheesham,
-      HPF_FINISH_SWATCHES.boucle,
-      HPF_FINISH_SWATCHES.emerald
-    ];
-  }
-  if (cat.includes('bed')) {
-    return [
-      HPF_FINISH_SWATCHES.sheesham,
-      HPF_FINISH_SWATCHES.walnut,
-      HPF_FINISH_SWATCHES.oak,
-      HPF_FINISH_SWATCHES.boucle
-    ];
-  }
-  return [
-    HPF_FINISH_SWATCHES.sheesham,
-    HPF_FINISH_SWATCHES.walnut,
-    HPF_FINISH_SWATCHES.oak
-  ];
-}
-
+/* ── Secondary Hover Image Helper ── */
 function getProductSecondaryImage(product) {
   if (!product) return '';
   const imgs = Array.isArray(product.images) && product.images.length > 1

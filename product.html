@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/main.css?v=7.7">
+  <link rel="stylesheet" href="assets/css/main.css?v=7.8">
   <link rel="stylesheet" href="assets/css/pages.css?v=10.4">
 </head>
 <body>
@@ -55,17 +55,6 @@
           <p style="color: var(--text-secondary); font-size: 1rem; line-height: 1.75;" id="pdpDescription">
             Solid walnut frame with soft ivory bouclé cushions for comfortable, modern living rooms.
           </p>
-
-          <!-- Wood & Fabric Swatches -->
-          <div class="pdp-swatches-wrap" id="pdpSwatchesWrap">
-            <div class="pdp-swatch-header">
-              <strong>Wood &amp; Fabric Finish</strong>
-              <span class="pdp-swatch-selected" id="pdpSwatchSelectedLabel">Natural Sheesham</span>
-            </div>
-            <div class="pdp-swatches-list" id="pdpSwatchesList" role="group" aria-label="Select Wood and Fabric Finish">
-              <!-- Populated dynamically -->
-            </div>
-          </div>
 
           <!-- Finish / Size Selector -->
           <div style="margin: 6px 0;">
@@ -241,7 +230,7 @@
     </div>
   </div>
 
-  <script src="assets/js/store.js?v=5.7"></script>
+  <script src="assets/js/store.js?v=5.8"></script>
   <script src="assets/js/smooth-scroll.js?v=4.7"></script>
   <script src="assets/js/user-profile.js?v=2.2"></script>
   <script src="assets/js/navbar.js?v=7.1"></script>
@@ -362,9 +351,6 @@
           <span class="size-price-tag">${formatPrice(v.price)}</span>
         </button>
       `).join('');
-
-      // Interactive Wood & Fabric Swatches
-      renderPdpSwatches(currentProduct);
 
       // Features Box
       const featuresBox = document.getElementById('pdpFeaturesList');
@@ -732,44 +718,11 @@
       }
     }
 
-    let selectedFinishName = 'Natural Sheesham';
-
-    function renderPdpSwatches(prod) {
-      const listEl = document.getElementById('pdpSwatchesList');
-      const labelEl = document.getElementById('pdpSwatchSelectedLabel');
-      if (!listEl || typeof getProductSwatches !== 'function') return;
-      const swatches = getProductSwatches(prod);
-      if (!swatches.length) return;
-      selectedFinishName = swatches[0].name;
-      if (labelEl) labelEl.textContent = selectedFinishName;
-      listEl.innerHTML = swatches.map((sw, idx) => `
-        <button type="button" class="pdp-swatch-btn ${idx === 0 ? 'active' : ''}" onclick="selectPdpSwatch(this, '${escapeHtml(sw.name)}')">
-          <span class="pdp-swatch-circle" style="--swatch-bg: ${sw.color};"></span>
-          <span>${escapeHtml(sw.name)}</span>
-        </button>
-      `).join('');
-    }
-
-    function selectPdpSwatch(btn, finishName) {
-      selectedFinishName = finishName;
-      const listEl = document.getElementById('pdpSwatchesList');
-      if (listEl) listEl.querySelectorAll('.pdp-swatch-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      const labelEl = document.getElementById('pdpSwatchSelectedLabel');
-      if (labelEl) labelEl.textContent = finishName;
-      if (typeof updatePdpWhatsAppUrl === 'function') updatePdpWhatsAppUrl();
-    }
-
     function openCustomDimModal() {
       const overlay = document.getElementById('customDimOverlay');
       if (!overlay) return;
       const prodInput = document.getElementById('customDimProduct');
       if (prodInput && currentProduct) prodInput.value = currentProduct.name;
-      const finishSel = document.getElementById('customDimFinish');
-      if (finishSel && selectedFinishName) {
-        const hasOpt = Array.from(finishSel.options).some(o => o.value === selectedFinishName);
-        if (hasOpt) finishSel.value = selectedFinishName;
-      }
       overlay.classList.add('open');
       document.body.classList.add('modal-open');
     }
@@ -786,7 +739,7 @@
       const l = (document.getElementById('customDimL')?.value || '').trim();
       const w = (document.getElementById('customDimW')?.value || '').trim();
       const h = (document.getElementById('customDimH')?.value || '').trim();
-      const finish = document.getElementById('customDimFinish')?.value || selectedFinishName;
+      const finish = document.getElementById('customDimFinish')?.value || 'Natural Sheesham';
       const notes = (document.getElementById('customDimNotes')?.value || '').trim();
       const dims = [l ? `L: ${l}` : '', w ? `W: ${w}` : '', h ? `H: ${h}` : ''].filter(Boolean).join(', ');
       const msg = [

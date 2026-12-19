@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/main.css?v=7.7">
+  <link rel="stylesheet" href="assets/css/main.css?v=7.8">
   <link rel="stylesheet" href="assets/css/pages.css?v=10.4">
 </head>
 <body>
@@ -318,7 +318,7 @@
   </section>
 
   <!-- Scripts -->
-  <script src="assets/js/store.js?v=5.7"></script>
+  <script src="assets/js/store.js?v=5.8"></script>
   <script src="assets/js/smooth-scroll.js?v=4.7"></script>
   <script src="assets/js/user-profile.js?v=2.2"></script>
   <script src="assets/js/navbar.js?v=7.1"></script>
@@ -331,7 +331,6 @@
       const safeImg = escapeHtml(p.img);
       const secondaryImg = (typeof getProductSecondaryImage === 'function') ? getProductSecondaryImage(p) : '';
       const safeSecondary = secondaryImg && secondaryImg !== p.img ? escapeHtml(secondaryImg) : '';
-      const swatches = (typeof getProductSwatches === 'function') ? getProductSwatches(p) : [];
       const isOut = p.inStock === false;
       const wished = isInWishlist(p.id);
       return `
@@ -351,22 +350,9 @@
           <div class="auros-product-info">
             <a href="product.html?id=${encodeURIComponent(p.id)}" class="auros-product-title">${safeName}</a>
             <div class="auros-product-price">${formatPrice(p.price)}</div>
-            ${swatches.length ? `
-              <div class="card-swatches-row" role="group" aria-label="Available finishes for ${safeName}">
-                ${swatches.map((sw, sIdx) => `
-                  <button type="button" class="card-swatch-dot ${sIdx === 0 ? 'active' : ''}" style="--swatch-bg: ${sw.color};" title="${escapeHtml(sw.name)}" aria-label="${escapeHtml(sw.name)}" onclick="selectCardSwatch(this, '${escapeHtml(sw.name)}')"></button>
-                `).join('')}
-              </div>
-            ` : ''}
           </div>
         </article>
       `;
-    }
-
-    function selectCardSwatch(btn, finishName) {
-      const row = btn.closest('.card-swatches-row');
-      if (row) row.querySelectorAll('.card-swatch-dot').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
     }
 
     function renderTrendingProducts() {
