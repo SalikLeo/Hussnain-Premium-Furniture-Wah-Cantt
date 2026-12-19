@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/main.css?v=8.1">
+  <link rel="stylesheet" href="assets/css/main.css?v=8.2">
   <link rel="stylesheet" href="assets/css/pages.css?v=10.7">
 </head>
 <body>
@@ -340,9 +340,6 @@
               <img src="${safeImg}" alt="${safeName}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/prod-sofa-walnut.webp'">
               ${safeSecondary ? `<img src="${safeSecondary}" alt="" aria-hidden="true" class="card-hover-secondary" loading="lazy" decoding="async">` : ''}
             </a>
-            <button type="button" class="auros-wish-btn ${wished ? 'active' : ''}" onclick="handleHomeWish('${safeId}', this)" aria-label="Save to Wishlist">
-              <i class="${wished ? 'fas' : 'far'} fa-heart"></i>
-            </button>
             <button type="button" class="auros-add-bar" ${isOut ? 'disabled style="opacity:0.6;cursor:not-allowed;"' : `onclick="handleHomeAdd('${safeId}', this)"`}>
               ${isOut ? 'OUT OF STOCK' : '+ ADD TO CART'}
             </button>
