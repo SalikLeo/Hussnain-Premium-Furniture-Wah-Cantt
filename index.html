@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/main.css?v=8.2">
-  <link rel="stylesheet" href="assets/css/pages.css?v=10.7">
+  <link rel="stylesheet" href="assets/css/main.css?v=8.3">
+  <link rel="stylesheet" href="assets/css/pages.css?v=10.8">
 </head>
 <body>
 
@@ -319,9 +319,9 @@
 
   <!-- Scripts -->
   <script src="assets/js/store.js?v=5.8"></script>
-  <script src="assets/js/smooth-scroll.js?v=4.7"></script>
+  <script src="assets/js/smooth-scroll.js?v=4.8"></script>
   <script src="assets/js/user-profile.js?v=2.2"></script>
-  <script src="assets/js/navbar.js?v=7.1"></script>
+  <script src="assets/js/navbar.js?v=7.2"></script>
   <script>
     let activeNewDesignCat = 'all';
 
@@ -789,13 +789,37 @@
           preloader.src = nextSlide.product.img;
         };
 
+        const isHeroVisible = () => {
+          const r = heroEl.getBoundingClientRect();
+          return r.bottom > 40 && r.top < (window.innerHeight || 800);
+        };
+
         let autoSlideTimer = null;
         const startAutoSlide = () => {
           if (autoSlideTimer) clearInterval(autoSlideTimer);
           autoSlideTimer = setInterval(() => {
-            if (!document.hidden) goToSlide(currentIdx + 1, 1);
+            if (!document.hidden && isHeroVisible()) goToSlide(currentIdx + 1, 1);
           }, 5200);
         };
+
+        // Native-feeling horizontal touch swipe on mobile hero
+        let heroTouchX = 0;
+        let heroTouchY = 0;
+        heroEl.addEventListener('touchstart', (e) => {
+          if (e.touches && e.touches[0]) {
+            heroTouchX = e.touches[0].clientX;
+            heroTouchY = e.touches[0].clientY;
+          }
+        }, { passive: true });
+        heroEl.addEventListener('touchend', (e) => {
+          if (!e.changedTouches || !e.changedTouches[0]) return;
+          const dx = e.changedTouches[0].clientX - heroTouchX;
+          const dy = e.changedTouches[0].clientY - heroTouchY;
+          if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+            goToSlide(dx < 0 ? currentIdx + 1 : currentIdx - 1, dx < 0 ? 1 : -1);
+            startAutoSlide();
+          }
+        }, { passive: true });
 
         const kickArrow = (btn, cls) => {
           if (!btn || reducedMotion) return;
@@ -980,25 +1004,39 @@
         if (Math.abs(dx) > 40) renderSlide(dx < 0 ? idx + 1 : idx - 1);
       }, { passive: true });
 
+      const isNearViewport = (el) => {
+        if (!el) return false;
+        const r = el.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        return r.bottom > -80 && r.top < vh + 80;
+      };
+
       setInterval(() => {
-        if (!document.hidden) renderSlide(idx + 1);
+        if (!document.hidden && isNearViewport(carousel)) renderSlide(idx + 1);
       }, 5200);
     }
 
     function initLiveSectionSwaps() {
       if (typeof getCatalogProducts !== 'function') return;
 
+      const isSectionVisible = (el) => {
+        if (!el) return false;
+        const r = el.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        return r.bottom > -80 && r.top < vh + 80;
+      };
+
       const swapImgSmooth = (imgEl, nextSrc, nextAlt) => {
         if (!imgEl || !nextSrc || imgEl.getAttribute('src') === nextSrc) return;
         const pre = new Image();
         pre.onload = () => {
-          imgEl.style.transition = 'opacity 0.4s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1)';
+          imgEl.style.transition = 'opacity 0.36s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)';
           imgEl.style.opacity = '0.18';
           setTimeout(() => {
             imgEl.src = nextSrc;
             if (nextAlt) imgEl.alt = nextAlt;
             imgEl.style.opacity = '1';
-          }, 260);
+          }, 220);
         };
         pre.src = nextSrc;
       };
@@ -1008,7 +1046,7 @@
       const featImg = document.getElementById('newDesignFeaturedImg');
       if (featCard && featImg) {
         setInterval(() => {
-          if (document.hidden) return;
+          if (document.hidden || !isSectionVisible(featCard)) return;
           const all = getCatalogProducts().filter(p => p && p.img);
           const pool = activeNewDesignCat === 'all'
             ? all
@@ -1022,9 +1060,10 @@
       }
 
       // 2. Live image swaps on the All-Categories Showcase cards (staggered)
+      const catGridEl = document.getElementById('homeCategoryGrid');
       let catSwapIdx = 0;
       setInterval(() => {
-        if (document.hidden) return;
+        if (document.hidden || !isSectionVisible(catGridEl)) return;
         const catCards = Array.from(document.querySelectorAll('#homeCategoryGrid .auros-cat-card'));
         if (!catCards.length) return;
         const card = catCards[catSwapIdx % catCards.length];
@@ -1049,7 +1088,7 @@
 
       if (grids.length) {
         setInterval(() => {
-          if (document.hidden) return;
+          if (document.hidden || !grids.some(isSectionVisible)) return;
           const allProducts = getCatalogProducts();
           const allCards = Array.from(document.querySelectorAll('#trendingProductGrid .auros-product-card, #newDesignSubgrid .auros-product-card'));
           const swappable = allCards.map(card => {
@@ -1077,7 +1116,7 @@
       const promoImg = document.querySelector('.auros-promo-media img');
       if (promoBanner && promoImg) {
         setInterval(() => {
-          if (document.hidden) return;
+          if (document.hidden || !isSectionVisible(promoBanner)) return;
           const all = getCatalogProducts().filter(p => p && p.img);
           const curSrc = promoImg.getAttribute('src') || '';
           const candidates = all.filter(p => p.img !== curSrc);

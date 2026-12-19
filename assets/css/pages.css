@@ -1346,7 +1346,7 @@
   font-size: 0.84rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -1535,7 +1535,7 @@
   font-weight: 500;
   font-size: 0.88rem;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .size-option-btn:hover {
@@ -1585,7 +1585,7 @@
   justify-content: center;
   cursor: pointer;
   flex-shrink: 0;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .btn-wish-pdp:hover,
@@ -5509,5 +5509,88 @@ a.contact-dark-val:hover {
   .form-field textarea {
     font-size: 0.88rem;
     padding: 10px 13px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   MOBILE 60/120FPS ANIMATION & GPU COMPOSITING OPTIMIZATION (pages.css)
+   ══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  /* Replace expensive per-frame Gaussian filter:blur() keyframes with pure GPU transform+opacity */
+  .ms-mobile-word,
+  .ms-giant-word,
+  .rb-blur-word {
+    will-change: transform, opacity;
+  }
+
+  @keyframes msKwExit {
+    0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    100% { opacity: 0; transform: translate3d(0, -10px, 0) scale(0.96); }
+  }
+
+  @keyframes msKwFlip3D {
+    0% { opacity: 0; transform: rotateX(-72deg) translate3d(0, 14px, 0); }
+    100% { opacity: 1; transform: rotateX(0deg) translate3d(0, 0, 0); }
+  }
+
+  @keyframes msKwBlurExpand {
+    0% { opacity: 0; transform: translate3d(0, 10px, 0) scale(1.08); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+
+  @keyframes msKwCenterBloom {
+    0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.76); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+
+  @keyframes msPanelExitNext {
+    0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    100% { opacity: 0; transform: translate3d(-24px, 0, 0) scale(0.97); }
+  }
+
+  @keyframes msPanelExitPrev {
+    0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    100% { opacity: 0; transform: translate3d(24px, 0, 0) scale(0.97); }
+  }
+
+  @keyframes msPanelEnterNext {
+    0% { opacity: 0; transform: translate3d(28px, 0, 0) scale(0.97); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+
+  @keyframes msPanelEnterPrev {
+    0% { opacity: 0; transform: translate3d(-28px, 0, 0) scale(0.97); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+
+  @keyframes rbBlurTextIn {
+    0% { opacity: 0; transform: translate3d(0, 14px, 0); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+
+  /* Avoid backdrop-filter overdraw on horizontally scrolling mobile category & sort pills */
+  .shop-sidebar-btn,
+  .shop-sort-select,
+  .blog-filter-pill {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background-color: rgba(255, 255, 255, 0.94);
+  }
+
+  .shop-sidebar-btn.active {
+    background-color: #111111;
+  }
+
+  /* Lighter blur on mobile floating lookbook / hero pills */
+  .lookbook-card,
+  .ms-piece-pill {
+    backdrop-filter: blur(6px) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+  }
+
+  /* Keep Ken Burns smooth and gentle on mobile without forcing large texture scales */
+  .auros-promo-media img,
+  .about-workshop-photo {
+    animation-duration: 18s;
   }
 }
