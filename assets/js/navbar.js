@@ -292,7 +292,21 @@
 
   const footerHtml = `
     <footer class="site-footer">
-      <div class="site-container">
+      <div class="footer-ambient-glow" aria-hidden="true"></div>
+      <div class="footer-watermark" aria-hidden="true">HUSSNAIN.</div>
+      <div class="site-container" style="position: relative; z-index: 2;">
+        <!-- Editorial Brand Header Band -->
+        <div class="footer-editorial-top">
+          <div>
+            <span class="footer-eyebrow">WAH CANTT WORKSHOP &middot; EST. 2026</span>
+            <h3 class="footer-editorial-title">Solid Pakistani Wood, Built for Generations.</h3>
+          </div>
+          <a href="shop.html" class="footer-explore-link">
+            <span>Explore Collection</span>
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
         <div class="footer-grid">
           <!-- Column 1: Brand & Contact -->
           <div class="footer-col-brand">
@@ -343,13 +357,14 @@
           </div>
 
           <!-- Column 4: Showroom & Direct Order Card -->
-          <div class="footer-cta-card">
+          <div class="footer-cta-card rb-spotlight">
+            <span class="footer-card-eyebrow">DIRECT SHOWROOM CONCIERGE</span>
             <h4 class="footer-heading">Visit or Order Direct</h4>
             <p class="footer-cta-text">
               Open Mon – Sat, 10:00 AM – 9:00 PM at our Wah Cantt showroom. Cash on Delivery across Pakistan in 5–7 days.
             </p>
             <a href="https://wa.me/${safeEsc(cfg.whatsapp.number)}?text=${encodeURIComponent("Hello Hussnain Premium Furniture! I would like to place an order or ask about custom sizes.")}"
-               target="_blank" rel="noopener noreferrer" class="footer-wa-cta">
+               target="_blank" rel="noopener noreferrer" class="footer-wa-cta btn-whatsapp">
               <i class="fab fa-whatsapp" aria-hidden="true"></i>
               <span>Order on WhatsApp</span>
             </a>
@@ -554,7 +569,7 @@
 
     // 3. React Bits SpotlightCard subtle radial light on desktop cards
     if (!reducedMotion && isFinePointer) {
-      document.querySelectorAll('.auros-cat-card, .auros-blog-card, .feature-card, .contact-info-card').forEach((card) => {
+      document.querySelectorAll('.auros-cat-card, .auros-blog-card, .feature-card, .contact-info-card, .footer-cta-card').forEach((card) => {
         if (card.dataset.rbSpotBound) return;
         card.dataset.rbSpotBound = '1';
         card.classList.add('rb-spotlight');
