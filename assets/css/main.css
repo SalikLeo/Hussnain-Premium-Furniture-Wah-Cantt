@@ -3155,7 +3155,7 @@ body::before {
   background: #ffffff;
 }
 
-/* 6. Instant Native Cross-Document View Transitions + Hairline Progress Bar */
+/* 6. Instant Native Cross-Document Directional 3D Swap Transitions */
 @view-transition {
   navigation: auto;
 }
@@ -3164,12 +3164,26 @@ body::before {
   view-transition-name: hpf-nav;
 }
 
+::view-transition-group(root) {
+  perspective: 1400px;
+}
+
 ::view-transition-old(root) {
-  animation: hpfPageOut 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: center center;
+  animation: hpfSwapOutForward 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 ::view-transition-new(root) {
-  animation: hpfPageIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: center center;
+  animation: hpfSwapInForward 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-nav-dir="back"]::view-transition-old(root) {
+  animation: hpfSwapOutBack 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-nav-dir="back"]::view-transition-new(root) {
+  animation: hpfSwapInBack 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 ::view-transition-old(hpf-nav),
@@ -3177,14 +3191,57 @@ body::before {
   animation: none;
 }
 
-@keyframes hpfPageOut {
-  from { opacity: 1; transform: translate3d(0, 0, 0); }
-  to { opacity: 0; transform: translate3d(0, -5px, 0); }
+@keyframes hpfSwapOutForward {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-4.5%, 0, 0) rotateY(-4.5deg) scale(0.98);
+  }
 }
 
-@keyframes hpfPageIn {
-  from { opacity: 0; transform: translate3d(0, 8px, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
+@keyframes hpfSwapInForward {
+  0% {
+    opacity: 0;
+    transform: translate3d(5.5%, 0, 0) rotateY(5.5deg) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes hpfSwapOutBack {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(4.5%, 0, 0) rotateY(4.5deg) scale(0.98);
+  }
+}
+
+@keyframes hpfSwapInBack {
+  0% {
+    opacity: 0;
+    transform: translate3d(-5.5%, 0, 0) rotateY(-5.5deg) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  ::view-transition-old(root) {
+    animation-duration: 0.22s;
+  }
+  ::view-transition-new(root) {
+    animation-duration: 0.28s;
+  }
 }
 
 .hpf-nav-progress {
@@ -3199,7 +3256,7 @@ body::before {
   transform-origin: left center;
   transform: scaleX(0);
   opacity: 0;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
 }
 
 .hpf-nav-progress.is-active {
@@ -3207,19 +3264,29 @@ body::before {
   transform: scaleX(0.78);
 }
 
-@keyframes hpfFallbackEnter {
-  from { opacity: 0.92; transform: translate3d(0, 6px, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
+@keyframes hpfFallbackSwapForward {
+  from { opacity: 0.85; transform: translate3d(24px, 0, 0) scale(0.99); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 
-body.hpf-fallback-enter {
-  animation: hpfFallbackEnter 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes hpfFallbackSwapBack {
+  from { opacity: 0.85; transform: translate3d(-24px, 0, 0) scale(0.99); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+body.hpf-fallback-enter-forward {
+  animation: hpfFallbackSwapForward 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body.hpf-fallback-enter-back {
+  animation: hpfFallbackSwapBack 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root),
   ::view-transition-new(root),
-  body.hpf-fallback-enter {
+  body.hpf-fallback-enter-forward,
+  body.hpf-fallback-enter-back {
     animation: none !important;
   }
 }

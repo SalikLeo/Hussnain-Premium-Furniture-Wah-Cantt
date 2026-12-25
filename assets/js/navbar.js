@@ -936,10 +936,65 @@
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const supportsViewTransition = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('view-transition-name: hpf-nav');
 
-    // Non-blocking fallback glide for older browsers without native @view-transition
+    const PAGE_ORDER = {
+      '': 0,
+      'index.html': 0,
+      'shop.html': 1,
+      'product.html': 2,
+      'about.html': 3,
+      'blog.html': 4,
+      'blog-post.html': 5,
+      'contact.html': 6,
+      'cart.html': 7,
+      'checkout.html': 8,
+      'privacy.html': 9,
+      'terms.html': 10
+    };
+
+    const getPageRank = (urlStr) => {
+      try {
+        const u = new URL(urlStr, window.location.href);
+        const file = (u.pathname.split('/').pop() || '').toLowerCase();
+        return Object.prototype.hasOwnProperty.call(PAGE_ORDER, file) ? PAGE_ORDER[file] : 1;
+      } catch (e) {
+        return 1;
+      }
+    };
+
+    // Apply direction immediately on arrival so View Transition & fallback match seamlessly
+    let storedDir = 'forward';
+    try {
+      storedDir = sessionStorage.getItem('hpf_nav_dir') || 'forward';
+    } catch (e) {}
+    document.documentElement.dataset.navDir = storedDir;
+
+    // Sync direction for browser Back/Forward & cross-document View Transitions
+    window.addEventListener('pageswap', (e) => {
+      if (!e.activation || !e.activation.entry) return;
+      const fromRank = getPageRank(window.location.href);
+      const toRank = getPageRank(e.activation.entry.url);
+      const dir = toRank < fromRank ? 'back' : 'forward';
+      document.documentElement.dataset.navDir = dir;
+      try { sessionStorage.setItem('hpf_nav_dir', dir); } catch (err) {}
+    });
+
+    window.addEventListener('pagereveal', (e) => {
+      if (!e.viewTransition) return;
+      let dir = 'forward';
+      try { dir = sessionStorage.getItem('hpf_nav_dir') || 'forward'; } catch (err) {}
+      if (window.navigation && window.navigation.activation && window.navigation.activation.from) {
+        const fromRank = getPageRank(window.navigation.activation.from.url);
+        const curRank = getPageRank(window.location.href);
+        if (curRank !== fromRank) dir = curRank < fromRank ? 'back' : 'forward';
+      }
+      document.documentElement.dataset.navDir = dir;
+    });
+
+    // Non-blocking fallback directional swap for older browsers without native @view-transition
     if (!reducedMotion && !supportsViewTransition && document.body) {
-      document.body.classList.add('hpf-fallback-enter');
-      setTimeout(() => document.body.classList.remove('hpf-fallback-enter'), 240);
+      const cls = storedDir === 'back' ? 'hpf-fallback-enter-back' : 'hpf-fallback-enter-forward';
+      document.body.classList.add(cls);
+      setTimeout(() => document.body.classList.remove(cls), 280);
     }
 
     // Sleek non-blocking 2.5px hairline top bar (only visible if network takes a moment)
@@ -995,12 +1050,17 @@
       document.addEventListener('pointerenter', prefetchLink, true);
       document.addEventListener('touchstart', prefetchLink, { passive: true, capture: true });
 
-      // Never block or delay navigation — trigger instant hairline bar only
+      // Never block or delay navigation — record direction & trigger hairline bar
       document.addEventListener('click', (e) => {
         if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
         const link = e.target.closest('a[href]');
         const dest = getInternalUrl(link);
         if (!dest) return;
+        const fromRank = getPageRank(window.location.href);
+        const toRank = getPageRank(dest.href);
+        const dir = toRank < fromRank ? 'back' : 'forward';
+        document.documentElement.dataset.navDir = dir;
+        try { sessionStorage.setItem('hpf_nav_dir', dir); } catch (err) {}
         bar.classList.add('is-active');
       });
     }
