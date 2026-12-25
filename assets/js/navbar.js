@@ -523,9 +523,10 @@
   function initAppAnimations() {
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+    const isMobileView = window.innerWidth <= 768;
 
-    // 1. Subtle 2px top scroll progress bar
-    if (!document.getElementById('rbScrollProgress')) {
+    // 1. Subtle 2px top scroll progress bar (desktop only — zero scroll overhead on mobile)
+    if (!isMobileView && !document.getElementById('rbScrollProgress')) {
       const bar = document.createElement('div');
       bar.id = 'rbScrollProgress';
       bar.className = 'rb-scroll-progress';
@@ -549,15 +550,14 @@
       updateProgress();
     }
 
-    // 2. React Bits FadeContent staggered reveal for cards & sections
+    // 2. React Bits FadeContent staggered reveal for cards & sections (desktop only; instant on mobile)
     const animTargets = document.querySelectorAll(
       '.auros-cat-card, .auros-product-card, .product-card, .auros-blog-card, .auros-promo-banner, .feature-card, .contact-info-card, .auros-testimonial-box'
     );
-    if (reducedMotion || !('IntersectionObserver' in window)) {
+    if (reducedMotion || isMobileView || !('IntersectionObserver' in window)) {
       animTargets.forEach(el => el.classList.add('rb-visible'));
     } else {
       if (!window.__rbFadeObserver) {
-        const isSmallScreen = window.innerWidth <= 768;
         window.__rbFadeObserver = new IntersectionObserver((entries, obs) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
@@ -565,15 +565,14 @@
               obs.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.04, rootMargin: isSmallScreen ? '90px 0px -10px 0px' : '40px 0px -20px 0px' });
+        }, { threshold: 0.06, rootMargin: '40px 0px -20px 0px' });
       }
-      const staggerStep = window.innerWidth <= 768 ? 35 : 55;
       let batchIdx = 0;
       animTargets.forEach((el) => {
         if (el.dataset.rbObserved) return;
         el.dataset.rbObserved = '1';
         el.classList.add('rb-fade-item');
-        el.style.setProperty('--rb-stagger', `${(batchIdx % 4) * staggerStep}ms`);
+        el.style.setProperty('--rb-stagger', `${(batchIdx % 4) * 55}ms`);
         batchIdx++;
         window.__rbFadeObserver.observe(el);
       });
@@ -608,11 +607,25 @@
       }
     }
 
-    // 4. React Bits ClickSpark micro-burst + Tactile Ripple on buttons & hero controls
+    // 4. React Bits ClickSpark micro-burst + Tactile Ripple on desktop (mobile keeps lightweight cart badge pop only)
     if (!reducedMotion && !window.__rbSparkBound) {
       window.__rbSparkBound = true;
       document.addEventListener('click', (e) => {
-        // 4a. Tactile Ripple Wave on buttons, filter tabs, pills & arrows
+        const mobileNow = window.innerWidth <= 768;
+
+        // Pop cart badge on add-to-cart (desktop & mobile)
+        const addTrigger = e.target.closest('.auros-add-bar, .product-card-add-btn, #pdpAddToCartBtn, .pdp-sticky-add-btn');
+        if (addTrigger) {
+          document.querySelectorAll('#navCartBadge, #mobileBottomCartBadge, .cart-badge, .pill-badge').forEach((badge) => {
+            badge.classList.remove('rb-badge-pop');
+            void badge.offsetWidth;
+            badge.classList.add('rb-badge-pop');
+          });
+        }
+
+        if (mobileNow) return;
+
+        // 4a. Tactile Ripple Wave on buttons, filter tabs, pills & arrows (desktop)
         const rippleBtn = e.target.closest(
           '.btn, .auros-hero-btn, .auros-add-bar, .auros-filter-tab, .shop-sidebar-btn, .blog-filter-pill, .ms-arrow-btn, .review-nav-btn'
         );
@@ -632,7 +645,7 @@
           setTimeout(() => wave.remove(), 540);
         }
 
-        // 4b. React Bits ClickSpark burst on key interactive triggers
+        // 4b. React Bits ClickSpark burst on key interactive triggers (desktop)
         const trigger = e.target.closest(
           '.auros-add-bar, .product-card-action-btn, .auros-wish-btn, .product-card-wish, #pdpAddToCartBtn, .pdp-sticky-add-btn, .auros-hero-btn, .ms-arrow-btn, .ms-tab, .btn-primary'
         );
@@ -652,16 +665,6 @@
         }
         document.body.appendChild(container);
         setTimeout(() => container.remove(), 460);
-
-        // Pop cart badge on add-to-cart
-        const isAddTrigger = trigger.matches('.auros-add-bar, .product-card-add-btn, #pdpAddToCartBtn, .pdp-sticky-add-btn');
-        if (isAddTrigger) {
-          document.querySelectorAll('#navCartBadge, #mobileBottomCartBadge, .cart-badge, .pill-badge').forEach((badge) => {
-            badge.classList.remove('rb-badge-pop');
-            void badge.offsetWidth;
-            badge.classList.add('rb-badge-pop');
-          });
-        }
       }, { passive: true });
     }
   }

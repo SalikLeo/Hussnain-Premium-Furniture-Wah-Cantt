@@ -3218,11 +3218,27 @@ html[data-nav-dir="back"]::view-transition-new(root) {
 
 @media (max-width: 768px) {
   ::view-transition-old(root) {
-    animation-duration: 0.42s;
+    animation: hpfMobileFadeOut 0.16s ease both;
   }
   ::view-transition-new(root) {
-    animation-duration: 0.5s;
+    animation: hpfMobileFadeIn 0.2s ease both;
   }
+  html[data-nav-dir="back"]::view-transition-old(root) {
+    animation: hpfMobileFadeOut 0.16s ease both;
+  }
+  html[data-nav-dir="back"]::view-transition-new(root) {
+    animation: hpfMobileFadeIn 0.2s ease both;
+  }
+}
+
+@keyframes hpfMobileFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes hpfMobileFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .hpf-nav-progress {
@@ -3543,15 +3559,33 @@ summary,
     display: none !important;
   }
 
-  /* Lighter backdrop-filter radii on mobile GPUs */
+  /* Strip unnecessary non-hero animations, sheens, ripples & scroll-reveal overhead on mobile */
   .site-header {
-    backdrop-filter: blur(10px) saturate(135%) !important;
-    -webkit-backdrop-filter: blur(10px) saturate(135%) !important;
+    animation: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .pill-navbar {
+    background: rgba(255, 255, 255, 0.96) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .pill-navbar::before,
+  .btn-primary::after,
+  .btn-whatsapp::after,
+  .rb-scroll-progress,
+  .rb-ripple-wave,
+  .rb-spark-burst {
+    display: none !important;
+    animation: none !important;
   }
 
   .mobile-bottom-nav {
-    backdrop-filter: blur(10px) !important;
-    -webkit-backdrop-filter: blur(10px) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(255, 255, 255, 0.97) !important;
   }
 
   .footer-cta-card {
@@ -3560,24 +3594,40 @@ summary,
     background: rgba(255, 255, 255, 0.06) !important;
   }
 
-  /* Snappier, native-feeling mobile transitions for drawers & modals */
+  .cart-drawer,
+  .search-modal,
+  .qv-modal,
+  .custom-dim-modal {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Fast, lightweight drawer & modal open/close on mobile */
   .mobile-nav-drawer,
   .cart-drawer,
   .qv-modal,
   .search-modal,
   .custom-dim-modal {
-    transition-duration: 0.26s !important;
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+    transition-duration: 0.2s !important;
+    transition-timing-function: ease-out !important;
   }
 
-  /* Crisp, fast scroll reveals on mobile with zero sluggishness */
-  .rb-fade-item {
-    transform: translate3d(0, 10px, 0);
-    transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1) var(--rb-stagger, 0ms),
-                transform 0.3s cubic-bezier(0.22, 1, 0.36, 1) var(--rb-stagger, 0ms);
+  /* Show cards & sections immediately on mobile with zero scroll-reveal lag */
+  .rb-fade-item,
+  .reveal,
+  .reveal-up,
+  .reveal-left,
+  .reveal-right,
+  .reveal-zoom,
+  .reveal-zoom-up {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
   }
 
-  .rb-fade-item.rb-visible {
-    will-change: auto;
+  body.hpf-fallback-enter-forward,
+  body.hpf-fallback-enter-back {
+    animation: none !important;
   }
 }
