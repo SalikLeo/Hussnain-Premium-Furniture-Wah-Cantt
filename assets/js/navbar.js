@@ -1129,7 +1129,7 @@
     const mode = form.querySelector('input[name="conciergeMode"]')?.value || 'Private Wah Cantt Showroom Visit';
     const name = (form.querySelector('.concierge-name')?.value || '').trim();
     const date = (form.querySelector('.concierge-date')?.value || '').trim();
-    const slot = (form.querySelector('.concierge-slot')?.value || 'Afternoon (2:00 PM – 5:00 PM)').trim();
+    const slot = (form.querySelector('.concierge-slot')?.value || '').trim();
     const piece = (form.querySelector('.concierge-piece')?.value || '').trim();
 
     if (!name) {
@@ -1142,7 +1142,7 @@
       `I would like to book a *${mode}*.`,
       `• Name: ${name}`,
       date ? `• Preferred Date: ${date}` : '',
-      `• Time Slot: ${slot}`,
+      slot ? `• Time Slot: ${slot}` : '',
       piece ? `• Pieces to See: ${piece}` : ''
     ].filter(Boolean).join('\n');
 
