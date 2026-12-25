@@ -1501,8 +1501,8 @@ function renderCartDrawer() {
       <div class="drawer-delivery-text ${remaining === 0 ? 'is-unlocked' : ''}">
         <i class="fas ${remaining === 0 ? 'fa-check-circle' : 'fa-truck'}" aria-hidden="true"></i>
         <span>${remaining === 0
-          ? '<strong>Complimentary White-Glove Delivery</strong> unlocked'
-          : `Add <strong>${formatPrice(remaining)}</strong> more for <strong>Free White-Glove Delivery</strong>`
+          ? '<strong>Free Delivery</strong> unlocked'
+          : `Add <strong>${formatPrice(remaining)}</strong> more for <strong>Free Delivery</strong>`
         }</span>
       </div>
       <div class="drawer-delivery-track" aria-hidden="true">

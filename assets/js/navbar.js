@@ -249,7 +249,7 @@
           <span style="color: var(--text-secondary); font-size: 0.88rem; letter-spacing: 0.04em; text-transform: uppercase;">Subtotal</span>
           <span class="cart-drawer-subtotal-val" id="drawerSubtotalVal">Rs. 0</span>
         </div>
-        <p style="font-size: 0.76rem; color: var(--text-muted); margin-bottom: 16px;">Cash on Delivery &middot; White-glove care across Pakistan in 5&ndash;7 days.</p>
+        <p style="font-size: 0.76rem; color: var(--text-muted); margin-bottom: 16px;">Cash on Delivery &middot; Safe delivery across Pakistan in 5&ndash;7 days.</p>
         <div style="display: flex; flex-direction: column; gap: 10px;">
           <a href="checkout.html" class="btn btn-primary btn-full">
             <i class="fas fa-lock"></i> Proceed to Checkout
