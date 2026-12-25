@@ -974,7 +974,7 @@
       document.body.classList.remove('hpf-fallback-enter-forward', 'hpf-fallback-enter-back');
       void document.body.offsetWidth;
       document.body.classList.add(cls);
-      setTimeout(() => document.body.classList.remove(cls), 380);
+      setTimeout(() => document.body.classList.remove(cls), 620);
     };
 
     // Sync direction for browser Back/Forward & cross-document View Transitions
@@ -1158,18 +1158,19 @@
     });
   }
 
+  // Bind view-transition direction & listeners immediately (before first paint / pagereveal)
+  initPageTransitionCurtain();
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
       renderMobileMenuTopCategories();
       initMobileBottomNavHeroToggle();
-      initPageTransitionCurtain();
       initScrollParallax();
       initConciergeDateDefaults();
     });
   } else {
     renderMobileMenuTopCategories();
     initMobileBottomNavHeroToggle();
-    initPageTransitionCurtain();
     initScrollParallax();
     initConciergeDateDefaults();
   }
