@@ -968,6 +968,15 @@
     } catch (e) {}
     document.documentElement.dataset.navDir = storedDir;
 
+    const triggerFallbackSwap = (dir) => {
+      if (reducedMotion || !document.body) return;
+      const cls = dir === 'back' ? 'hpf-fallback-enter-back' : 'hpf-fallback-enter-forward';
+      document.body.classList.remove('hpf-fallback-enter-forward', 'hpf-fallback-enter-back');
+      void document.body.offsetWidth;
+      document.body.classList.add(cls);
+      setTimeout(() => document.body.classList.remove(cls), 380);
+    };
+
     // Sync direction for browser Back/Forward & cross-document View Transitions
     window.addEventListener('pageswap', (e) => {
       if (!e.activation || !e.activation.entry) return;
@@ -979,7 +988,6 @@
     });
 
     window.addEventListener('pagereveal', (e) => {
-      if (!e.viewTransition) return;
       let dir = 'forward';
       try { dir = sessionStorage.getItem('hpf_nav_dir') || 'forward'; } catch (err) {}
       if (window.navigation && window.navigation.activation && window.navigation.activation.from) {
@@ -988,13 +996,14 @@
         if (curRank !== fromRank) dir = curRank < fromRank ? 'back' : 'forward';
       }
       document.documentElement.dataset.navDir = dir;
+      if (!e.viewTransition) {
+        triggerFallbackSwap(dir);
+      }
     });
 
-    // Non-blocking fallback directional swap for older browsers without native @view-transition
-    if (!reducedMotion && !supportsViewTransition && document.body) {
-      const cls = storedDir === 'back' ? 'hpf-fallback-enter-back' : 'hpf-fallback-enter-forward';
-      document.body.classList.add(cls);
-      setTimeout(() => document.body.classList.remove(cls), 280);
+    // Fallback directional 3D swap for browsers or file:// where native @view-transition doesn't fire
+    if (!reducedMotion && (!supportsViewTransition || !('onpagereveal' in window) || window.location.protocol === 'file:')) {
+      triggerFallbackSwap(storedDir);
     }
 
     // Sleek non-blocking 2.5px hairline top bar (only visible if network takes a moment)

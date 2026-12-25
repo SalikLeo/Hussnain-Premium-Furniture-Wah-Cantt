@@ -223,16 +223,6 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ── CLEAN MINIMAL STICKY HEADER ── */
-@view-transition {
-  navigation: auto;
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.16s;
-  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
 .pill-header-wrapper,
 .site-header {
   position: fixed;
@@ -3155,7 +3145,7 @@ body::before {
   background: #ffffff;
 }
 
-/* 6. Instant Native Cross-Document Directional 3D Swap Transitions */
+/* 6. Instant Native Cross-Document Directional 3D Flip/Swap Transitions */
 @view-transition {
   navigation: auto;
 }
@@ -3164,26 +3154,22 @@ body::before {
   view-transition-name: hpf-nav;
 }
 
-::view-transition-group(root) {
-  perspective: 1400px;
-}
-
 ::view-transition-old(root) {
   transform-origin: center center;
-  animation: hpfSwapOutForward 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hpfSwapOutForward 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 ::view-transition-new(root) {
   transform-origin: center center;
-  animation: hpfSwapInForward 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hpfSwapInForward 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 html[data-nav-dir="back"]::view-transition-old(root) {
-  animation: hpfSwapOutBack 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hpfSwapOutBack 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 html[data-nav-dir="back"]::view-transition-new(root) {
-  animation: hpfSwapInBack 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hpfSwapInBack 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 ::view-transition-old(hpf-nav),
@@ -3194,53 +3180,53 @@ html[data-nav-dir="back"]::view-transition-new(root) {
 @keyframes hpfSwapOutForward {
   0% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+    transform: perspective(1400px) translate3d(0, 0, 0) rotateY(0deg) scale(1);
   }
   100% {
     opacity: 0;
-    transform: translate3d(-4.5%, 0, 0) rotateY(-4.5deg) scale(0.98);
+    transform: perspective(1400px) translate3d(-12%, 0, -40px) rotateY(-12deg) scale(0.95);
   }
 }
 
 @keyframes hpfSwapInForward {
   0% {
     opacity: 0;
-    transform: translate3d(5.5%, 0, 0) rotateY(5.5deg) scale(0.98);
+    transform: perspective(1400px) translate3d(14%, 0, -40px) rotateY(14deg) scale(0.95);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+    transform: perspective(1400px) translate3d(0, 0, 0) rotateY(0deg) scale(1);
   }
 }
 
 @keyframes hpfSwapOutBack {
   0% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+    transform: perspective(1400px) translate3d(0, 0, 0) rotateY(0deg) scale(1);
   }
   100% {
     opacity: 0;
-    transform: translate3d(4.5%, 0, 0) rotateY(4.5deg) scale(0.98);
+    transform: perspective(1400px) translate3d(12%, 0, -40px) rotateY(12deg) scale(0.95);
   }
 }
 
 @keyframes hpfSwapInBack {
   0% {
     opacity: 0;
-    transform: translate3d(-5.5%, 0, 0) rotateY(-5.5deg) scale(0.98);
+    transform: perspective(1400px) translate3d(-14%, 0, -40px) rotateY(-14deg) scale(0.95);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+    transform: perspective(1400px) translate3d(0, 0, 0) rotateY(0deg) scale(1);
   }
 }
 
 @media (max-width: 768px) {
   ::view-transition-old(root) {
-    animation-duration: 0.22s;
+    animation-duration: 0.24s;
   }
   ::view-transition-new(root) {
-    animation-duration: 0.28s;
+    animation-duration: 0.32s;
   }
 }
 
@@ -3265,21 +3251,33 @@ html[data-nav-dir="back"]::view-transition-new(root) {
 }
 
 @keyframes hpfFallbackSwapForward {
-  from { opacity: 0.85; transform: translate3d(24px, 0, 0) scale(0.99); }
-  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  0% {
+    opacity: 0;
+    transform: perspective(1400px) translate3d(44px, 0, 0) rotateY(8deg) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) translate3d(0, 0, 0) rotateY(0deg) scale(1);
+  }
 }
 
 @keyframes hpfFallbackSwapBack {
-  from { opacity: 0.85; transform: translate3d(-24px, 0, 0) scale(0.99); }
-  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  0% {
+    opacity: 0;
+    transform: perspective(1400px) translate3d(-44px, 0, 0) rotateY(-8deg) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) translate3d(0, 0, 0) rotateY(0deg) scale(1);
+  }
 }
 
 body.hpf-fallback-enter-forward {
-  animation: hpfFallbackSwapForward 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hpfFallbackSwapForward 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 body.hpf-fallback-enter-back {
-  animation: hpfFallbackSwapBack 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hpfFallbackSwapBack 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
