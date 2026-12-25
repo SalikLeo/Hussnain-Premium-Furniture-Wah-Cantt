@@ -237,8 +237,7 @@
     <div class="cart-drawer" id="cartDrawer">
       <div class="cart-drawer-header">
         <div style="display: flex; align-items: center; gap: 10px;">
-          <i class="fas fa-shopping-bag"></i>
-          <h3 style="font-size: 1.25rem;">Your Shopping Bag</h3>
+          <h3 class="cart-drawer-title">Your Bag</h3>
         </div>
         <button class="drawer-close-btn" onclick="closeCartDrawer()" aria-label="Close Cart"><i class="fas fa-times"></i></button>
       </div>
@@ -246,11 +245,11 @@
         <!-- Rendered by store.js -->
       </div>
       <div class="cart-drawer-foot" id="cartDrawerFoot">
-        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;">
-          <span style="color: var(--text-secondary); font-size: 0.95rem;">Subtotal</span>
-          <span style="font-family: var(--font-display); font-size: 1.45rem; font-weight: 800; color: var(--text-pure);" id="drawerSubtotalVal">Rs. 0</span>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;">
+          <span style="color: var(--text-secondary); font-size: 0.88rem; letter-spacing: 0.04em; text-transform: uppercase;">Subtotal</span>
+          <span class="cart-drawer-subtotal-val" id="drawerSubtotalVal">Rs. 0</span>
         </div>
-        <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 18px;">Delivery fee calculated at checkout (Free over Rs. 75,000).</p>
+        <p style="font-size: 0.76rem; color: var(--text-muted); margin-bottom: 16px;">Cash on Delivery &middot; White-glove care across Pakistan in 5&ndash;7 days.</p>
         <div style="display: flex; flex-direction: column; gap: 10px;">
           <a href="checkout.html" class="btn btn-primary btn-full">
             <i class="fas fa-lock"></i> Proceed to Checkout

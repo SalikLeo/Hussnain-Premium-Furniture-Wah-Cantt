@@ -1493,32 +1493,50 @@ function renderCartDrawer() {
 
   if (foot) foot.style.display = 'block';
 
+  const freeThreshold = 75000;
+  const remaining = Math.max(0, freeThreshold - subtotal);
+  const progressPct = Math.min(100, Math.round((subtotal / freeThreshold) * 100));
+  const deliveryBannerHtml = `
+    <div class="drawer-delivery-banner">
+      <div class="drawer-delivery-text ${remaining === 0 ? 'is-unlocked' : ''}">
+        <i class="fas ${remaining === 0 ? 'fa-check-circle' : 'fa-truck'}" aria-hidden="true"></i>
+        <span>${remaining === 0
+          ? '<strong>Complimentary White-Glove Delivery</strong> unlocked'
+          : `Add <strong>${formatPrice(remaining)}</strong> more for <strong>Free White-Glove Delivery</strong>`
+        }</span>
+      </div>
+      <div class="drawer-delivery-track" aria-hidden="true">
+        <div class="drawer-delivery-fill" style="width: ${progressPct}%;"></div>
+      </div>
+    </div>
+  `;
+
   const itemsHtml = cart.map((item, index) => `
-    <div style="display: grid; grid-template-columns: 80px 1fr; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 18px;">
-      <a href="product.html?id=${encodeURIComponent(item.id)}" style="width: 80px; height: 80px; border-radius: var(--radius-md); overflow: hidden; background: #f6f6f6; border: 1px solid var(--border-subtle); display: block;">
-        <img src="${escapeHtml(item.img || item.image || 'assets/images/hero-chair.webp')}" alt="${escapeHtml(item.name)}" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/hero-chair.webp'">
+    <div class="drawer-item-row">
+      <a href="product.html?id=${encodeURIComponent(item.id)}" class="drawer-item-thumb">
+        <img src="${escapeHtml(item.img || item.image || 'assets/images/hero-chair.webp')}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/hero-chair.webp'">
       </a>
       <div style="display: flex; flex-direction: column;">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
-          <a href="product.html?id=${encodeURIComponent(item.id)}" style="font-family: var(--font-display); font-weight: 700; font-size: 0.98rem; color: var(--text-pure); line-height: 1.3;">${escapeHtml(item.name)}</a>
-          <button type="button" onclick="removeFromCartIndex(${index})" style="background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 4px; transition: color 0.2s;" onmouseover="this.style.color='#ef4444'" onmouseout="this.style.color='var(--text-muted)'" aria-label="Remove item" title="Remove item">
-            <i class="fas fa-trash-alt"></i>
+          <a href="product.html?id=${encodeURIComponent(item.id)}" class="drawer-item-name">${escapeHtml(item.name)}</a>
+          <button type="button" onclick="removeFromCartIndex(${index})" style="background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 2px 4px; font-size: 0.78rem; transition: color 0.2s;" onmouseover="this.style.color='#dc2626'" onmouseout="this.style.color='var(--text-muted)'" aria-label="Remove item" title="Remove item">
+            <i class="fas fa-times"></i>
           </button>
         </div>
-        <div style="font-size: 0.78rem; color: var(--text-muted); margin: 4px 0 8px;">Finish: ${escapeHtml(item.size || 'Standard')}</div>
+        <div class="drawer-item-meta">${escapeHtml(item.size || 'Standard Size')}</div>
         <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto;">
-          <div style="display: inline-flex; align-items: center; background: var(--bg-surface-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); overflow: hidden;">
-            <button type="button" onclick="updateCartQtyByIndex(${index}, -1)" style="background: none; border: none; color: var(--text-pure); width: 28px; height: 28px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.75rem;" aria-label="Decrease quantity"><i class="fas fa-minus"></i></button>
-            <span style="font-size: 0.88rem; font-weight: 700; min-width: 24px; text-align: center; color: var(--text-pure);">${Number(item.qty) || 1}</span>
-            <button type="button" onclick="updateCartQtyByIndex(${index}, 1)" style="background: none; border: none; color: var(--text-pure); width: 28px; height: 28px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.75rem;" aria-label="Increase quantity"><i class="fas fa-plus"></i></button>
+          <div class="drawer-qty-stepper">
+            <button type="button" class="drawer-qty-btn" onclick="updateCartQtyByIndex(${index}, -1)" aria-label="Decrease quantity"><i class="fas fa-minus"></i></button>
+            <span class="drawer-qty-val">${Number(item.qty) || 1}</span>
+            <button type="button" class="drawer-qty-btn" onclick="updateCartQtyByIndex(${index}, 1)" aria-label="Increase quantity"><i class="fas fa-plus"></i></button>
           </div>
-          <div style="font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; color: var(--text-pure);">${formatPrice(Number(item.price || 0) * (Number(item.qty) || 1))}</div>
+          <div class="drawer-item-price">${formatPrice(Number(item.price || 0) * (Number(item.qty) || 1))}</div>
         </div>
       </div>
     </div>
   `).join('');
 
-  body.innerHTML = `<div class="drawer-items-list">${itemsHtml}</div>`;
+  body.innerHTML = deliveryBannerHtml + `<div class="drawer-items-list">${itemsHtml}</div>`;
 
   const subtotalEl = document.getElementById('drawerSubtotalVal');
   if (subtotalEl) {
