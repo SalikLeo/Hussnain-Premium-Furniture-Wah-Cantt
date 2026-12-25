@@ -934,37 +934,34 @@
 
   function initPageTransitionCurtain() {
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) return;
+    const supportsViewTransition = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('view-transition-name: hpf-nav');
 
-    let curtain = document.getElementById('hpfPageCurtain');
-    if (!curtain) {
-      curtain = document.createElement('div');
-      curtain.id = 'hpfPageCurtain';
-      curtain.className = 'hpf-page-curtain is-entering';
-      curtain.setAttribute('aria-hidden', 'true');
-      curtain.innerHTML = '<span class="hpf-curtain-mark">HUSSNAIN.</span>';
-      document.body.appendChild(curtain);
+    // Non-blocking fallback glide for older browsers without native @view-transition
+    if (!reducedMotion && !supportsViewTransition && document.body) {
+      document.body.classList.add('hpf-fallback-enter');
+      setTimeout(() => document.body.classList.remove('hpf-fallback-enter'), 240);
     }
 
-    // Smooth ultra-fast fade-in reveal on page arrival
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        curtain.classList.remove('is-entering', 'is-leaving');
-      });
-    });
+    // Sleek non-blocking 2.5px hairline top bar (only visible if network takes a moment)
+    let bar = document.getElementById('hpfNavProgress');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'hpfNavProgress';
+      bar.className = 'hpf-nav-progress';
+      bar.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(bar);
+    }
 
-    // Clear curtain cleanly if returning via bfcache (Back/Forward button)
     window.addEventListener('pageshow', () => {
-      curtain.classList.remove('is-entering', 'is-leaving');
+      bar.classList.remove('is-active');
     });
 
-    // Intercept internal HTML link clicks for a crisp 0.36s editorial fade-out
-    if (!window.__hpfCurtainBound) {
-      window.__hpfCurtainBound = true;
-      document.addEventListener('click', (e) => {
-        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-        const link = e.target.closest('a[href]');
-        if (!link) return;
+    if (!window.__hpfNavPerfBound) {
+      window.__hpfNavPerfBound = true;
+      const prefetched = new Set();
+
+      const getInternalUrl = (link) => {
+        if (!link) return null;
         const href = link.getAttribute('href') || '';
         if (
           !href ||
@@ -974,19 +971,37 @@
           href.startsWith('javascript:') ||
           link.target === '_blank' ||
           link.hasAttribute('download')
-        ) return;
-
+        ) return null;
         let dest;
-        try { dest = new URL(href, window.location.href); } catch (err) { return; }
-        if (dest.origin !== window.location.origin) return;
-        if (dest.pathname === window.location.pathname && dest.search === window.location.search) return;
+        try { dest = new URL(href, window.location.href); } catch (err) { return null; }
+        if (dest.origin !== window.location.origin) return null;
+        if (dest.pathname === window.location.pathname && dest.search === window.location.search) return null;
+        return dest;
+      };
 
-        e.preventDefault();
-        curtain.classList.add('is-leaving');
-        const navDelay = window.innerWidth <= 768 ? 200 : 320;
-        setTimeout(() => {
-          window.location.href = dest.href;
-        }, navDelay);
+      const prefetchLink = (e) => {
+        const link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        const dest = getInternalUrl(link);
+        if (!dest || prefetched.has(dest.href)) return;
+        prefetched.add(dest.href);
+        const hint = document.createElement('link');
+        hint.rel = 'prefetch';
+        hint.href = dest.href;
+        hint.as = 'document';
+        document.head.appendChild(hint);
+      };
+
+      // Preload target page on hover (desktop) or touchstart (mobile) for instant switching
+      document.addEventListener('pointerenter', prefetchLink, true);
+      document.addEventListener('touchstart', prefetchLink, { passive: true, capture: true });
+
+      // Never block or delay navigation — trigger instant hairline bar only
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        const link = e.target.closest('a[href]');
+        const dest = getInternalUrl(link);
+        if (!dest) return;
+        bar.classList.add('is-active');
       });
     }
   }
