@@ -24,7 +24,7 @@
       <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 28px;">
         <a href="./" style="color: var(--text-secondary);">Home</a>
         <span>/</span>
-        <a href="shop.html" style="color: var(--text-secondary);">Shop</a>
+        <a href="shop" style="color: var(--text-secondary);">Shop</a>
         <span>/</span>
         <span id="pdpBreadcrumbCurrent" style="color: var(--accent-cyan);">Product Details</span>
       </div>
@@ -193,7 +193,7 @@
           <h2 class="section-title" style="font-size: clamp(1.6rem, 3vw, 2.2rem);">YOU MAY ALSO LIKE</h2>
           <p class="section-desc">More solid wood furniture that pairs well with this item.</p>
         </div>
-        <a href="shop.html" class="btn btn-glass">View All Furniture <i class="fas fa-arrow-right"></i></a>
+        <a href="shop" class="btn btn-glass">View All Furniture <i class="fas fa-arrow-right"></i></a>
       </div>
       <div class="shop-grid" id="pdpRelatedGrid">
         <!-- Injected by JS -->
@@ -234,10 +234,10 @@
     </div>
   </div>
 
-  <script src="assets/js/store.js?v=6.1"></script>
+  <script src="assets/js/store.js?v=6.2"></script>
   <script src="assets/js/smooth-scroll.js?v=4.8"></script>
-  <script src="assets/js/user-profile.js?v=2.3"></script>
-  <script src="assets/js/navbar.js?v=8.2"></script>
+  <script src="assets/js/user-profile.js?v=2.4"></script>
+  <script src="assets/js/navbar.js?v=8.3"></script>
   <script>
     let currentProduct = null;
     let selectedSize = '';
@@ -502,7 +502,7 @@
         return `
         <div class="product-card reveal-zoom-up stagger-${idx + 1} ${isOutOfStock ? 'is-out-of-stock' : ''}" data-product-id="${safeId}">
           <div class="product-card-media">
-            <a href="product.html?id=${encodeURIComponent(p.id)}" style="display:block;width:100%;height:100%;position:relative;">
+            <a href="product?id=${encodeURIComponent(p.id)}" style="display:block;width:100%;height:100%;position:relative;">
               <img src="${safeImg}" alt="${safeName}" class="product-card-img" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/prod-sofa-walnut.webp'">
               ${safeSecondary ? `<img src="${safeSecondary}" alt="" aria-hidden="true" class="card-hover-secondary" loading="lazy" decoding="async">` : ''}
             </a>
@@ -522,7 +522,7 @@
           <div class="product-card-content">
             <span class="product-card-cat">${safeCat}</span>
             <h3 class="product-card-title">
-              <a href="product.html?id=${encodeURIComponent(p.id)}">${safeName}</a>
+              <a href="product?id=${encodeURIComponent(p.id)}">${safeName}</a>
             </h3>
             <div class="product-card-bottom">
               <div class="product-card-price">

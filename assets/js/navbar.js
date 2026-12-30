@@ -33,11 +33,22 @@
     return `Rs. ${Number(val || 0).toLocaleString('en-PK')}`;
   }
 
+  function normalizeRoute(path) {
+    return String(path || '')
+      .split('?')[0]
+      .split('#')[0]
+      .replace(/\/+$/, '')
+      .replace(/\.html$/i, '')
+      .replace(/\/index$/i, '');
+  }
+
   function isActive(page) {
-    if (page === 'index.html' && (currentPath.endsWith('/') || currentPath.endsWith('index.html') || currentPath === '')) {
-      return 'active';
+    const cur = normalizeRoute(currentPath);
+    const target = normalizeRoute(page);
+    if (target === 'index' || target === '') {
+      return (cur === '' || cur.endsWith('/index')) ? 'active' : '';
     }
-    return currentPath.endsWith(page) ? 'active' : '';
+    return cur.endsWith('/' + target) || cur === target ? 'active' : '';
   }
 
   // Minimal Auros-style Header + Drawers + Modals
@@ -54,11 +65,11 @@
 
         <!-- Desktop Navigation Links -->
         <div class="pill-nav-links">
-          <a href="./" class="pill-link ${isActive('index.html')}">Home</a>
-          <a href="shop.html" class="pill-link ${isActive('shop.html')}">Shop</a>
-          <a href="about.html" class="pill-link ${isActive('about.html')}">About</a>
-          <a href="blog.html" class="pill-link ${isActive('blog.html')}">Blog</a>
-          <a href="contact.html" class="pill-link ${isActive('contact.html')}">Contact</a>
+          <a href="./" class="pill-link ${isActive('index')}">Home</a>
+          <a href="shop" class="pill-link ${isActive('shop')}">Shop</a>
+          <a href="about" class="pill-link ${isActive('about')}">About</a>
+          <a href="blog" class="pill-link ${isActive('blog')}">Blog</a>
+          <a href="contact" class="pill-link ${isActive('contact')}">Contact</a>
         </div>
 
         <!-- Right Quick Actions -->
@@ -107,7 +118,7 @@
 
     <!-- MOBILE BOTTOM NAVIGATION BAR (Mobile Only) -->
     <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile quick navigation">
-      <a href="./" class="mobile-bottom-item ${isActive('index.html')}" aria-label="Home">
+      <a href="./" class="mobile-bottom-item ${isActive('index')}" aria-label="Home">
         <span class="mobile-bottom-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 10.5 12 3l9 7.5"></path>
@@ -128,7 +139,7 @@
         <span class="mobile-bottom-label">Search</span>
       </button>
 
-      <a href="shop.html" class="mobile-bottom-item ${isActive('shop.html')}" aria-label="Shop">
+      <a href="shop" class="mobile-bottom-item ${isActive('shop')}" aria-label="Shop">
         <span class="mobile-bottom-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="3" width="7.5" height="7.5" rx="1.2"></rect>
@@ -188,20 +199,20 @@
         </div>
 
         <div class="mobile-menu-links" style="display: flex; flex-direction: column; gap: 3px;">
-          <a href="./" class="pill-link ${isActive('index.html')}" style="padding: 8px 12px; min-height: 38px; font-size: 0.94rem;" onclick="closeMobileDrawer()">
+          <a href="./" class="pill-link ${isActive('index')}" style="padding: 8px 12px; min-height: 38px; font-size: 0.94rem;" onclick="closeMobileDrawer()">
             <i class="fas fa-home" style="width: 20px;"></i> Home
           </a>
-          <a href="shop.html" class="pill-link ${isActive('shop.html')}" style="padding: 8px 12px; min-height: 38px; font-size: 0.94rem;" onclick="closeMobileDrawer()">
+          <a href="shop" class="pill-link ${isActive('shop')}" style="padding: 8px 12px; min-height: 38px; font-size: 0.94rem;" onclick="closeMobileDrawer()">
             <i class="fas fa-th-large" style="width: 20px;"></i> Shop
           </a>
           <div id="mobileMenuTopCats" style="display: flex; flex-direction: column; gap: 3px;"></div>
-          <a href="about.html" class="pill-link ${isActive('about.html')}" style="padding: 8px 12px; min-height: 38px; font-size: 0.94rem;" onclick="closeMobileDrawer()">
+          <a href="about" class="pill-link ${isActive('about')}" style="padding: 8px 12px; min-height: 38px; font-size: 0.94rem;" onclick="closeMobileDrawer()">
             <i class="fas fa-compass" style="width: 20px;"></i> About
           </a>
-          <a href="blog.html" class="pill-link ${isActive('blog.html')}" style="padding: 8px 12px; min-height: 38px; font-size: 0.94rem;" onclick="closeMobileDrawer()">
+          <a href="blog" class="pill-link ${isActive('blog')}" style="padding: 8px 12px; min-height: 38px; font-size: 0.94rem;" onclick="closeMobileDrawer()">
             <i class="fas fa-book-open" style="width: 20px;"></i> Blog
           </a>
-          <a href="contact.html" class="pill-link ${isActive('contact.html')}" style="padding: 8px 12px; min-height: 38px; font-size: 0.94rem;" onclick="closeMobileDrawer()">
+          <a href="contact" class="pill-link ${isActive('contact')}" style="padding: 8px 12px; min-height: 38px; font-size: 0.94rem;" onclick="closeMobileDrawer()">
             <i class="fas fa-headset" style="width: 20px;"></i> Contact
           </a>
         </div>
@@ -251,10 +262,10 @@
         </div>
         <p style="font-size: 0.76rem; color: var(--text-muted); margin-bottom: 16px;">Cash on Delivery &middot; Safe delivery across Pakistan in 5&ndash;7 days.</p>
         <div style="display: flex; flex-direction: column; gap: 10px;">
-          <a href="checkout.html" class="btn btn-primary btn-full">
+          <a href="checkout" class="btn btn-primary btn-full">
             <i class="fas fa-lock"></i> Proceed to Checkout
           </a>
-          <a href="cart.html" class="btn btn-glass btn-full" onclick="closeCartDrawer()">
+          <a href="cart" class="btn btn-glass btn-full" onclick="closeCartDrawer()">
             View Full Bag &amp; Summary
           </a>
         </div>
@@ -280,13 +291,13 @@
   // Clean 4-Column Auros-Inspired Footer
   const footerCategories = (typeof getStoreCategories === 'function' ? getStoreCategories() : (cfg.categories || [])).slice(0, 6);
   const footerCatLinksHtml = footerCategories.length > 0
-    ? footerCategories.map(c => `<li><a href="shop.html?cat=${encodeURIComponent(c.id)}">${safeEsc(c.label)}</a></li>`).join('')
+    ? footerCategories.map(c => `<li><a href="shop?cat=${encodeURIComponent(c.id)}">${safeEsc(c.label)}</a></li>`).join('')
     : `
-        <li><a href="shop.html?cat=sofas">Sofas &amp; Loungers</a></li>
-        <li><a href="shop.html?cat=dining">Dining Tables &amp; Consoles</a></li>
-        <li><a href="shop.html?cat=chairs">Chairs &amp; Stools</a></li>
-        <li><a href="shop.html?cat=beds">Bedroom &amp; Storage</a></li>
-        <li><a href="shop.html?cat=lighting">Lighting &amp; Accents</a></li>
+        <li><a href="shop?cat=sofas">Sofas &amp; Loungers</a></li>
+        <li><a href="shop?cat=dining">Dining Tables &amp; Consoles</a></li>
+        <li><a href="shop?cat=chairs">Chairs &amp; Stools</a></li>
+        <li><a href="shop?cat=beds">Bedroom &amp; Storage</a></li>
+        <li><a href="shop?cat=lighting">Lighting &amp; Accents</a></li>
       `;
 
   const footerHtml = `
@@ -300,7 +311,7 @@
             <span class="footer-eyebrow">WAH CANTT WORKSHOP &middot; EST. 2026</span>
             <h3 class="footer-editorial-title">Solid Pakistani Wood, Built for Generations.</h3>
           </div>
-          <a href="shop.html" class="footer-explore-link">
+          <a href="shop" class="footer-explore-link">
             <span>Explore Collection</span>
             <i class="fas fa-arrow-right" aria-hidden="true"></i>
           </a>
@@ -347,11 +358,11 @@
           <div>
             <h4 class="footer-heading">Useful Links</h4>
             <ul class="footer-nav-list">
-              <li><a href="about.html">About Us</a></li>
-              <li><a href="blog.html">Our Blog</a></li>
-              <li><a href="contact.html">Contact &amp; Custom Orders</a></li>
-              <li><a href="terms.html">Delivery &amp; Terms</a></li>
-              <li><a href="privacy.html">Privacy Policy</a></li>
+              <li><a href="about">About Us</a></li>
+              <li><a href="blog">Our Blog</a></li>
+              <li><a href="contact">Contact &amp; Custom Orders</a></li>
+              <li><a href="terms">Delivery &amp; Terms</a></li>
+              <li><a href="privacy">Privacy Policy</a></li>
             </ul>
           </div>
 
@@ -376,11 +387,11 @@
             <div style="margin-top: 4px;"><strong class="footer-credit">Designed by PrimeSoft: <a href="https://wa.me/923095369472" target="_blank" rel="noopener noreferrer" style="color: #7bf0a5; text-decoration: underline; white-space: nowrap;">0309-5369472</a></strong></div>
           </div>
           <div class="footer-bottom-links">
-            <a href="terms.html">Terms &amp; Conditions</a>
+            <a href="terms">Terms &amp; Conditions</a>
             <span class="footer-sep">&bull;</span>
-            <a href="privacy.html">Privacy</a>
+            <a href="privacy">Privacy</a>
             <span class="footer-sep">&bull;</span>
-            <a href="contact.html">Support</a>
+            <a href="contact">Support</a>
           </div>
         </div>
       </div>
@@ -777,7 +788,7 @@
           <button id="qvAddBtn" class="btn btn-primary ${firstOut ? 'btn-out-of-stock' : ''}" data-product-id="${safeEsc(product.id)}" ${firstOut ? 'disabled' : `onclick="addFromQuickView(this.dataset.productId)"`} style="flex: 1.35; white-space: nowrap;">
             <i class="fas ${firstOut ? 'fa-ban' : 'fa-shopping-bag'}"></i> ${firstOut ? 'Out of Stock' : 'Add to Bag'}
           </button>
-          <a href="product.html?id=${encodeURIComponent(product.id)}" class="btn btn-glass" style="flex: 1; white-space: nowrap; justify-content: center;">
+          <a href="product?id=${encodeURIComponent(product.id)}" class="btn btn-glass" style="flex: 1; white-space: nowrap; justify-content: center;">
             Full Details <i class="fas fa-arrow-right"></i>
           </a>
         </div>
@@ -873,7 +884,7 @@
     } else if (typeof openSearchModal === 'function') {
       openSearchModal();
     } else {
-      window.location.href = 'shop.html';
+      window.location.href = 'shop';
     }
   };
 
@@ -919,7 +930,7 @@
     container.innerHTML = ranked.map(({ cat }) => {
       const iconCls = cat.icon ? String(cat.icon).replace(/^fas\s+/, '') : (iconMap[cat.id] || 'fa-tag');
       const label = safeEsc(cat.name || cat.label || cat.id);
-      const href = `shop.html?cat=${encodeURIComponent(cat.id)}`;
+      const href = `shop?cat=${encodeURIComponent(cat.id)}`;
       return `
         <a href="${href}" class="pill-link" style="padding: 8px 12px; min-height: 38px; font-size: 0.94rem;" onclick="closeMobileDrawer()">
           <i class="fas ${safeEsc(iconCls)}" style="width: 20px;"></i> ${label}
@@ -959,28 +970,40 @@
   }
 
   function initPageTransitionCurtain() {
+    // Strip .html and /index from the address bar over HTTP/HTTPS while preserving query & hash
+    if (/^https?:$/.test(window.location.protocol) && window.history && window.history.replaceState) {
+      const cleanPath = window.location.pathname
+        .replace(/\/index(?:\.html)?$/i, '/')
+        .replace(/\.html$/i, '');
+      if (cleanPath && cleanPath !== window.location.pathname) {
+        window.history.replaceState(null, '', cleanPath + window.location.search + window.location.hash);
+      }
+    }
+
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const supportsViewTransition = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('view-transition-name: hpf-nav');
 
     const PAGE_ORDER = {
       '': 0,
-      'index.html': 0,
-      'shop.html': 1,
-      'product.html': 2,
-      'about.html': 3,
-      'blog.html': 4,
-      'blog-post.html': 5,
-      'contact.html': 6,
-      'cart.html': 7,
-      'checkout.html': 8,
-      'privacy.html': 9,
-      'terms.html': 10
+      'index': 0,
+      'shop': 1,
+      'product': 2,
+      'about': 3,
+      'blog': 4,
+      'blog-post': 5,
+      'contact': 6,
+      'cart': 7,
+      'checkout': 8,
+      'privacy': 9,
+      'terms': 10
     };
 
     const getPageRank = (urlStr) => {
       try {
         const u = new URL(urlStr, window.location.href);
-        const file = (u.pathname.split('/').pop() || '').toLowerCase();
+        const file = (u.pathname.replace(/\/+$/, '').split('/').pop() || '')
+          .toLowerCase()
+          .replace(/\.html$/i, '');
         return Object.prototype.hasOwnProperty.call(PAGE_ORDER, file) ? PAGE_ORDER[file] : 1;
       } catch (e) {
         return 1;

@@ -737,7 +737,7 @@ function renderUserProfileModalContent() {
           <i class="fas fa-box-open user-empty-icon"></i>
           <h4 style="margin: 0 0 6px 0; color: #111111; font-size: 1rem;">No Recent Orders Yet</h4>
           <p style="margin: 0 0 16px 0; font-size: 0.8rem; color: #64748b;">You haven't placed any furniture orders on this device yet.</p>
-          <a href="shop.html" class="btn btn-primary" onclick="closeUserProfileModal()">
+          <a href="shop" class="btn btn-primary" onclick="closeUserProfileModal()">
             <i class="fas fa-th-large"></i> Explore Furniture Collection
           </a>
         </div>
@@ -824,7 +824,7 @@ function renderUserProfileModalContent() {
           <p style="margin: 0 0 16px 0; font-size: 0.82rem; color: #64748b; line-height: 1.5; max-width: 320px; margin-left: auto; margin-right: auto;">
             Reviews can only be submitted on verified Hussnain Premium Furniture orders. Once you place an order, you can share your feedback here.
           </p>
-          <a href="shop.html" class="btn btn-primary" onclick="closeUserProfileModal()">
+          <a href="shop" class="btn btn-primary" onclick="closeUserProfileModal()">
             <i class="fas fa-th-large"></i> Explore Furniture Collection
           </a>
         </div>

@@ -23,7 +23,7 @@
         <nav class="article-breadcrumb" aria-label="Breadcrumb">
           <a href="./">Home</a>
           <span aria-hidden="true">/</span>
-          <a href="blog.html">Blog</a>
+          <a href="blog">Blog</a>
           <span aria-hidden="true">/</span>
           <span id="articleCrumbTitle">Article</span>
         </nav>
@@ -57,11 +57,11 @@
             <p>Explore our handmade Wah Cantt solid wood pieces or ask about custom sizes on WhatsApp.</p>
           </div>
           <div class="article-cta-actions">
-            <a href="shop.html" id="articleRelatedBtn" class="auros-hero-btn auros-hero-btn-primary">
+            <a href="shop" id="articleRelatedBtn" class="auros-hero-btn auros-hero-btn-primary">
               <span id="articleRelatedLabel">Browse Furniture</span>
               <i class="fas fa-arrow-right" aria-hidden="true"></i>
             </a>
-            <a href="blog.html" class="auros-hero-btn auros-hero-btn-ghost">
+            <a href="blog" class="auros-hero-btn auros-hero-btn-ghost">
               &larr; All Blog Posts
             </a>
           </div>
@@ -82,11 +82,11 @@
   </section>
 
   <!-- Scripts -->
-  <script src="assets/js/store.js?v=6.1"></script>
+  <script src="assets/js/store.js?v=6.2"></script>
   <script src="assets/js/blog-data.js?v=1.2"></script>
   <script src="assets/js/smooth-scroll.js?v=4.8"></script>
-  <script src="assets/js/user-profile.js?v=2.3"></script>
-  <script src="assets/js/navbar.js?v=8.2"></script>
+  <script src="assets/js/user-profile.js?v=2.4"></script>
+  <script src="assets/js/navbar.js?v=8.3"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const posts = Array.isArray(window.HPF_BLOG_POSTS) ? window.HPF_BLOG_POSTS : [];
@@ -152,7 +152,7 @@
       }
 
       if (relBtn && post.relatedCat) {
-        relBtn.href = `shop.html?cat=${encodeURIComponent(post.relatedCat)}`;
+        relBtn.href = `shop?cat=${encodeURIComponent(post.relatedCat)}`;
       }
       if (relLabel && post.relatedLabel) {
         relLabel.textContent = post.relatedLabel;
@@ -167,7 +167,7 @@
         const picked = sameTopic.concat(rest).slice(0, 3);
 
         relatedGrid.innerHTML = picked.map(item => `
-          <a href="blog-post.html?slug=${encodeURIComponent(item.slug)}" class="auros-blog-card blog-page-card">
+          <a href="blog-post?slug=${encodeURIComponent(item.slug)}" class="auros-blog-card blog-page-card">
             <div class="auros-blog-media">
               <img src="${esc(item.img)}" alt="${esc(item.title)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/prod-sofa-walnut.webp'">
               <span class="blog-topic-badge">${esc(item.topic)}</span>

@@ -1516,7 +1516,7 @@ function renderCartDrawer() {
         </div>
         <h3 style="font-size: 1.25rem; margin-bottom: 8px; color: var(--text-pure);">Your Shopping Bag is Empty</h3>
         <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 24px;">Browse our solid-wood sofas, dining tables, and chairs.</p>
-        <a href="shop.html" class="btn btn-primary btn-sm" onclick="closeCartDrawer()">
+        <a href="shop" class="btn btn-primary btn-sm" onclick="closeCartDrawer()">
           Shop Furniture <i class="fas fa-arrow-right"></i>
         </a>
       </div>
@@ -1552,12 +1552,12 @@ function renderCartDrawer() {
 
   const itemsHtml = cart.map((item, index) => `
     <div class="drawer-item-row">
-      <a href="product.html?id=${encodeURIComponent(item.id)}" class="drawer-item-thumb">
+      <a href="product?id=${encodeURIComponent(item.id)}" class="drawer-item-thumb">
         <img src="${escapeHtml(sanitizeAssetUrl(item.img || item.image, 'assets/images/hero-chair.webp'))}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/hero-chair.webp'">
       </a>
       <div style="display: flex; flex-direction: column;">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
-          <a href="product.html?id=${encodeURIComponent(item.id)}" class="drawer-item-name">${escapeHtml(item.name)}</a>
+          <a href="product?id=${encodeURIComponent(item.id)}" class="drawer-item-name">${escapeHtml(item.name)}</a>
           <button type="button" onclick="removeFromCartIndex(${index})" style="background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 2px 4px; font-size: 0.78rem; transition: color 0.2s;" onmouseover="this.style.color='#dc2626'" onmouseout="this.style.color='var(--text-muted)'" aria-label="Remove item" title="Remove item">
             <i class="fas fa-times"></i>
           </button>
@@ -1620,11 +1620,11 @@ function renderSearchResults(query) {
     resContainer.innerHTML = `
       <div style="font-size: 0.78rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; margin-bottom: 12px; letter-spacing: 0.08em;">Browse Categories</div>
       <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-        <a href="shop.html?cat=sofas" class="btn btn-glass btn-sm" onclick="closeSearchModal()"><i class="fas fa-couch"></i> Sofas &amp; Loungers</a>
-        <a href="shop.html?cat=dining" class="btn btn-glass btn-sm" onclick="closeSearchModal()"><i class="fas fa-utensils"></i> Dining &amp; Consoles</a>
-        <a href="shop.html?cat=chairs" class="btn btn-glass btn-sm" onclick="closeSearchModal()"><i class="fas fa-chair"></i> Chairs &amp; Stools</a>
-        <a href="shop.html?cat=beds" class="btn btn-glass btn-sm" onclick="closeSearchModal()"><i class="fas fa-bed"></i> Bedroom &amp; Storage</a>
-        <a href="shop.html?cat=lighting" class="btn btn-glass btn-sm" onclick="closeSearchModal()"><i class="fas fa-lightbulb"></i> Lighting &amp; Decor</a>
+        <a href="shop?cat=sofas" class="btn btn-glass btn-sm" onclick="closeSearchModal()"><i class="fas fa-couch"></i> Sofas &amp; Loungers</a>
+        <a href="shop?cat=dining" class="btn btn-glass btn-sm" onclick="closeSearchModal()"><i class="fas fa-utensils"></i> Dining &amp; Consoles</a>
+        <a href="shop?cat=chairs" class="btn btn-glass btn-sm" onclick="closeSearchModal()"><i class="fas fa-chair"></i> Chairs &amp; Stools</a>
+        <a href="shop?cat=beds" class="btn btn-glass btn-sm" onclick="closeSearchModal()"><i class="fas fa-bed"></i> Bedroom &amp; Storage</a>
+        <a href="shop?cat=lighting" class="btn btn-glass btn-sm" onclick="closeSearchModal()"><i class="fas fa-lightbulb"></i> Lighting &amp; Decor</a>
       </div>
     `;
     return;
@@ -1649,7 +1649,7 @@ function renderSearchResults(query) {
   }
 
   resContainer.innerHTML = matches.map(p => `
-    <a href="product.html?id=${encodeURIComponent(p.id)}" class="glass-card" style="display: flex; align-items: center; gap: 16px; padding: 12px 18px; margin-bottom: 8px;" onclick="closeSearchModal()">
+    <a href="product?id=${encodeURIComponent(p.id)}" class="glass-card" style="display: flex; align-items: center; gap: 16px; padding: 12px 18px; margin-bottom: 8px;" onclick="closeSearchModal()">
       <img src="${escapeHtml(sanitizeAssetUrl(p.img))}" alt="${escapeHtml(p.name)}" style="width: 52px; height: 52px; border-radius: var(--radius-sm); object-fit: cover;" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/hero-chair.webp'">
       <div style="flex: 1;">
         <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">${escapeHtml(p.categoryLabel)}</div>
