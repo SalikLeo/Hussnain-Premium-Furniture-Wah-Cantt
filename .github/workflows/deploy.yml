@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Exclude internal reference assets from live site
+        run: rm -rf Reference
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

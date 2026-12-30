@@ -10,8 +10,12 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/main.css?v=8.9">
-  <link rel="stylesheet" href="assets/css/pages.css?v=11.1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/main.css?v=9.0">
+  <link rel="stylesheet" href="assets/css/pages.css?v=11.2">
 </head>
 <body>
 
@@ -351,10 +355,10 @@
   </section>
 
   <!-- Scripts -->
-  <script src="assets/js/store.js?v=6.0"></script>
+  <script src="assets/js/store.js?v=6.1"></script>
   <script src="assets/js/smooth-scroll.js?v=4.8"></script>
-  <script src="assets/js/user-profile.js?v=2.2"></script>
-  <script src="assets/js/navbar.js?v=8.0"></script>
+  <script src="assets/js/user-profile.js?v=2.3"></script>
+  <script src="assets/js/navbar.js?v=8.1"></script>
   <script>
     let activeNewDesignCat = 'all';
 
@@ -373,7 +377,7 @@
               <img src="${safeImg}" alt="${safeName}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/prod-sofa-walnut.webp'">
               ${safeSecondary ? `<img src="${safeSecondary}" alt="" aria-hidden="true" class="card-hover-secondary" loading="lazy" decoding="async">` : ''}
             </a>
-            <button type="button" class="auros-add-bar" ${isOut ? 'disabled style="opacity:0.6;cursor:not-allowed;"' : `onclick="handleHomeAdd('${safeId}', this)"`}>
+            <button type="button" class="auros-add-bar" ${isOut ? 'disabled style="opacity:0.6;cursor:not-allowed;"' : `data-product-id="${safeId}" onclick="handleHomeAdd(this.dataset.productId, this)"`}>
               ${isOut ? 'OUT OF STOCK' : '+ ADD TO CART'}
             </button>
           </div>
@@ -402,7 +406,7 @@
       }
       tabsEl.innerHTML =
         `<button type="button" class="auros-filter-tab ${activeNewDesignCat === 'all' ? 'active' : ''}" data-cat="all" onclick="filterNewDesign('all', this)">All</button>` +
-        cats.map(c => `<button type="button" class="auros-filter-tab ${activeNewDesignCat === c.id ? 'active' : ''}" data-cat="${esc(c.id)}" onclick="filterNewDesign('${esc(c.id)}', this)">${esc(c.label)}</button>`).join('');
+        cats.map(c => `<button type="button" class="auros-filter-tab ${activeNewDesignCat === c.id ? 'active' : ''}" data-cat="${esc(c.id)}" onclick="filterNewDesign(this.dataset.cat, this)">${esc(c.label)}</button>`).join('');
     }
 
     function renderNewDesign(cat = activeNewDesignCat) {
@@ -484,7 +488,7 @@
     }
 
     function handleHomeAdd(productId, btnEl) {
-      const added = addToCart(productId, 1, { sourceEl: btnEl, openDrawer: false });
+      const added = addToCart(productId, 1, { sourceEl: btnEl, forceOpenDrawer: false });
       if (added && btnEl) {
         const original = btnEl.dataset.origText || btnEl.textContent;
         btnEl.dataset.origText = original;
@@ -791,8 +795,15 @@
               }, 220);
             };
 
-            renderKineticWord(giantWord, nextSlide.word, chosenWordMode);
-            renderKineticWord(mobileWord, nextSlide.word, chosenWordMode);
+            // Only animate the currently visible category word (avoids running hidden decrypt timers)
+            const isMobileHero = window.innerWidth <= 991;
+            if (isMobileHero) {
+              if (giantWord) giantWord.textContent = nextSlide.word;
+              renderKineticWord(mobileWord, nextSlide.word, chosenWordMode);
+            } else {
+              if (mobileWord) mobileWord.textContent = nextSlide.word;
+              renderKineticWord(giantWord, nextSlide.word, chosenWordMode);
+            }
 
             // 3. Crossfade + parallax product image inside the morphing hero frame & full-hero ambient backdrop
             const incoming = activeSlot === 'A' ? imgB : imgA;
@@ -906,18 +917,6 @@
             }
           });
         }
-
-        heroEl.addEventListener('touchstart', (e) => {
-          if (e.touches && e.touches[0]) touchStartX = e.touches[0].clientX;
-        }, { passive: true });
-        heroEl.addEventListener('touchend', (e) => {
-          if (!e.changedTouches || !e.changedTouches[0]) return;
-          const dx = e.changedTouches[0].clientX - touchStartX;
-          if (Math.abs(dx) > 45) {
-            goToSlide(dx < 0 ? currentIdx + 1 : currentIdx - 1, dx < 0 ? 1 : -1);
-            startAutoSlide();
-          }
-        }, { passive: true });
 
         startAutoSlide();
       }
@@ -1193,11 +1192,11 @@
           x: 54,
           y: 69,
           align: 'top',
-          product: pickProd('tables', {
-            id: 'hpf-marble-table-01',
-            name: 'Carrara Marble Coffee Table',
-            categoryLabel: 'Coffee & Side Tables',
-            price: 48000,
+          product: pickProd('dining', {
+            id: 'hpf-travertine-table-01',
+            name: 'Travertine & Walnut Coffee Table',
+            categoryLabel: 'Dining Tables & Consoles',
+            price: 54000,
             img: 'assets/images/prod-table-marble.webp'
           })
         },
@@ -1278,21 +1277,26 @@
 
       renderMobileCard(0);
 
-      pinsLayer.addEventListener('click', (e) => {
-        const pinBtn = e.target.closest('.lookbook-pin');
-        if (!pinBtn) return;
-        const spotEl = pinBtn.closest('.lookbook-spot');
-        const idx = parseInt(spotEl?.dataset.spot || '0', 10);
-        if (!isNaN(idx)) setActiveSpot(idx, true);
-      });
-
-      pinsLayer.querySelectorAll('.lookbook-spot').forEach((spotEl, idx) => {
-        spotEl.addEventListener('mouseenter', () => {
-          if (window.innerWidth > 768) setActiveSpot(idx, true);
+      if (!pinsLayer.dataset.lookbookBound) {
+        pinsLayer.dataset.lookbookBound = '1';
+        pinsLayer.addEventListener('click', (e) => {
+          const pinBtn = e.target.closest('.lookbook-pin');
+          if (!pinBtn) return;
+          const spotEl = pinBtn.closest('.lookbook-spot');
+          const idx = parseInt(spotEl?.dataset.spot || '0', 10);
+          if (!isNaN(idx)) setActiveSpot(idx, true);
         });
-      });
+        pinsLayer.addEventListener('mouseover', (e) => {
+          if (window.innerWidth <= 768) return;
+          const spotEl = e.target.closest('.lookbook-spot');
+          if (!spotEl) return;
+          const idx = parseInt(spotEl.dataset.spot || '0', 10);
+          if (!isNaN(idx)) setActiveSpot(idx, true);
+        });
+      }
 
-      if (mobileBar) {
+      if (mobileBar && !mobileBar.dataset.lookbookBound) {
+        mobileBar.dataset.lookbookBound = '1';
         mobileBar.addEventListener('click', (e) => {
           const pill = e.target.closest('.lookbook-mobile-pill');
           if (!pill) return;

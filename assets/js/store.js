@@ -13,6 +13,32 @@ function escapeHtml(str) {
     .replace(/'/g, '&#039;');
 }
 
+function sanitizeAssetUrl(url, fallback = 'assets/images/prod-sofa-walnut.webp') {
+  if (url === null || url === undefined) return fallback;
+  const trimmed = String(url).trim();
+  if (!trimmed) return fallback;
+  // Allow only safe relative asset paths, https://, http://, or raster data:image URIs (block javascript:, vbscript:, data:image/svg+xml)
+  if (/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(trimmed)) return trimmed;
+  if (/^(https?:\/\/|\/?assets\/|\.\.\/assets\/)/i.test(trimmed)) return trimmed;
+  if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)) return trimmed;
+  return fallback;
+}
+
+function sanitizeHttpsUrl(url) {
+  if (!url) return '';
+  try {
+    const u = new URL(String(url).trim());
+    if (u.protocol !== 'https:') return '';
+    return u.origin + u.pathname.replace(/\/+$/, '');
+  } catch (e) {
+    return '';
+  }
+}
+
+window.escapeHtml = escapeHtml;
+window.sanitizeAssetUrl = sanitizeAssetUrl;
+window.sanitizeHttpsUrl = sanitizeHttpsUrl;
+
 const HPF_CONFIG = {
   brand: {
     name: 'HUSSNAIN.',
@@ -100,32 +126,38 @@ try {
   const dynamicSettings = JSON.parse(rawSettings);
   if (dynamicSettings.deliveryFee !== undefined && dynamicSettings.deliveryFee !== '') {
     const fee = Number(dynamicSettings.deliveryFee);
-    if (!Number.isNaN(fee)) {
+    if (Number.isFinite(fee) && fee >= 0) {
       HPF_CONFIG.delivery.cost = fee;
       HPF_CONFIG.delivery.standard.price = fee;
     }
   }
-  if (dynamicSettings.freeShippingThreshold !== undefined && dynamicSettings.freeShippingThreshold !== '') {
-    const threshold = Number(dynamicSettings.freeShippingThreshold);
-    if (!Number.isNaN(threshold)) {
+  const rawThreshold = dynamicSettings.freeDeliveryThreshold !== undefined && dynamicSettings.freeDeliveryThreshold !== ''
+    ? dynamicSettings.freeDeliveryThreshold
+    : dynamicSettings.freeShippingThreshold;
+  if (rawThreshold !== undefined && rawThreshold !== '') {
+    const threshold = Number(rawThreshold);
+    if (Number.isFinite(threshold) && threshold >= 0) {
       HPF_CONFIG.delivery.freeThreshold = threshold;
     }
   }
-  if (dynamicSettings.deliveryLabel) {
-    HPF_CONFIG.delivery.standard.label = dynamicSettings.deliveryLabel;
+  if (dynamicSettings.deliveryLabel && typeof dynamicSettings.deliveryLabel === 'string') {
+    HPF_CONFIG.delivery.standard.label = dynamicSettings.deliveryLabel.trim();
   }
-  if (dynamicSettings.phone) {
-    HPF_CONFIG.brand.phone = dynamicSettings.phone;
-    HPF_CONFIG.brand.displayPhone = dynamicSettings.phone;
+  if (dynamicSettings.phone && typeof dynamicSettings.phone === 'string') {
+    HPF_CONFIG.brand.phone = dynamicSettings.phone.trim();
+    HPF_CONFIG.brand.displayPhone = dynamicSettings.phone.trim();
   }
   if (dynamicSettings.whatsapp) {
-    HPF_CONFIG.whatsapp.number = String(dynamicSettings.whatsapp).replace(/\D/g, '');
+    const cleanWa = String(dynamicSettings.whatsapp).replace(/\D/g, '');
+    if (cleanWa.length >= 7 && cleanWa.length <= 15) {
+      HPF_CONFIG.whatsapp.number = cleanWa;
+    }
   }
-  if (dynamicSettings.email) {
-    HPF_CONFIG.brand.email = dynamicSettings.email;
+  if (dynamicSettings.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(dynamicSettings.email).trim())) {
+    HPF_CONFIG.brand.email = String(dynamicSettings.email).trim();
   }
-  if (dynamicSettings.address) {
-    HPF_CONFIG.brand.address = dynamicSettings.address;
+  if (dynamicSettings.address && typeof dynamicSettings.address === 'string') {
+    HPF_CONFIG.brand.address = dynamicSettings.address.trim();
   }
   HPF_CONFIG.isStoreClosed = dynamicSettings.isStoreClosed === true || localStorage.getItem('hpf_store_closed') === 'true';
   HPF_CONFIG.closedNotice = dynamicSettings.closedNotice || localStorage.getItem('hpf_closed_notice') || 'We are currently pausing new orders for workshop scheduling. Resuming shortly!';
@@ -909,11 +941,11 @@ const HPF_PROMO_CODES = {
 };
 
 function getSupabaseConfig() {
-  const cfgUrl = (HPF_CONFIG.supabase && HPF_CONFIG.supabase.url) ? String(HPF_CONFIG.supabase.url).trim() : '';
+  const cfgUrl = (HPF_CONFIG.supabase && HPF_CONFIG.supabase.url) ? sanitizeHttpsUrl(HPF_CONFIG.supabase.url) : '';
   const cfgKey = (HPF_CONFIG.supabase && HPF_CONFIG.supabase.anonKey) ? String(HPF_CONFIG.supabase.anonKey).trim() : '';
   if (cfgUrl && cfgKey) return { url: cfgUrl, anonKey: cfgKey };
   try {
-    const lsUrl = (localStorage.getItem('hpf_supabase_url') || localStorage.getItem('rm_supabase_url') || '').trim();
+    const lsUrl = sanitizeHttpsUrl(localStorage.getItem('hpf_supabase_url') || localStorage.getItem('rm_supabase_url') || '');
     const lsKey = (localStorage.getItem('hpf_supabase_anon_key') || localStorage.getItem('rm_supabase_anon_key') || '').trim();
     if (lsUrl && lsKey) return { url: lsUrl, anonKey: lsKey };
   } catch (e) {}
@@ -949,10 +981,12 @@ function getDeliveryFee(subtotal = 0) {
   const threshold = (HPF_CONFIG.delivery && HPF_CONFIG.delivery.freeThreshold !== undefined)
     ? Number(HPF_CONFIG.delivery.freeThreshold)
     : 75000;
-  if (Number(subtotal) >= threshold) return 0;
-  return (HPF_CONFIG.delivery && HPF_CONFIG.delivery.cost !== undefined)
+  // threshold === 0 means free delivery is disabled in Admin Settings
+  if (Number.isFinite(threshold) && threshold > 0 && Number(subtotal) >= threshold) return 0;
+  const cost = (HPF_CONFIG.delivery && HPF_CONFIG.delivery.cost !== undefined)
     ? Number(HPF_CONFIG.delivery.cost)
     : 2500;
+  return Number.isFinite(cost) && cost >= 0 ? cost : 2500;
 }
 
 function getProductVariantStock(product, size) {
@@ -1361,7 +1395,7 @@ function animateFlyToFloatingCart(sourceElement, imgSrc) {
 
   const flyer = document.createElement('div');
   flyer.className = 'cart-flyer';
-  flyer.innerHTML = `<img src="${escapeHtml(imgSrc || 'assets/images/hero-chair.webp')}" alt="Flying to bag" onerror="this.src='assets/images/hero-chair.webp'">`;
+  flyer.innerHTML = `<img src="${escapeHtml(sanitizeAssetUrl(imgSrc, 'assets/images/hero-chair.webp'))}" alt="Flying to bag" onerror="this.onerror=null;this.src='assets/images/hero-chair.webp'">`;
 
   flyer.style.top = `${startRect.top + startRect.height / 2 - 28}px`;
   flyer.style.left = `${startRect.left + startRect.width / 2 - 28}px`;
@@ -1493,28 +1527,33 @@ function renderCartDrawer() {
 
   if (foot) foot.style.display = 'block';
 
-  const freeThreshold = 75000;
-  const remaining = Math.max(0, freeThreshold - subtotal);
-  const progressPct = Math.min(100, Math.round((subtotal / freeThreshold) * 100));
-  const deliveryBannerHtml = `
-    <div class="drawer-delivery-banner">
-      <div class="drawer-delivery-text ${remaining === 0 ? 'is-unlocked' : ''}">
-        <i class="fas ${remaining === 0 ? 'fa-check-circle' : 'fa-truck'}" aria-hidden="true"></i>
-        <span>${remaining === 0
-          ? '<strong>Free Delivery</strong> unlocked'
-          : `Add <strong>${formatPrice(remaining)}</strong> more for <strong>Free Delivery</strong>`
-        }</span>
+  const freeThreshold = (HPF_CONFIG.delivery && HPF_CONFIG.delivery.freeThreshold !== undefined)
+    ? Number(HPF_CONFIG.delivery.freeThreshold)
+    : 75000;
+  let deliveryBannerHtml = '';
+  if (Number.isFinite(freeThreshold) && freeThreshold > 0) {
+    const remaining = Math.max(0, freeThreshold - subtotal);
+    const progressPct = Math.min(100, Math.round((subtotal / freeThreshold) * 100));
+    deliveryBannerHtml = `
+      <div class="drawer-delivery-banner">
+        <div class="drawer-delivery-text ${remaining === 0 ? 'is-unlocked' : ''}">
+          <i class="fas ${remaining === 0 ? 'fa-check-circle' : 'fa-truck'}" aria-hidden="true"></i>
+          <span>${remaining === 0
+            ? '<strong>Free Delivery</strong> unlocked'
+            : `Add <strong>${formatPrice(remaining)}</strong> more for <strong>Free Delivery</strong>`
+          }</span>
+        </div>
+        <div class="drawer-delivery-track" aria-hidden="true">
+          <div class="drawer-delivery-fill" style="width: ${progressPct}%;"></div>
+        </div>
       </div>
-      <div class="drawer-delivery-track" aria-hidden="true">
-        <div class="drawer-delivery-fill" style="width: ${progressPct}%;"></div>
-      </div>
-    </div>
-  `;
+    `;
+  }
 
   const itemsHtml = cart.map((item, index) => `
     <div class="drawer-item-row">
       <a href="product.html?id=${encodeURIComponent(item.id)}" class="drawer-item-thumb">
-        <img src="${escapeHtml(item.img || item.image || 'assets/images/hero-chair.webp')}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/hero-chair.webp'">
+        <img src="${escapeHtml(sanitizeAssetUrl(item.img || item.image, 'assets/images/hero-chair.webp'))}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/hero-chair.webp'">
       </a>
       <div style="display: flex; flex-direction: column;">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
@@ -1611,7 +1650,7 @@ function renderSearchResults(query) {
 
   resContainer.innerHTML = matches.map(p => `
     <a href="product.html?id=${encodeURIComponent(p.id)}" class="glass-card" style="display: flex; align-items: center; gap: 16px; padding: 12px 18px; margin-bottom: 8px;" onclick="closeSearchModal()">
-      <img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.name)}" style="width: 52px; height: 52px; border-radius: var(--radius-sm); object-fit: cover;" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/hero-chair.webp'">
+      <img src="${escapeHtml(sanitizeAssetUrl(p.img))}" alt="${escapeHtml(p.name)}" style="width: 52px; height: 52px; border-radius: var(--radius-sm); object-fit: cover;" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/hero-chair.webp'">
       <div style="flex: 1;">
         <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">${escapeHtml(p.categoryLabel)}</div>
         <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; color: var(--text-pure);">${escapeHtml(p.name)}</div>
@@ -1642,10 +1681,11 @@ function getProductSecondaryImage(product) {
 (function migrateCachedPngAssetsToWebp() {
   try {
     const LEGACY_PNG_RE = /(assets\/images\/(?:banner-craft|hero-chair|prod-bed-chiniot|prod-chair-cane|prod-dining-sheesham|prod-lamp-brass|prod-sideboard-oak|prod-sofa-walnut|prod-stool-teak|prod-table-marble))\.png/gi;
-    ['hpf_catalog_products', 'hpf_catalog_categories', 'hpf_cart', 'hpf_wishlist', 'hpf_orders'].forEach((key) => {
+    ['hpf_custom_products', 'hpf_catalog_products', 'hpf_catalog_categories', 'hpf_cart', 'hpf_wishlist', 'hpf_orders'].forEach((key) => {
       const raw = localStorage.getItem(key);
-      if (raw && LEGACY_PNG_RE.test(raw)) {
-        localStorage.setItem(key, raw.replace(LEGACY_PNG_RE, '$1.webp'));
+      if (raw) {
+        const replaced = raw.replace(LEGACY_PNG_RE, '$1.webp');
+        if (replaced !== raw) localStorage.setItem(key, replaced);
       }
     });
   } catch (e) {}
@@ -1670,8 +1710,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const searchInput = document.getElementById('searchModalInput');
   if (searchInput) {
+    let searchDebounceTimer = null;
     searchInput.addEventListener('input', (e) => {
-      renderSearchResults(e.target.value);
+      const val = e.target.value;
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => renderSearchResults(val), 120);
     });
   }
 });

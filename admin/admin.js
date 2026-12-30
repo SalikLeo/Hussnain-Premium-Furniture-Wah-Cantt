@@ -48,14 +48,16 @@ function formatProductBadge(badge) {
 }
 
 function resolveAdminImgPath(src) {
-  if (!src) return '../assets/images/logo.png';
-  if (src.startsWith('http://') || src.startsWith('https://') || src.startsWith('data:') || src.startsWith('../')) {
-    return src;
-  }
-  if (src.startsWith('/')) {
-    return '..' + src;
-  }
-  return '../' + src;
+  if (!src) return '../assets/images/prod-sofa-walnut.webp';
+  const trimmed = String(src).trim();
+  if (!trimmed) return '../assets/images/prod-sofa-walnut.webp';
+  // Block javascript:, vbscript:, data:image/svg+xml and other unsafe schemes
+  if (/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(trimmed)) return trimmed;
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  if (trimmed.startsWith('../')) return trimmed;
+  if (trimmed.startsWith('/')) return '..' + trimmed;
+  if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)) return '../assets/images/prod-sofa-walnut.webp';
+  return '../' + trimmed;
 }
 
 // Modern Sleek Action SVGs (Feather / Lucide Outline)
@@ -1348,12 +1350,16 @@ function setFilter(key, btnEl) {
   }
 }
 
+let adminSearchDebounce = null;
 function handleSearch(e) {
-  searchQuery = e.target.value.toLowerCase().trim();
+  searchQuery = (e.target.value || '').toLowerCase().trim();
   currentPage = 1;
-  renderDesktopTable();
-  renderMobileCards();
-  renderPagination();
+  clearTimeout(adminSearchDebounce);
+  adminSearchDebounce = setTimeout(() => {
+    renderDesktopTable();
+    renderMobileCards();
+    renderPagination();
+  }, 150);
 }
 
 // ── PAGINATION CONTROLS ────────────────────────────────────
@@ -1851,9 +1857,19 @@ function openReceiptModal(orderId) {
   const receiptEl = document.getElementById('receiptPaper');
   if (!receiptEl) return;
 
+  let liveSettings = {};
+  try {
+    const rawSet = getStorageWithFallback(STORAGE_KEYS.storeSettings, 'revmoto_store_settings');
+    if (rawSet) liveSettings = JSON.parse(rawSet) || {};
+  } catch (e) {}
+  const storeAddress = liveSettings.address || 'Wah Cantt, Punjab, Pakistan';
+  const storePhone = liveSettings.phone || '0312-6641104';
+  const storeReceiptNote = liveSettings.receiptNote || 'THANK YOU FOR ORDERING!';
+
   const subtotal = (order.items || []).reduce((acc, it) => acc + (Number(it.price || 0) * Number(it.qty || 1)), 0);
-  const deliveryCost = Number(order.delivery_cost !== undefined ? order.delivery_cost : 2500);
-  const totalAmount = Number(order.total_amount) || (subtotal + deliveryCost);
+  const discountAmt = Number(order.discount_amount ?? order.discountAmount ?? 0) || 0;
+  const deliveryCost = Number(order.delivery_cost ?? order.deliveryCost ?? (liveSettings.deliveryFee !== undefined ? liveSettings.deliveryFee : 2500));
+  const totalAmount = Number(order.total_amount ?? order.totalAmount) || (Math.max(0, subtotal - discountAmt) + deliveryCost);
 
     const itemsRowsHtml = (order.items || []).map((it, idx) => `
     <tr>
@@ -1875,8 +1891,8 @@ function openReceiptModal(orderId) {
         <h2 style="font-size: 16px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; margin: 0; color: #000; line-height: 1.2;">HUSSNAIN.</h2>
         <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: #000; margin-top: 3px;">HUSSNAIN PREMIUM FURNITURE</div>
         <div style="font-size: 10.5px; font-weight: 600; color: #000; margin-top: 3px; line-height: 1.35;">
-          Wah Cantt, Punjab, Pakistan<br>
-          Phone: 0312-6641104
+          ${escapeHtml(storeAddress)}<br>
+          Phone: ${escapeHtml(storePhone)}
         </div>
         <div style="margin-top: 7px;">
           <span style="display: inline-block; border: 1.2px solid #000; padding: 2px 10px; font-weight: 800; font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: #000;">
@@ -1939,9 +1955,14 @@ function openReceiptModal(orderId) {
           <span style="font-weight: 600;">Subtotal</span>
           <span style="font-weight: 700;">Rs. ${subtotal.toLocaleString('en-PK')}</span>
         </div>
+        ${discountAmt > 0 ? `
+        <div style="display: flex; justify-content: space-between; align-items: baseline;">
+          <span style="font-weight: 600;">Discount${order.promo_code ? ' (' + escapeHtml(order.promo_code) + ')' : ''}</span>
+          <span style="font-weight: 700;">- Rs. ${discountAmt.toLocaleString('en-PK')}</span>
+        </div>` : ''}
         <div style="display: flex; justify-content: space-between; align-items: baseline;">
           <span style="font-weight: 600;">Delivery Charges</span>
-          <span style="font-weight: 700;">Rs. ${deliveryCost.toLocaleString('en-PK')}</span>
+          <span style="font-weight: 700;">${deliveryCost === 0 ? 'FREE' : 'Rs. ' + deliveryCost.toLocaleString('en-PK')}</span>
         </div>
         <div style="height: 1.5px; background: #000; width: 100%; margin: 4px 0;"></div>
         <div style="display: flex; justify-content: space-between; align-items: baseline;">
@@ -1955,7 +1976,7 @@ function openReceiptModal(orderId) {
 
       <!-- Centered Footer & Scissor Line -->
       <div style="text-align: center;">
-        <div style="font-size: 10.5px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #000;">THANK YOU FOR ORDERING!</div>
+        <div style="font-size: 10.5px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #000;">${escapeHtml(storeReceiptNote)}</div>
         <div style="font-size: 10px; color: #71717a; margin-top: 4px; font-family: monospace;">✂ - - - - - - - - - - - - - - - - - - - - -</div>
       </div>
     </div>
@@ -2008,11 +2029,21 @@ function drawRevMotoReceiptCanvas(order, scale = 2) {
   ctx.fillText('HUSSNAIN PREMIUM FURNITURE', width / 2, curY);
   curY += 26;
 
+  let liveSettings = {};
+  try {
+    const rawSet = getStorageWithFallback(STORAGE_KEYS.storeSettings, 'revmoto_store_settings');
+    if (rawSet) liveSettings = JSON.parse(rawSet) || {};
+  } catch (e) {}
+  const storeAddress = liveSettings.address || 'Wah Cantt, Punjab, Pakistan';
+  const storePhone = liveSettings.phone || '0312-6641104';
+  const storeReceiptNote = liveSettings.receiptNote || 'THANK YOU FOR ORDERING!';
+  const storeDeliveryDefault = (liveSettings.deliveryFee !== undefined && Number.isFinite(Number(liveSettings.deliveryFee))) ? Number(liveSettings.deliveryFee) : 2500;
+
   // Address & Phone
   ctx.font = `600 18px ${fontSans}`;
-  ctx.fillText('Wah Cantt, Punjab, Pakistan', width / 2, curY);
+  ctx.fillText(storeAddress, width / 2, curY);
   curY += 24;
-  ctx.fillText('Phone: 0312-6641104', width / 2, curY);
+  ctx.fillText(`Phone: ${storePhone}`, width / 2, curY);
   curY += 26;
 
   // Boxed Payment Badge
@@ -2217,8 +2248,9 @@ function drawRevMotoReceiptCanvas(order, scale = 2) {
 
   // --- Totals Section ---
   const subtotal = items.reduce((acc, it) => acc + (Number(it.price || 0) * Number(it.qty || 1)), 0);
-  const delivery = Number(order.delivery_cost || order.deliveryCost || 350);
-  const total = Number(order.total_amount || order.totalAmount || (subtotal + delivery));
+  const discountAmt = Number(order.discount_amount ?? order.discountAmount ?? 0) || 0;
+  const delivery = Number(order.delivery_cost ?? order.deliveryCost ?? storeDeliveryDefault);
+  const total = Number(order.total_amount ?? order.totalAmount) || (Math.max(0, subtotal - discountAmt) + delivery);
 
   ctx.textBaseline = 'alphabetic';
   const drawTotalLine = (label, val, isBold = false) => {
@@ -2235,7 +2267,10 @@ function drawRevMotoReceiptCanvas(order, scale = 2) {
   };
 
   drawTotalLine('Subtotal', `Rs. ${subtotal.toLocaleString('en-PK')}`);
-  drawTotalLine('Delivery Charges', `Rs. ${delivery.toLocaleString('en-PK')}`);
+  if (discountAmt > 0) {
+    drawTotalLine('Discount', `- Rs. ${discountAmt.toLocaleString('en-PK')}`);
+  }
+  drawTotalLine('Delivery Charges', delivery === 0 ? 'FREE' : `Rs. ${delivery.toLocaleString('en-PK')}`);
 
   // Solid Divider Line
   curY += 4;
@@ -2265,7 +2300,7 @@ function drawRevMotoReceiptCanvas(order, scale = 2) {
   ctx.textAlign = 'center';
   ctx.font = `800 19px ${fontSans}`;
   ctx.fillStyle = '#000000';
-  ctx.fillText('THANK YOU FOR ORDERING!', width / 2, curY);
+  ctx.fillText(storeReceiptNote.toUpperCase(), width / 2, curY);
   curY += 26;
 
   ctx.font = `18px monospace`;
@@ -2309,8 +2344,9 @@ function shareReceiptWhatsApp() {
   }
 
   const subtotal = (o.items || []).reduce((acc, it) => acc + (Number(it.price || 0) * Number(it.qty || 1)), 0);
-  const delivery = Number(o.delivery_cost !== undefined ? o.delivery_cost : 2500);
-  const total = Number(o.total_amount) || (subtotal + delivery);
+  const discountAmt = Number(o.discount_amount ?? o.discountAmount ?? 0) || 0;
+  const delivery = Number(o.delivery_cost ?? o.deliveryCost ?? 2500);
+  const total = Number(o.total_amount ?? o.totalAmount) || (Math.max(0, subtotal - discountAmt) + delivery);
 
   const itemsList = (o.items || []).map((it, idx) => 
     `${idx + 1}. *${it.name}*${it.size ? ' (' + it.size + ')' : ''} x${it.qty} = Rs. ${((Number(it.price) || 0) * Number(it.qty || 1)).toLocaleString('en-PK')}`
@@ -2327,14 +2363,14 @@ Payment: *${o.payment_method || 'Cash on Delivery (COD)'}*
 *ITEMS:*
 ${itemsList}
 ------------------------------
-Subtotal: Rs. ${subtotal.toLocaleString('en-PK')}
-Delivery Charges: Rs. ${delivery.toLocaleString('en-PK')}
-*TOTAL AMOUNT (COD): Rs. ${total.toLocaleString('en-PK')}*
+Subtotal: Rs. ${subtotal.toLocaleString('en-PK')}${discountAmt > 0 ? `\nDiscount: -Rs. ${discountAmt.toLocaleString('en-PK')}` : ''}
+Delivery Charges: ${delivery === 0 ? 'FREE' : 'Rs. ' + delivery.toLocaleString('en-PK')}
+*TOTAL AMOUNT: Rs. ${total.toLocaleString('en-PK')}*
 ------------------------------
 _Thank you for choosing Hussnain Premium Furniture!_`;
 
   const waUrl = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(text)}` : `https://wa.me/?text=${encodeURIComponent(text)}`;
-  window.open(waUrl, '_blank');
+  window.open(waUrl, '_blank', 'noopener,noreferrer');
 }
 
 function printThermalReceipt() {
@@ -2347,6 +2383,7 @@ function printThermalReceipt() {
     window.print();
     return;
   }
+  printWindow.opener = null;
 
   printWindow.document.write(`
     <!DOCTYPE html>
@@ -2377,12 +2414,14 @@ function printThermalReceipt() {
     <body>
       ${paperHtml}
       <script>
-        window.onload = function() {
+        window.addEventListener('load', function() {
           setTimeout(function() {
             window.print();
-            window.close();
-          }, 200);
-        };
+          }, 250);
+        });
+        window.addEventListener('afterprint', function() {
+          window.close();
+        });
       <\/script>
     </body>
     </html>
@@ -2402,19 +2441,29 @@ function closeSupabaseModal() {
 }
 
 function saveSupabaseConfig() {
-  const url = (document.getElementById('cfgSupabaseUrl')?.value || '').trim();
+  const rawUrl = (document.getElementById('cfgSupabaseUrl')?.value || '').trim();
   const key = (document.getElementById('cfgSupabaseAnon')?.value || '').trim();
 
-  if (url && !url.startsWith('https://')) {
-    showToast('Supabase Project URL must start with https://', 'error');
-    return;
+  let cleanUrl = '';
+  if (rawUrl) {
+    try {
+      const parsed = new URL(rawUrl);
+      if (parsed.protocol !== 'https:') {
+        showToast('Supabase Project URL must start with https://', 'error');
+        return;
+      }
+      cleanUrl = parsed.origin + parsed.pathname.replace(/\/+$/, '');
+    } catch (e) {
+      showToast('Please enter a valid Supabase Project URL', 'error');
+      return;
+    }
   }
 
-  localStorage.setItem(STORAGE_KEYS.supabaseUrl, url);
+  localStorage.setItem(STORAGE_KEYS.supabaseUrl, cleanUrl);
   localStorage.setItem(STORAGE_KEYS.supabaseAnonKey, key);
 
   closeSupabaseModal();
-  showToast(url && key ? 'Connecting to Supabase...' : 'Supabase configuration cleared', 'info');
+  showToast(cleanUrl && key ? 'Connecting to Supabase...' : 'Supabase configuration cleared', 'info');
 
   initSupabase();
   fetchOrders();
@@ -2431,22 +2480,36 @@ create table if not exists public.orders (
   city text,
   notes text,
   payment_method text default 'Cash on Delivery (COD)',
-  delivery_label text default 'White-Glove Furniture Delivery',
-  delivery_cost numeric default 2500,
+  delivery_label text default 'Standard Home Delivery (5–7 Days)',
+  delivery_cost numeric default 2500 check (delivery_cost >= 0),
+  promo_code text default '',
+  discount_amount numeric default 0 check (discount_amount >= 0),
   items jsonb not null,
-  total_amount numeric not null,
+  total_amount numeric not null check (total_amount >= 0),
   status text default 'pending',
+  courier_name text default '',
+  tracking_number text default '',
   created_at timestamptz default now()
 );
 
--- Enable public checkout insertions and admin updates
+-- Enable Row Level Security (RLS)
 alter table public.orders enable row level security;
 
-create policy "Allow public inserts from storefront" 
-on public.orders for insert with check (true);
+-- Allow storefront guests to place new pending orders
+create policy "Allow public inserts from storefront"
+on public.orders for insert
+with check (status = 'pending' and total_amount >= 0);
 
-create policy "Allow select and updates" 
-on public.orders for all using (true);
+-- IMPORTANT: For production security, sign Admin in with Supabase Auth
+-- and replace the temporary policies below with "to authenticated" checks.
+create policy "Allow select orders"
+on public.orders for select using (true);
+
+create policy "Allow update orders"
+on public.orders for update using (true);
+
+create policy "Allow delete orders"
+on public.orders for delete using (true);
 `;
 
   navigator.clipboard.writeText(sql).then(() => {
@@ -2740,11 +2803,17 @@ async function executeQuickStatusChange() {
 }
 
 // ── INITIALIZATION ─────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', () => {
-  initAdminAuthModule();
+function bootAdminSessionData() {
   renderPeriodNavigator();
   initSupabase();
   fetchOrders();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initAdminAuthModule();
+  if (sessionStorage.getItem(STORAGE_KEYS.sessionUnlocked) === 'true') {
+    bootAdminSessionData();
+  }
 
   // Global Escape key listener to close modals
   document.addEventListener('keydown', (e) => {
@@ -2754,6 +2823,7 @@ document.addEventListener('DOMContentLoaded', () => {
       closeReceiptModal();
       closeSupabaseModal();
       closeProductModal();
+      closeCategoryManagerModal();
     }
   });
 
@@ -2776,12 +2846,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Poll Supabase or check sync every 30s
+  // Single lightweight background sync (only when unlocked, visible, and no modal is open)
   setInterval(() => {
-    if (!supabaseClient) {
-      fetchOrders();
-    }
-  }, 30000);
+    if (document.visibilityState !== 'visible') return;
+    if (sessionStorage.getItem(STORAGE_KEYS.sessionUnlocked) !== 'true') return;
+    if (document.querySelector('.admin-modal-overlay.open')) return;
+    fetchOrders();
+  }, 45000);
 });
 
 
@@ -2839,7 +2910,7 @@ function getAggregatedCustomers() {
     const rawPhone = String(o.phone || '').trim();
     const cleanPhone = rawPhone.replace(/\D/g, '');
     const rawEmail = String(o.email || '').trim().toLowerCase();
-    const rawName = String(o.customer_name || 'Rider').trim();
+    const rawName = String(o.customer_name || 'Customer').trim();
 
     let key = cleanPhone;
     if (!key && rawEmail) key = rawEmail;
@@ -3053,9 +3124,11 @@ function renderCustomersView() {
   }
 }
 
+let custSearchDebounce = null;
 function handleCustomerSearch() {
   customerSearchQuery = document.getElementById('custSearchInput')?.value || '';
-  renderCustomersView();
+  clearTimeout(custSearchDebounce);
+  custSearchDebounce = setTimeout(renderCustomersView, 150);
 }
 
 function handleCustomerSort() {
@@ -3291,7 +3364,8 @@ function loadStoreSettings() {
     if (feeEl) feeEl.value = (settings.deliveryFee !== undefined) ? settings.deliveryFee : 2500;
 
     const freeThreshEl = document.getElementById('settingFreeDeliveryThreshold');
-    if (freeThreshEl) freeThreshEl.value = settings.freeDeliveryThreshold || 0;
+    const savedThresh = settings.freeDeliveryThreshold ?? settings.freeShippingThreshold ?? 0;
+    if (freeThreshEl) freeThreshEl.value = savedThresh;
 
     const timelineEl = document.getElementById('settingDeliveryTimeline');
     if (timelineEl) timelineEl.value = settings.deliveryLabel || 'Standard Home Delivery (5–7 Days)';
@@ -3337,27 +3411,30 @@ function loadStoreSettings() {
 }
 
 function saveStoreSettings() {
-  const deliveryFee = Number(document.getElementById('settingDeliveryFee')?.value ?? 2500);
-  const freeThreshold = Number(document.getElementById('settingFreeDeliveryThreshold')?.value || 0);
-  const deliveryLabel = document.getElementById('settingDeliveryTimeline')?.value || 'Standard Home Delivery (5–7 Days)';
+  const rawFee = Number(document.getElementById('settingDeliveryFee')?.value ?? 2500);
+  const rawThreshold = Number(document.getElementById('settingFreeDeliveryThreshold')?.value || 0);
+  const deliveryFee = Number.isFinite(rawFee) && rawFee >= 0 ? rawFee : 2500;
+  const freeThreshold = Number.isFinite(rawThreshold) && rawThreshold >= 0 ? rawThreshold : 0;
+  const deliveryLabel = (document.getElementById('settingDeliveryTimeline')?.value || 'Standard Home Delivery (5–7 Days)').trim();
   let existingSettings = {};
   try {
     const raw = getStorageWithFallback(STORAGE_KEYS.storeSettings, 'revmoto_store_settings');
     if (raw) existingSettings = JSON.parse(raw);
   } catch (e) {}
 
-  const phone = document.getElementById('settingPhone')?.value || existingSettings.phone || '0312-6641104';
-  const whatsapp = document.getElementById('settingWhatsApp')?.value || existingSettings.whatsapp || '923126641104';
-  const email = document.getElementById('settingEmail')?.value || existingSettings.email || 'info@hussnainpremiumfurniture.store';
-  const address = document.getElementById('settingAddress')?.value || existingSettings.address || 'Wah Cantt, Punjab, Pakistan';
-  const showroomHours = document.getElementById('settingShowroomHours')?.value || existingSettings.showroomHours || 'Mon–Sat, 10:00 AM – 9:00 PM';
-  const receiptNote = document.getElementById('settingReceiptNote')?.value || existingSettings.receiptNote || 'THANK YOU FOR ORDERING!';
+  const phone = (document.getElementById('settingPhone')?.value || existingSettings.phone || '0312-6641104').trim();
+  const whatsapp = String(document.getElementById('settingWhatsApp')?.value || existingSettings.whatsapp || '923126641104').replace(/\D/g, '') || '923126641104';
+  const email = (document.getElementById('settingEmail')?.value || existingSettings.email || 'info@hussnainpremiumfurniture.store').trim();
+  const address = (document.getElementById('settingAddress')?.value || existingSettings.address || 'Wah Cantt, Punjab, Pakistan').trim();
+  const showroomHours = (document.getElementById('settingShowroomHours')?.value || existingSettings.showroomHours || 'Mon–Sat, 10:00 AM – 9:00 PM').trim();
+  const receiptNote = (document.getElementById('settingReceiptNote')?.value || existingSettings.receiptNote || 'THANK YOU FOR ORDERING!').trim();
   const isStoreClosed = document.getElementById('storeStatusClosed')?.checked === true;
-  const closedNotice = document.getElementById('settingClosedNotice')?.value || 'We are currently pausing new orders for showroom restocking. Resuming shortly!';
+  const closedNotice = (document.getElementById('settingClosedNotice')?.value || 'We are currently pausing new orders for showroom restocking. Resuming shortly!').trim();
 
   const settingsObj = {
     deliveryFee,
     freeDeliveryThreshold: freeThreshold,
+    freeShippingThreshold: freeThreshold,
     deliveryLabel,
     phone,
     whatsapp,
@@ -3394,24 +3471,33 @@ function exportAdminOrdersCSV() {
       showToast('No orders available to export.', 'info');
       return;
     }
-    const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-    const headers = ['Order ID', 'Date', 'Customer', 'Phone', 'City', 'Address', 'Items', 'Subtotal', 'Delivery', 'Total (PKR)', 'Status'];
+    // Neutralize CSV formula injection (Excel/Sheets)
+    const csvEsc = (v) => {
+      const s = String(v ?? '');
+      const safe = /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
+      return `"${safe.replace(/"/g, '""')}"`;
+    };
+    const headers = ['Order ID', 'Date', 'Customer', 'Phone', 'City', 'Address', 'Items', 'Subtotal', 'Discount', 'Delivery', 'Total (PKR)', 'Status'];
     const rows = list.map(o => {
-      const itemsText = Array.isArray(o.items)
-        ? o.items.map(i => `${i.name || 'Item'} (${i.size || 'Std'}) x${i.qty || 1}`).join(' | ')
-        : '';
+      const itemsArr = Array.isArray(o.items) ? o.items : [];
+      const itemsText = itemsArr.map(i => `${i.name || 'Item'} (${i.size || 'Std'}) x${i.qty || 1}`).join(' | ');
+      const computedSub = itemsArr.reduce((acc, i) => acc + (Number(i.price || 0) * Number(i.qty || 1)), 0);
+      const disc = Number(o.discount_amount ?? o.discountAmount ?? 0) || 0;
+      const delFee = Number(o.delivery_cost ?? o.deliveryCost ?? o.delivery_fee ?? o.deliveryFee ?? 0);
+      const totalVal = Number(o.total_amount ?? o.totalAmount ?? o.total ?? (Math.max(0, computedSub - disc) + delFee));
       return [
-        o.invoiceNumber || o.orderId || o.id || '',
+        o.id || o.orderId || o.invoiceNumber || '',
         o.created_at || o.date || '',
         o.customer_name || o.customerName || '',
         o.phone || '',
         o.city || '',
         o.address || '',
         itemsText,
-        o.subtotal || 0,
-        o.delivery_fee ?? o.deliveryFee ?? 0,
-        o.total || 0,
-        o.status || 'Pending'
+        o.subtotal ?? computedSub,
+        disc,
+        delFee,
+        totalVal,
+        o.status || 'pending'
       ].map(csvEsc).join(',');
     });
     const csv = '\uFEFF' + [headers.map(csvEsc).join(','), ...rows].join('\r\n');
@@ -3475,17 +3561,17 @@ function isSalesCurrentPeriod() {
     return (
       salesPeriodDate.getFullYear() === today.getFullYear() &&
       salesPeriodDate.getMonth() === today.getMonth() &&
-      salesPeriodDate.getDate() === NOW.getDate()
+      salesPeriodDate.getDate() === today.getDate()
     );
   }
   if (salesPeriodMode === 'monthly') {
     return (
-      salesPeriodDate.getFullYear() === NOW.getFullYear() &&
-      salesPeriodDate.getMonth() === NOW.getMonth()
+      salesPeriodDate.getFullYear() === today.getFullYear() &&
+      salesPeriodDate.getMonth() === today.getMonth()
     );
   }
   if (salesPeriodMode === 'annual') {
-    return salesPeriodDate.getFullYear() === NOW.getFullYear();
+    return salesPeriodDate.getFullYear() === today.getFullYear();
   }
   return true;
 }
@@ -3900,9 +3986,11 @@ function renderSalesView() {
   }
 }
 
+let salesSearchDebounce = null;
 function handleSalesSearch() {
   salesSearchQuery = document.getElementById('salesSearchInput')?.value || '';
-  renderSalesView();
+  clearTimeout(salesSearchDebounce);
+  salesSearchDebounce = setTimeout(renderSalesView, 150);
 }
 
 function handleSalesSortChange() {
@@ -4153,7 +4241,7 @@ const DEFAULT_CATALOG_PRODUCTS = [
       { size: '3-Seater', price: 145000, oldPrice: 172000 },
       { size: 'L-Shape Corner', price: 215000, oldPrice: 248000 }
     ],
-    img: 'assets/images/logo.png',
+    img: 'assets/images/prod-sofa-walnut.webp',
     tagline: 'Kiln-Dried Solid Walnut · Bouclé Upholstery · Handcrafted Finish',
     desc: 'Architectural low-profile sofa handcrafted in kiln-dried walnut with high-resilience foam and stain-resistant bouclé upholstery.'
   },
@@ -4174,7 +4262,7 @@ const DEFAULT_CATALOG_PRODUCTS = [
       { size: '6-Seater', price: 185000, oldPrice: 215000 },
       { size: '8-Seater', price: 235000, oldPrice: 270000 }
     ],
-    img: 'assets/images/logo.png',
+    img: 'assets/images/prod-dining-sheesham.webp',
     tagline: 'Seasoned Solid Sheesham · Brass Inlay · Velvet Dining Chairs',
     desc: 'Heirloom-grade solid Sheesham wood dining table paired with ergonomic upholstered chairs finished in matte natural lacquer.'
   },
@@ -4194,7 +4282,7 @@ const DEFAULT_CATALOG_PRODUCTS = [
       { size: 'Queen', price: 145000, oldPrice: 170000 },
       { size: 'King', price: 165000, oldPrice: 195000 }
     ],
-    img: 'assets/images/logo.png',
+    img: 'assets/images/prod-bed-chiniot.webp',
     tagline: 'Channel-Tufted Headboard · Solid Hardwood Frame · Hydraulic Storage Option',
     desc: 'Statement master bedroom frame featuring plush velvet channel tufting, reinforced slat support, and precision mortise joinery.'
   },
@@ -4211,7 +4299,7 @@ const DEFAULT_CATALOG_PRODUCTS = [
     isVariable: false,
     sizes: 'Standard (48" x 26")',
     variants: [],
-    img: 'assets/images/logo.png',
+    img: 'assets/images/prod-table-marble.webp',
     tagline: 'Honed Natural Marble Top · Brushed Brass Plinth',
     desc: 'Minimalist centerpiece coffee table with sealed natural marble slab and hand-brushed steel base.'
   },
@@ -4231,7 +4319,7 @@ const DEFAULT_CATALOG_PRODUCTS = [
       { size: '60-Inch', price: 64000, oldPrice: 76000 },
       { size: '72-Inch', price: 72000, oldPrice: 86000 }
     ],
-    img: 'assets/images/logo.png',
+    img: 'assets/images/prod-sideboard-oak.webp',
     tagline: 'Fluted Oak Doors · Soft-Close Hinges · Concealed Cable Routing',
     desc: 'Clean-lined media sideboard crafted from white oak veneer over solid hardwood with soft-close fluted cabinetry.'
   },
@@ -4248,7 +4336,7 @@ const DEFAULT_CATALOG_PRODUCTS = [
     isVariable: false,
     sizes: 'Standard',
     variants: [],
-    img: 'assets/images/logo.png',
+    img: 'assets/images/hero-chair.webp',
     tagline: 'Curved Backrest · Solid Ash Legs · High-Density Foam',
     desc: 'Sculptural accent armchair upholstered in performance velvet for living rooms, studies, and reading corners.'
   }
@@ -4285,6 +4373,8 @@ function getAdminProducts() {
 function saveAdminProducts(products) {
   try {
     localStorage.setItem(STORAGE_KEYS.customProducts, JSON.stringify(products));
+    // Signal storefront (store.js) to read Admin-saved catalog
+    localStorage.setItem('hpf_catalog_version', 'v2');
     window.dispatchEvent(new CustomEvent('hpf_products_updated', { detail: products }));
     return true;
   } catch (err) {
@@ -4366,7 +4456,7 @@ function renderProductsView() {
             </td>
             <td>
               <span style="font-size: 0.76rem; color: var(--text-secondary); max-width: 220px; display: block; overflow: hidden; text-overflow: ellipsis;">
-                ${escapeHtml(p.sizes || 'Standard')}
+                ${escapeHtml(Array.isArray(p.sizes) ? p.sizes.join(', ') : (p.sizes || 'Standard'))}
               </span>
             </td>
             <td>
@@ -4444,9 +4534,11 @@ function filterProductsByCategory(cat, btn) {
   renderProductsView();
 }
 
+let prodSearchDebounce = null;
 function handleProductSearch() {
   productSearchQuery = document.getElementById('prodSearchInput')?.value || '';
-  renderProductsView();
+  clearTimeout(prodSearchDebounce);
+  prodSearchDebounce = setTimeout(renderProductsView, 150);
 }
 
 function toggleProductStock(productId) {
@@ -4753,8 +4845,8 @@ async function handleSimpleImageUpload(e) {
     count++;
   }
   renderUploadedImagePreviews();
-  if (count > 0 && typeof showAdminToast === 'function') {
-    showAdminToast(`Optimized ${count} image${count === 1 ? '' : 's'}: ${formatBytesCompact(totalBefore)} → ${formatBytesCompact(totalAfter)}`, 'success');
+  if (count > 0 && typeof showToast === 'function') {
+    showToast(`Optimized ${count} image${count === 1 ? '' : 's'}: ${formatBytesCompact(totalBefore)} → ${formatBytesCompact(totalAfter)}`, 'success');
   }
   e.target.value = '';
 }
@@ -4856,9 +4948,11 @@ function handleSimpleProductUpload(e) {
     price: minPrice,
     oldPrice: null,
     sizes: allVariants.map(v => v.size),
+    isVariable,
     pricingMode: isVariable ? 'variable' : 'simple',
     variants: isVariable ? allVariants : [],
     img: uploadedProductImages[0],
+    images: [...uploadedProductImages],
     gallery: [...uploadedProductImages],
     tagline: '',
     desc,
@@ -4902,10 +4996,10 @@ function openProductModal(productId = null) {
     if (titleEl) titleEl.textContent = 'Edit Product: ' + prod.name;
     if (idInput) idInput.value = prod.id;
     if (nameInput) nameInput.value = prod.name;
-    if (catSelect) catSelect.value = prod.category || 'jackets';
-        if (priceInput) priceInput.value = prod.price || '';
+    if (catSelect) catSelect.value = prod.category || (getAdminCategories()[0]?.id || 'sofas');
+    if (priceInput) priceInput.value = prod.price || '';
     if (oldPriceInput) oldPriceInput.value = prod.oldPrice || '';
-    if (sizesInput) sizesInput.value = prod.sizes || '';
+    if (sizesInput) sizesInput.value = Array.isArray(prod.sizes) ? prod.sizes.join(', ') : (prod.sizes || '');
     if (imgUrlInput) imgUrlInput.value = prod.img || '';
     if (taglineInput) taglineInput.value = prod.tagline || '';
     if (descInput) descInput.value = prod.desc || '';
@@ -4933,8 +5027,7 @@ function openProductModal(productId = null) {
     if (titleEl) titleEl.textContent = 'Add New Product to Catalog';
     if (idInput) idInput.value = '';
     if (nameInput) nameInput.value = '';
-    if (catSelect) catSelect.value = 'jackets';
-    if (badgeInput) badgeInput.value = 'New Arrival';
+    if (catSelect) catSelect.value = getAdminCategories()[0]?.id || 'sofas';
     if (priceInput) priceInput.value = '';
     if (oldPriceInput) oldPriceInput.value = '';
     if (sizesInput) sizesInput.value = 'Natural Sheesham, Dark Walnut';
@@ -4943,7 +5036,7 @@ function openProductModal(productId = null) {
     if (descInput) descInput.value = '';
 
     if (previewBox) {
-      previewBox.innerHTML = `<img src="assets/images/prod-sofa-walnut.webp" alt="Preview" style="width: 100%; height: 100%; object-fit: cover;">`;
+      previewBox.innerHTML = `<img src="${resolveAdminImgPath('assets/images/prod-sofa-walnut.webp')}" alt="Preview" style="width: 100%; height: 100%; object-fit: cover;">`;
     }
 
     setProductPricingMode('simple');
@@ -4968,8 +5061,8 @@ async function handleProductImageFile(e) {
   const urlInput = document.getElementById('prodImageUrlInput');
   if (urlInput) urlInput.value = dataUrl;
   updateProductImagePreview(dataUrl);
-  if (typeof showAdminToast === 'function') {
-    showAdminToast(`Image optimized: ${formatBytesCompact(beforeBytes)} → ${formatBytesCompact(afterBytes)}`, 'success');
+  if (typeof showToast === 'function') {
+    showToast(`Image optimized: ${formatBytesCompact(beforeBytes)} → ${formatBytesCompact(afterBytes)}`, 'success');
   }
 }
 
@@ -4977,7 +5070,8 @@ function updateProductImagePreview(url) {
   const previewBox = document.getElementById('productModalImgPreview');
   if (!previewBox) return;
   if (url && url.trim()) {
-    previewBox.innerHTML = `<img src="${escapeHtml(url.trim())}" alt="Preview" onerror="this.onerror=null; this.src='assets/images/prod-sofa-walnut.webp'" style="width: 100%; height: 100%; object-fit: cover;">`;
+    const safeUrl = resolveAdminImgPath(url.trim());
+    previewBox.innerHTML = `<img src="${escapeHtml(safeUrl)}" alt="Preview" onerror="this.onerror=null; this.src='../assets/images/prod-sofa-walnut.webp'" style="width: 100%; height: 100%; object-fit: cover;">`;
   } else {
     previewBox.innerHTML = `<i class="fas fa-image" style="color: var(--text-muted); font-size: 1.5rem;"></i>`;
   }
@@ -5088,14 +5182,6 @@ function handleProductFormSubmit(e) {
   renderProductsView();
 }
 
-// Auto background sync interval every 25 seconds
-setInterval(() => {
-  if (document.visibilityState === 'visible') {
-    fetchOrders();
-  }
-}, 25000);
-
-
 // ═══════════════════════════════════════════════════════════════
 // ADMIN SINGLE-PASSWORD LOGIN GATE (SHA-256 + BRUTE-FORCE LOCKOUT)
 // ═══════════════════════════════════════════════════════════════
@@ -5103,9 +5189,34 @@ const ADMIN_PASSWORD_SHA256 = '32b91818eecbf4c9700bcb75a49594c3285d2842170502db4
 const MAX_LOGIN_ATTEMPTS = 5;
 const LOCKOUT_DURATION_SECONDS = 30;
 
+// Persisted brute-force lockout helpers (survives page refresh)
+const ADMIN_LOCKOUT_KEY = 'hpf_admin_lockout_state';
 let failedLoginAttempts = 0;
 let loginLockoutUntil = 0;
 let loginLockoutInterval = null;
+try {
+  const savedLock = JSON.parse(localStorage.getItem(ADMIN_LOCKOUT_KEY) || '{}');
+  failedLoginAttempts = Number(savedLock.attempts) || 0;
+  loginLockoutUntil = Number(savedLock.until) || 0;
+  if (loginLockoutUntil > 0 && Date.now() >= loginLockoutUntil) {
+    failedLoginAttempts = 0;
+    loginLockoutUntil = 0;
+    localStorage.removeItem(ADMIN_LOCKOUT_KEY);
+  }
+} catch (e) {}
+
+function persistLoginLockout() {
+  try {
+    if (failedLoginAttempts > 0 || loginLockoutUntil > 0) {
+      localStorage.setItem(ADMIN_LOCKOUT_KEY, JSON.stringify({
+        attempts: failedLoginAttempts,
+        until: loginLockoutUntil
+      }));
+    } else {
+      localStorage.removeItem(ADMIN_LOCKOUT_KEY);
+    }
+  } catch (e) {}
+}
 
 async function sha256Hex(text) {
   if (!window.crypto || !window.crypto.subtle) {
@@ -5143,6 +5254,7 @@ function startLoginLockoutCountdown() {
       loginLockoutInterval = null;
       loginLockoutUntil = 0;
       failedLoginAttempts = 0;
+      persistLoginLockout();
       setLoginControlsDisabled(false);
       setLoginStatusMessage('');
       const input = document.getElementById('adminPasswordInput');
@@ -5186,6 +5298,7 @@ function lockAdminPanel(manual = false) {
 function unlockAdminPanel() {
   failedLoginAttempts = 0;
   loginLockoutUntil = 0;
+  persistLoginLockout();
   if (loginLockoutInterval) {
     clearInterval(loginLockoutInterval);
     loginLockoutInterval = null;
@@ -5206,6 +5319,9 @@ function unlockAdminPanel() {
     }, 240);
   }
 
+  if (typeof bootAdminSessionData === 'function') {
+    bootAdminSessionData();
+  }
   showToast('Signed in to HUSSNAIN. Admin', 'success');
 }
 
@@ -5247,8 +5363,10 @@ async function handleAdminLogin(event) {
 
   if (failedLoginAttempts >= MAX_LOGIN_ATTEMPTS) {
     loginLockoutUntil = Date.now() + (LOCKOUT_DURATION_SECONDS * 1000);
+    persistLoginLockout();
     startLoginLockoutCountdown();
   } else {
+    persistLoginLockout();
     const left = MAX_LOGIN_ATTEMPTS - failedLoginAttempts;
     setLoginStatusMessage(`Incorrect password. ${left} attempt${left === 1 ? '' : 's'} remaining.`, 'error');
   }

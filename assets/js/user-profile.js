@@ -332,12 +332,12 @@ function getCustomerOrders() {
     if (rawIds) myIds.push(...JSON.parse(rawIds));
   } catch (e) {}
 
+  const profilePhoneDigits = (profile.phone || '').replace(/\D/g, '');
   return allOrders.filter(o => {
     if (!o) return false;
     if (myIds.includes(String(o.id || o.orderId)) || (o.legacy_id && myIds.includes(String(o.legacy_id)))) return true;
     if (googleUser?.email && (o.email || '').toLowerCase() === googleUser.email.toLowerCase()) return true;
-    if (profile.phone && (o.phone || '').replace(/\D/g, '') === profile.phone.replace(/\D/g, '')) return true;
-    if (profile.name && (o.customer_name || '').toLowerCase() === profile.name.toLowerCase()) return true;
+    if (profilePhoneDigits.length >= 10 && (o.phone || '').replace(/\D/g, '') === profilePhoneDigits) return true;
     return false;
   });
 }
@@ -438,29 +438,35 @@ window.addEventListener('storage', (e) => {
 let customerOrderSyncTimer = null;
 
 async function syncCustomerOrdersFromSupabase() {
+  if (document.hidden || activeUserTab !== 'orders') return;
   const sbCfg = typeof getSupabaseConfig === 'function'
     ? getSupabaseConfig()
     : {
         url: localStorage.getItem('hpf_supabase_url') || localStorage.getItem('rm_supabase_url') || '',
         anonKey: localStorage.getItem('hpf_supabase_anon_key') || localStorage.getItem('rm_supabase_anon_key') || ''
       };
-  const sbUrl = sbCfg.url;
-  const sbKey = sbCfg.anonKey;
+  const sbUrl = (typeof sanitizeHttpsUrl === 'function')
+    ? sanitizeHttpsUrl(sbCfg.url)
+    : (String(sbCfg.url || '').startsWith('https://') ? String(sbCfg.url).replace(/\/+$/, '') : '');
+  const sbKey = String(sbCfg.anonKey || '').trim();
   if (!sbUrl || !sbKey) return;
 
   const orders = getCustomerOrders();
   if (orders.length === 0) return;
 
+  const safeIdRe = /^[a-zA-Z0-9_-]{1,64}$/;
   const orderIds = [];
   orders.forEach(o => {
-    if (o.id) orderIds.push(String(o.id));
-    if (o.orderId && !orderIds.includes(String(o.orderId))) orderIds.push(String(o.orderId));
-    if (o.legacy_id && !orderIds.includes(String(o.legacy_id))) orderIds.push(String(o.legacy_id));
+    [o.id, o.orderId, o.legacy_id].forEach(rawId => {
+      if (!rawId) return;
+      const clean = String(rawId).trim();
+      if (safeIdRe.test(clean) && !orderIds.includes(clean)) orderIds.push(clean);
+    });
   });
   if (orderIds.length === 0) return;
 
   try {
-    const query = orderIds.map(id => `id.eq.${encodeURIComponent(id)}`).join(',');
+    const query = orderIds.slice(0, 25).map(id => `id.eq.${encodeURIComponent(id)}`).join(',');
     const url = `${sbUrl}/rest/v1/orders?select=id,status,legacy_id&or=(${query})`;
     const res = await fetch(url, {
       headers: {
@@ -496,8 +502,8 @@ async function syncCustomerOrdersFromSupabase() {
 
 function startCustomerOrderSync() {
   stopCustomerOrderSync();
-  syncCustomerOrdersFromSupabase();
-  customerOrderSyncTimer = setInterval(syncCustomerOrdersFromSupabase, 2500);
+  if (activeUserTab === 'orders') syncCustomerOrdersFromSupabase();
+  customerOrderSyncTimer = setInterval(syncCustomerOrdersFromSupabase, 8000);
 }
 
 function stopCustomerOrderSync() {
@@ -568,7 +574,7 @@ function injectUserProfileModal() {
           <button type="button" class="btn-receipt-action btn-receipt-download" onclick="downloadCustomerReceiptImage()" style="flex: 1; height: 40px; background: #111111; color: #ffffff; border: none; border-radius: 10px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.04em; display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; text-transform: uppercase;">
             <i class="fas fa-download"></i> DOWNLOAD
           </button>
-          <button type="button" class="btn-receipt-action btn-receipt-wa" onclick="shareCustomerReceiptWhatsApp()" style="flex: 1.1; height: 40px; background: #059669; color: #ffffff; border: none; border-radius: 10px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.04em; display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; text-transform: uppercase;">
+          <button type="button" class="btn-receipt-action btn-receipt-wa" onclick="shareCustomerReceiptWhatsApp()" style="flex: 1.1; height: 40px; background: #1f4d46; color: #ffffff; border: none; border-radius: 10px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.04em; display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; text-transform: uppercase;">
             <i class="fab fa-whatsapp"></i> WHATSAPP
           </button>
           <button type="button" class="btn-receipt-action btn-receipt-print" onclick="printUserReceipt()" style="flex: 1; height: 40px; background: #374151; color: #ffffff; border: none; border-radius: 10px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.04em; display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; text-transform: uppercase;">
@@ -785,7 +791,7 @@ function renderUserProfileModalContent() {
                     <button type="button" class="btn-user-action" onclick="openUserReceiptModal('${safeOrderIdAttr}')" title="View 80mm Receipt" style="background: #111111; color: #ffffff; border-color: #111111; padding: 7px 14px; font-weight: 700;">
                       <i class="fas fa-receipt"></i> Receipt
                     </button>
-                    <button type="button" class="btn-user-action" onclick="openUserWhatsAppSupport('${safeOrderIdAttr}')" title="Track via WhatsApp" style="background: #16a34a; color: #ffffff; border-color: #16a34a; padding: 7px 14px; font-weight: 700;">
+                    <button type="button" class="btn-user-action" onclick="openUserWhatsAppSupport('${safeOrderIdAttr}')" title="Track via WhatsApp" style="background: #1f4d46; color: #ffffff; border-color: #1f4d46; padding: 7px 14px; font-weight: 600;">
                       <i class="fab fa-whatsapp"></i> Track
                     </button>
                   </div>
@@ -1160,6 +1166,7 @@ function printUserReceipt() {
     if (typeof showToast === 'function') showToast('Please allow pop-ups to print your receipt.', 'warning');
     return;
   }
+  printWin.opener = null;
   printWin.document.write(`
     <!DOCTYPE html>
     <html>
@@ -1177,7 +1184,16 @@ function printUserReceipt() {
       </head>
       <body>
         ${paper.innerHTML}
-        <script>window.onload = function() { setTimeout(function() { window.print(); window.close(); }, 200); }<\/script>
+        <script>
+          window.addEventListener('load', function() {
+            setTimeout(function() {
+              window.print();
+            }, 250);
+          });
+          window.addEventListener('afterprint', function() {
+            window.close();
+          });
+        <\/script>
       </body>
     </html>
   `);
@@ -1487,7 +1503,7 @@ function shareCustomerReceiptWhatsApp() {
     `*TOTAL:* Rs. ${(o.total_amount || o.totalAmount || 0).toLocaleString('en-PK')}\n` +
     `Thank you for choosing Hussnain Premium Furniture!`;
 
-  window.open(`https://wa.me/${HPF_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+  window.open(`https://wa.me/${HPF_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
 }
 
 function reorderCustomerOrder(orderId) {
@@ -1514,7 +1530,7 @@ function reorderCustomerOrder(orderId) {
 function openUserWhatsAppSupport(orderId) {
   const msg = `Hello Hussnain Premium Furniture! I am inquiring about my Order #${orderId}. Please provide a dispatch update.`;
   const url = `https://wa.me/${HPF_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-  window.open(url, '_blank');
+  window.open(url, '_blank', 'noopener,noreferrer');
 }
 
 // ── HEADER USER ICON & AUTO-FILL HELPERS ──

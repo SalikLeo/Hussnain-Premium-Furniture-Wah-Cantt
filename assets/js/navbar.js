@@ -79,7 +79,7 @@
             <span class="pill-cart-badge cart-count-pill" id="navCartBadge" style="display: none;">0</span>
           </button>
 
-          <a href="https://wa.me/${safeEsc(cfg.whatsapp.number)}" target="_blank" rel="noopener" class="pill-action-btn pill-contact-btn pill-whatsapp-btn" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
+          <a href="https://wa.me/${safeEsc(cfg.whatsapp.number)}" target="_blank" rel="noopener noreferrer" class="pill-action-btn pill-contact-btn pill-whatsapp-btn" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
             <i class="fab fa-whatsapp"></i>
           </a>
 
@@ -207,7 +207,7 @@
         </div>
 
         <div class="drawer-bottom-cta" style="margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border-subtle);">
-          <a href="https://wa.me/${safeEsc(cfg.whatsapp.number)}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-full" style="height: 42px; font-size: 0.88rem;">
+          <a href="https://wa.me/${safeEsc(cfg.whatsapp.number)}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-full" style="height: 42px; font-size: 0.88rem;">
             <i class="fab fa-whatsapp"></i> Chat On WhatsApp
           </a>
           <div class="drawer-bottom-info" style="font-size: 0.7rem; color: var(--text-muted); text-align: center; margin-top: 8px; line-height: 1.35;">
@@ -329,8 +329,8 @@
               <a href="mailto:${safeEsc(cfg.brand.email)}">${safeEsc(cfg.brand.email)}</a>
             </div>
             <div class="footer-social-row">
-              <a href="${safeEsc(cfg.brand.instagram)}" target="_blank" rel="noopener" class="social-icon-btn" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
-              <a href="https://wa.me/${safeEsc(cfg.whatsapp.number)}" target="_blank" rel="noopener" class="social-icon-btn" aria-label="WhatsApp" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+              <a href="${safeEsc(cfg.brand.instagram)}" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="https://wa.me/${safeEsc(cfg.whatsapp.number)}" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="WhatsApp" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
               <a href="mailto:${safeEsc(cfg.brand.email)}" class="social-icon-btn" aria-label="Email" title="Email Us"><i class="fas fa-envelope"></i></a>
             </div>
           </div>
@@ -583,10 +583,20 @@
         if (card.dataset.rbSpotBound) return;
         card.dataset.rbSpotBound = '1';
         card.classList.add('rb-spotlight');
+        let spotRaf = false;
+        let spotX = 0;
+        let spotY = 0;
         card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty('--rb-mx', `${e.clientX - rect.left}px`);
-          card.style.setProperty('--rb-my', `${e.clientY - rect.top}px`);
+          spotX = e.clientX;
+          spotY = e.clientY;
+          if (spotRaf) return;
+          spotRaf = true;
+          requestAnimationFrame(() => {
+            spotRaf = false;
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--rb-mx', `${spotX - rect.left}px`);
+            card.style.setProperty('--rb-my', `${spotY - rect.top}px`);
+          });
         }, { passive: true });
       });
 
@@ -594,12 +604,22 @@
       const waBtn = document.querySelector('.floating-whatsapp-btn');
       if (waBtn && !waBtn.dataset.rbMagBound) {
         waBtn.dataset.rbMagBound = '1';
+        let magRaf = false;
+        let magX = 0;
+        let magY = 0;
         waBtn.addEventListener('mousemove', (e) => {
-          const rect = waBtn.getBoundingClientRect();
-          const dx = Math.max(-7, Math.min(7, (e.clientX - (rect.left + rect.width / 2)) * 0.25));
-          const dy = Math.max(-7, Math.min(7, (e.clientY - (rect.top + rect.height / 2)) * 0.25));
-          waBtn.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dy - 2).toFixed(1)}px, 0) scale(1.04)`;
-        });
+          magX = e.clientX;
+          magY = e.clientY;
+          if (magRaf) return;
+          magRaf = true;
+          requestAnimationFrame(() => {
+            magRaf = false;
+            const rect = waBtn.getBoundingClientRect();
+            const dx = Math.max(-7, Math.min(7, (magX - (rect.left + rect.width / 2)) * 0.25));
+            const dy = Math.max(-7, Math.min(7, (magY - (rect.top + rect.height / 2)) * 0.25));
+            waBtn.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dy - 2).toFixed(1)}px, 0) scale(1.04)`;
+          });
+        }, { passive: true });
         waBtn.addEventListener('mouseleave', () => {
           waBtn.style.transform = '';
         });
@@ -718,9 +738,13 @@
     const firstStock = typeof getProductVariantStock === 'function' ? getProductVariantStock(product, variants[0].size) : (product.inStock === false ? 0 : 1);
     const firstOut = product.inStock === false || firstStock <= 0;
 
+    const safeImgSrc = (typeof sanitizeAssetUrl === 'function')
+      ? sanitizeAssetUrl(product.img, 'assets/images/hero-chair.webp')
+      : (product.img || 'assets/images/hero-chair.webp');
+
     content.innerHTML = `
       <div class="qv-media-col" style="border-radius: var(--radius-md); overflow: hidden; background: #f6f6f6; aspect-ratio: 1; border: 1px solid var(--border-subtle);">
-        <img src="${safeEsc(product.img || 'assets/images/hero-chair.webp')}" alt="${safeEsc(product.name)}" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/hero-chair.webp'">
+        <img src="${safeEsc(safeImgSrc)}" alt="${safeEsc(product.name)}" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/hero-chair.webp'">
       </div>
       <div class="qv-info-col" style="display: flex; flex-direction: column; gap: 14px;">
         <span class="qv-category" style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">${safeEsc(product.categoryLabel || product.category)}</span>
@@ -741,7 +765,7 @@
           <label style="font-size: 0.78rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">Select Wood Finish / Size:</label>
           <div class="qv-size-grid" style="display: flex; gap: 8px; flex-wrap: wrap;">
             ${variants.map((v, i) => `
-              <button type="button" class="size-option-btn ${i === 0 ? 'active' : ''}" onclick="selectQuickViewVariant('${safeEsc(product.id)}', ${i}, this)" data-index="${i}">
+              <button type="button" class="size-option-btn ${i === 0 ? 'active' : ''}" data-product-id="${safeEsc(product.id)}" data-index="${i}" onclick="selectQuickViewVariant(this.dataset.productId, Number(this.dataset.index), this)">
                 <span class="size-name">${safeEsc(v.size)}</span>
                 <span class="size-price-tag">${fmtPrice(v.price)}</span>
               </button>
@@ -750,7 +774,7 @@
         </div>
 
         <div class="qv-actions-row" style="display: flex; gap: 12px; margin-top: auto; padding-top: 14px;">
-          <button id="qvAddBtn" class="btn btn-primary ${firstOut ? 'btn-out-of-stock' : ''}" ${firstOut ? 'disabled' : `onclick="addFromQuickView('${safeEsc(product.id)}')"`} style="flex: 1.35; white-space: nowrap;">
+          <button id="qvAddBtn" class="btn btn-primary ${firstOut ? 'btn-out-of-stock' : ''}" data-product-id="${safeEsc(product.id)}" ${firstOut ? 'disabled' : `onclick="addFromQuickView(this.dataset.productId)"`} style="flex: 1.35; white-space: nowrap;">
             <i class="fas ${firstOut ? 'fa-ban' : 'fa-shopping-bag'}"></i> ${firstOut ? 'Out of Stock' : 'Add to Bag'}
           </button>
           <a href="product.html?id=${encodeURIComponent(product.id)}" class="btn btn-glass" style="flex: 1; white-space: nowrap; justify-content: center;">
@@ -1046,6 +1070,8 @@
       };
 
       const prefetchLink = (e) => {
+        const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        if (conn && (conn.saveData || /(^|-)2g/.test(conn.effectiveType || ''))) return;
         const link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
         const dest = getInternalUrl(link);
         if (!dest || prefetched.has(dest.href)) return;

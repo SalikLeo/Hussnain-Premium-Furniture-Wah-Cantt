@@ -9,8 +9,12 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/main.css?v=8.9">
-  <link rel="stylesheet" href="assets/css/pages.css?v=11.1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/main.css?v=9.0">
+  <link rel="stylesheet" href="assets/css/pages.css?v=11.2">
 </head>
 <body>
 
@@ -293,10 +297,10 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="assets/js/store.js?v=6.0"></script>
+  <script src="assets/js/store.js?v=6.1"></script>
   <script src="assets/js/smooth-scroll.js?v=4.8"></script>
-  <script src="assets/js/user-profile.js?v=2.2"></script>
-  <script src="assets/js/navbar.js?v=8.0"></script>
+  <script src="assets/js/user-profile.js?v=2.3"></script>
+  <script src="assets/js/navbar.js?v=8.1"></script>
   <script>
     let placedOrderPayload = null;
     let pendingOrderData = null;
@@ -357,7 +361,8 @@
       const threshold = (typeof HPF_CONFIG !== 'undefined' && HPF_CONFIG.delivery && HPF_CONFIG.delivery.freeThreshold !== undefined)
         ? Number(HPF_CONFIG.delivery.freeThreshold)
         : 75000;
-      if (subtotal >= threshold) return 0;
+      // threshold === 0 means free delivery is disabled
+      if (threshold > 0 && subtotal >= threshold) return 0;
       return (typeof HPF_CONFIG !== 'undefined' && HPF_CONFIG.delivery && HPF_CONFIG.delivery.cost !== undefined)
         ? Number(HPF_CONFIG.delivery.cost)
         : 2500;
@@ -563,7 +568,7 @@
           return `
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.82rem; padding: 4px 0; border-bottom: 1px dashed #f1f5f9;">
             <div style="display: flex; align-items: center; gap: 8px; min-width: 0;">
-              <img src="${safeImg}" alt="${safeName}" style="width: 28px; height: 28px; border-radius: 6px; object-fit: cover; border: 1px solid #e2e8f0; flex-shrink: 0;" onerror="this.src='assets/images/prod-sofa-walnut.webp'">
+              <img src="${safeImg}" alt="${safeName}" style="width: 28px; height: 28px; border-radius: 6px; object-fit: cover; border: 1px solid #e2e8f0; flex-shrink: 0;" onerror="this.onerror=null;this.src='assets/images/prod-sofa-walnut.webp'">
               <div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
                 <strong style="color: #0f172a;">${safeName}</strong>
                 <span style="color: #64748b; font-size: 0.74rem;">(${safeSize}) x${safeQty}</span>
@@ -723,17 +728,25 @@
             url: (typeof HPF_CONFIG !== 'undefined' && HPF_CONFIG.supabase && HPF_CONFIG.supabase.url) || localStorage.getItem('hpf_supabase_url') || localStorage.getItem('rm_supabase_url') || '',
             anonKey: (typeof HPF_CONFIG !== 'undefined' && HPF_CONFIG.supabase && HPF_CONFIG.supabase.anonKey) || localStorage.getItem('hpf_supabase_anon_key') || localStorage.getItem('rm_supabase_anon_key') || ''
           };
-      if (sbCfg.url && sbCfg.anonKey && window.supabase && typeof window.supabase.createClient === 'function') {
+      const cleanSbUrl = (typeof sanitizeHttpsUrl === 'function')
+        ? sanitizeHttpsUrl(sbCfg.url)
+        : (String(sbCfg.url || '').startsWith('https://') ? String(sbCfg.url).replace(/\/+$/, '') : '');
+      if (cleanSbUrl && sbCfg.anonKey && window.supabase && typeof window.supabase.createClient === 'function') {
+        let syncTimer = null;
         try {
-          const sb = window.supabase.createClient(sbCfg.url, sbCfg.anonKey);
+          const sb = window.supabase.createClient(cleanSbUrl, sbCfg.anonKey);
           const insertPromise = sb.from('orders').insert([orderRecord]);
-          const timeoutPromise = new Promise(resolve => setTimeout(() => resolve({ error: new Error('Supabase sync timeout') }), 6000));
+          const timeoutPromise = new Promise(resolve => {
+            syncTimer = setTimeout(() => resolve({ error: new Error('Supabase sync timeout') }), 6000);
+          });
           const result = await Promise.race([insertPromise, timeoutPromise]);
           if (result && result.error) {
             console.warn('Supabase order insert failed (order saved locally):', result.error.message || result.error);
           }
         } catch (e) {
           console.warn('Supabase sync notice (order saved locally):', e);
+        } finally {
+          if (syncTimer) clearTimeout(syncTimer);
         }
       }
 
@@ -741,6 +754,7 @@
       saveCart([]);
       if (typeof updateCartBadge === 'function') updateCartBadge();
       closeOrderConfirmModal();
+      isSubmittingOrder = false;
 
       const checkoutGrid = document.getElementById('checkoutGrid');
       if (checkoutGrid) checkoutGrid.style.display = 'none';
@@ -759,21 +773,6 @@
       window.scrollTo({ top: 80, behavior: 'smooth' });
       showToast(`Order ${orderId} confirmed successfully!`, 'success');
       playUserOrderSuccessChime();
-
-      try {
-        if ('Notification' in window) {
-          if (Notification.permission === 'granted') {
-            new Notification(`Order Confirmed: #${orderId}`, {
-              body: `Thank you for shopping with Hussnain Premium Furniture! Your order for ${formatPrice(grandTotal)} has been received.`,
-              icon: 'assets/images/logo.png',
-              badge: 'assets/images/logo.png',
-              tag: `user-order-${orderId}`
-            });
-          } else if (Notification.permission === 'default') {
-            Notification.requestPermission();
-          }
-        }
-      } catch (e) {}
     }
 
     function playUserOrderSuccessChime() {
@@ -798,13 +797,6 @@
       } catch (e) {}
     }
 
-    document.addEventListener('click', function autoReqUserNotif() {
-      if ('Notification' in window && Notification.permission === 'default') {
-        Notification.requestPermission();
-      }
-      document.removeEventListener('click', autoReqUserNotif);
-    }, { once: true });
-
     function openWhatsAppOrder(order) {
       if (!order) return;
       const itemsList = (order.items || []).map(i => `• ${i.name} (${i.size || 'Standard'}) x${i.qty} - Rs. ${(i.price * i.qty).toLocaleString()}`).join('\n');
@@ -824,7 +816,7 @@
       const waNum = (typeof HPF_CONFIG !== 'undefined' && HPF_CONFIG.whatsapp && HPF_CONFIG.whatsapp.number)
         ? HPF_CONFIG.whatsapp.number
         : '923126641104';
-      window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, '_blank');
+      window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
     }
 
     function dispatchOrderToWhatsApp() {

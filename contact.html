@@ -9,8 +9,12 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/main.css?v=8.9">
-  <link rel="stylesheet" href="assets/css/pages.css?v=11.1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/main.css?v=9.0">
+  <link rel="stylesheet" href="assets/css/pages.css?v=11.2">
 </head>
 <body>
 
@@ -68,7 +72,7 @@
                 <div class="contact-dark-icon"><i class="fab fa-whatsapp" aria-hidden="true"></i></div>
                 <div>
                   <span class="contact-dark-label">WhatsApp &amp; Phone</span>
-                  <a href="https://wa.me/923126641104" target="_blank" rel="noopener" class="contact-dark-val">0312-6641104</a>
+                  <a href="https://wa.me/923126641104" target="_blank" rel="noopener noreferrer" class="contact-dark-val">0312-6641104</a>
                   <span class="contact-dark-sub">Mon – Sat · 10:00 AM – 9:00 PM PKT</span>
                 </div>
               </div>
@@ -190,20 +194,24 @@
     </div>
   </section>
 
-  <script src="assets/js/store.js?v=6.0"></script>
+  <script src="assets/js/store.js?v=6.1"></script>
   <script src="assets/js/smooth-scroll.js?v=4.8"></script>
-  <script src="assets/js/user-profile.js?v=2.2"></script>
-  <script src="assets/js/navbar.js?v=8.0"></script>
+  <script src="assets/js/user-profile.js?v=2.3"></script>
+  <script src="assets/js/navbar.js?v=8.1"></script>
   <script>
     function handleContactSubmit(e) {
       e.preventDefault();
       const nameInput = document.getElementById('contactName');
       const emailInput = document.getElementById('contactEmail');
       const phoneInput = document.getElementById('contactPhone');
+      const subjectInput = document.getElementById('contactSubject');
       const msgInput = document.getElementById('contactMsg');
       const rawName = nameInput ? nameInput.value.trim() : '';
       const rawEmail = emailInput ? emailInput.value.trim() : '';
       const rawPhone = phoneInput ? phoneInput.value.trim() : '';
+      const rawSubject = subjectInput && subjectInput.selectedOptions && subjectInput.selectedOptions[0]
+        ? subjectInput.selectedOptions[0].textContent.trim()
+        : 'General Question';
       const rawMsg = msgInput ? msgInput.value.trim() : '';
 
       if (!rawName || !rawEmail || !rawMsg) {
@@ -218,7 +226,22 @@
           return;
         }
       }
-      showToast(`Thank you, ${rawName}! We got your message and our Wah Cantt team will reply soon.`, 'success');
+
+      const lines = [
+        'Hello Hussnain Premium Furniture!',
+        `*Subject:* ${rawSubject}`,
+        `*Name:* ${rawName}`,
+        `*Email:* ${rawEmail}`,
+        rawPhone ? `*Phone:* ${rawPhone}` : '',
+        '',
+        rawMsg
+      ].filter((line, idx, arr) => line !== '' || arr[idx - 1] !== '').join('\n');
+
+      const waNum = (typeof HPF_CONFIG !== 'undefined' && HPF_CONFIG.whatsapp && HPF_CONFIG.whatsapp.number)
+        ? HPF_CONFIG.whatsapp.number
+        : '923126641104';
+      window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(lines)}`, '_blank', 'noopener,noreferrer');
+      showToast(`Opening WhatsApp so our Wah Cantt team receives your message, ${rawName}!`, 'success');
       const form = document.getElementById('contactInquiryForm');
       if (form) form.reset();
     }

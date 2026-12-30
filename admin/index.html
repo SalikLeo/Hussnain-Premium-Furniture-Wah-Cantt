@@ -6,6 +6,7 @@
   <title>HUSSNAIN. Admin — Hussnain Premium Furniture</title>
   <meta name="description" content="Order and catalog management portal for Hussnain Premium Furniture. Manage customer orders, COD deliveries, products, and showroom settings.">
   <meta name="theme-color" content="#f6f6f6">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="../assets/images/logo.png">
@@ -21,11 +22,8 @@
   <!-- Supabase JS Client v2 CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <!-- html2canvas for 80mm Receipt Image Generation -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-
   <!-- Admin Portal CSS -->
-  <link rel="stylesheet" href="admin.css?v=7.6">
+  <link rel="stylesheet" href="admin.css?v=7.7">
 </head>
 <body>
 
@@ -750,7 +748,7 @@
                   <i class="fas fa-download" style="color: #9ca3af; font-size: 0.8rem;"></i>
                 </button>
 
-                <a href="../index.html" target="_blank" rel="noopener" class="settings-tool-btn" style="text-decoration: none;">
+                <a href="../index.html" target="_blank" rel="noopener noreferrer" class="settings-tool-btn" style="text-decoration: none;">
                   <i class="fas fa-arrow-up-right-from-square" style="color: #1f4d46;"></i>
                   <div>
                     <strong>Open Live Storefront</strong>
@@ -912,7 +910,7 @@
 
       <div class="admin-modal-body">
         <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px;">
-          Connect your free <a href="https://supabase.com" target="_blank" rel="noopener" style="color: var(--accent-cyan); font-weight: 700;">Supabase</a> project. Once connected, customer orders from the storefront will arrive in real time across all devices.
+          Connect your free <a href="https://supabase.com" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); font-weight: 700;">Supabase</a> project. Once connected, customer orders from the storefront will arrive in real time across all devices.
         </p>
 
         <div class="form-group">
@@ -986,7 +984,7 @@
     }
   </style>
 
-  <script src="admin.js?v=8.7"></script>
+  <script src="admin.js?v=8.8"></script>
 
   <!-- ═══ CATEGORY MANAGEMENT MODAL ═══════════════════════════════════ -->
   <div class="admin-modal-overlay" id="categoryManagerModal" onclick="if(event.target===this) closeCategoryManagerModal()">
