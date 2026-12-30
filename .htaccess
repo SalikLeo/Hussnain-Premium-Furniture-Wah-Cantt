@@ -1,0 +1,21 @@
+RewriteEngine On
+Options -MultiViews
+
+# 1. Redirect /index.html or /index to / (and /subdir/index.html to /subdir/)
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index(?:\.html)?[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+# 2. Redirect direct .html requests (e.g., /shop.html -> /shop) while preserving query strings
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+RewriteCond %{REQUEST_URI} !^/admin\.html$ [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+# 3. Remove trailing slash on non-directory URLs so relative assets always load (e.g., /shop/ -> /shop)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# 4. Internally rewrite extensionless URLs to .html (e.g., /shop -> shop.html)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)$ $1.html [L]
