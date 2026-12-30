@@ -45,7 +45,7 @@
     <div class="pill-header-wrapper">
       <nav class="pill-navbar" id="pillNavbar" aria-label="Main Navigation">
         <!-- Brand Wordmark -->
-        <a href="index.html" class="pill-brand" aria-label="Hussnain Premium Furniture Home">
+        <a href="./" class="pill-brand" aria-label="Hussnain Premium Furniture Home">
           <img src="assets/images/logo.png" alt="HUSSNAIN." class="brand-logo-img" width="32" height="32" onerror="this.style.display='none'">
           <div class="brand-logotype">
             HUSSNAIN<span>.</span>
@@ -54,7 +54,7 @@
 
         <!-- Desktop Navigation Links -->
         <div class="pill-nav-links">
-          <a href="index.html" class="pill-link ${isActive('index.html')}">Home</a>
+          <a href="./" class="pill-link ${isActive('index.html')}">Home</a>
           <a href="shop.html" class="pill-link ${isActive('shop.html')}">Shop</a>
           <a href="about.html" class="pill-link ${isActive('about.html')}">About</a>
           <a href="blog.html" class="pill-link ${isActive('blog.html')}">Blog</a>
@@ -107,7 +107,7 @@
 
     <!-- MOBILE BOTTOM NAVIGATION BAR (Mobile Only) -->
     <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile quick navigation">
-      <a href="index.html" class="mobile-bottom-item ${isActive('index.html')}" aria-label="Home">
+      <a href="./" class="mobile-bottom-item ${isActive('index.html')}" aria-label="Home">
         <span class="mobile-bottom-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 10.5 12 3l9 7.5"></path>
@@ -188,7 +188,7 @@
         </div>
 
         <div class="mobile-menu-links" style="display: flex; flex-direction: column; gap: 3px;">
-          <a href="index.html" class="pill-link ${isActive('index.html')}" style="padding: 8px 12px; min-height: 38px; font-size: 0.94rem;" onclick="closeMobileDrawer()">
+          <a href="./" class="pill-link ${isActive('index.html')}" style="padding: 8px 12px; min-height: 38px; font-size: 0.94rem;" onclick="closeMobileDrawer()">
             <i class="fas fa-home" style="width: 20px;"></i> Home
           </a>
           <a href="shop.html" class="pill-link ${isActive('shop.html')}" style="padding: 8px 12px; min-height: 38px; font-size: 0.94rem;" onclick="closeMobileDrawer()">
@@ -309,7 +309,7 @@
         <div class="footer-grid">
           <!-- Column 1: Brand & Contact -->
           <div class="footer-col-brand">
-            <a href="index.html" class="footer-brand-lockup">
+            <a href="./" class="footer-brand-lockup">
               <span class="footer-brand-mark">H.</span>
               <span class="brand-logotype">HUSSNAIN<span>.</span></span>
             </a>
